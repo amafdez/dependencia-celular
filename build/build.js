@@ -52,12 +52,35 @@ function frontMatter(txt) {
 // ---------- piezas reutilizables ----------
 function chipsEstado(estado, actualizado) {
   const e = ESTADOS[estado] || ESTADOS.vigente;
-  return `<span class="chip ${e[1]}">${e[0]}</span>` + (actualizado ? `<span class="chip claro"><span class="sr">Actualizado el </span>${fecha(actualizado)}</span>` : '');
+  const partes = [];
+  if (e !== ESTADOS.vigente) partes.push(`<span class="estado-txt ${e[1]}">${e[0]}</span>`);
+  if (actualizado) partes.push(`<time datetime="${actualizado}"><span class="sr">Actualizado el </span>${fecha(actualizado)}</time>`);
+  return partes.length ? `<span class="estado">${partes.join(' · ')}</span>` : '';
+}
+// Comentario de trabajo dirigido a Ama: se ve como un comentario, no como contenido.
+function comentario(html) {
+  return `<aside class="comentario" aria-label="Comentario de Claude"><span class="avatar" aria-hidden="true">C</span><div class="com-cuerpo"><p class="com-autor">Claude</p>${/^\s*<p/.test(html) ? html : `<p>${html}</p>`}</div></aside>`;
+}
+// Imagen pendiente: marca el lugar y el concepto que debe ilustrar.
+function imagenPendiente(concepto, clase = '') {
+  return `<figure class="ph-imagen${clase ? ' ' + clase : ''}"><div class="ph-caja"><span class="ph-tag">Imagen pendiente</span><p>${esc(concepto)}</p></div></figure>`;
+}
+// Etiqueta desplegable con la definición de un constructo o concepto.
+let _DEF = null;
+function etiquetaClave(id, texto, raiz) {
+  if (!_DEF) {
+    _DEF = {};
+    for (const c of leerJSON('constructos.json')) _DEF[c.id] = { def: c.definicion.split('. ')[0] + '.', url: `marco-teorico/${SLUG_C[c.id]}/` };
+    for (const k of leerJSON('conceptos.json')) _DEF[k.id] = { def: k.definicion, url: `marco-teorico/conceptos/${k.id}/` };
+  }
+  const d = _DEF[id];
+  if (!d) throw new Error('Palabra clave desconocida: ' + id);
+  return `<details class="tag"><summary>${esc(texto)}</summary><div class="tag-pop"><p>${esc(d.def)}</p><a class="ver-mas" href="${raiz}${d.url}">Ver más</a></div></details>`;
 }
 function enlaceFuente(id, raiz, texto) {
   const f = F[id];
   if (!f) throw new Error('Fuente desconocida: ' + id);
-  return `<a href="${raiz}fuentes/${id}/">${esc(texto || f.corto)}</a>`;
+  return `<a class="autor" href="${raiz}fuentes/${id}/">${esc(texto || f.corto)}</a>`;
 }
 const SLUG_C = { c1: 'c1-uso-problematico', c2: 'c2-mecanismos-adictivos', c3: 'c3-habito-de-chequeo', c4: 'c4-intencionalidad-de-uso' };
 function chipConstructo(c, raiz) { return raiz === undefined ? `<span class="chip">${esc(CONSTRUCTOS[c])}</span>` : `<a class="chip" href="${raiz}marco-teorico/${SLUG_C[c]}/">${esc(CONSTRUCTOS[c])}</a>`; }
@@ -66,13 +89,19 @@ function paginaCita(c) {
   if (c.pagina_estado !== 'verificada') return `${esc(c.pagina)} <span class="pv">(por verificar)</span>`;
   return c.pagina_metodo === 'contada' ? `<span title="Página calculada contando desde la primera página del PDF">${esc(c.pagina)}</span>` : esc(c.pagina);
 }
+const autorAnio = (f) => f.corto.replace(/\s*\((\d{4}[a-z]?)\)\s*$/, ', $1');
+function paginaApa(c) {
+  if (!c.pagina) return '<span class="pv">p. por verificar</span>';
+  const p = esc(c.pagina);
+  return c.pagina_estado !== 'verificada' ? `${p} <span class="pv">(por verificar)</span>` : p;
+}
 function bloqueCita(c, raiz, opciones = {}) {
   const larga = c.texto.length > 520;
   const fuente = F[c.fuente];
   const voz = c.voz === 'participante' ? ' <span class="meta">(voz de participante)</span>' : '';
   return `<figure class="cita${c.tipo === 'clave' ? ' clave' : ''}${larga ? ' larga' : ''}" id="cita-${c.id}" data-item data-fuente="${c.fuente}" data-constructo="${c.constructos.join(' ')}" data-tipo="${c.tipo}" data-estado="${c.pagina_estado === 'verificada' ? 'verificada' : 'por-verificar'}">
 <blockquote lang="en"><p>${esc(c.texto)}</p></blockquote>
-<figcaption class="pie">${opciones.sinFuente ? '' : enlaceFuente(c.fuente, raiz) + ' · '}<span>${paginaCita(c)}</span>${voz}
+<figcaption class="pie"><span class="apa-cita">(${opciones.sinFuente ? '' : enlaceFuente(c.fuente, raiz, autorAnio(fuente)) + ', '}${paginaApa(c)})</span>${voz}
 <span class="row">${c.tipo === 'clave' ? '<span class="chip pl">Cita clave</span>' : ''}${c.constructos.map((x) => chipConstructo(x, raiz)).join('')}</span>
 <span class="enlaces">${enlacesCita(c, fuente, raiz)}<a href="${raiz}fuentes/${c.fuente}/#cita-${c.id}" aria-label="Enlace permanente a esta cita de ${esc(fuente.corto)}">Enlace</a></span></figcaption>
 ${c.nota ? `<p class="nota">${esc(c.nota)}</p>` : ''}
@@ -105,6 +134,10 @@ function atajos(html, raiz) {
   });
   html = html.replace(/\[\[fuente:([\w-]+)(?:\|([^\]]+))?\]\]/g, (_, id, t) => enlaceFuente(id, raiz, t));
   html = html.replace(/\[\[estado:([^|\]]+)(?:\|([\d-]+))?\]\]/g, (_, e, f) => `<span class="row">${chipsEstado(e.trim(), f)}</span>`);
+  html = html.replace(/\[\[clave:([\w-]+)\|([^\]]+)\]\]/g, (_, id, t) => etiquetaClave(id, t, raiz));
+  html = html.replace(/<p>\s*\[\[(comentario|imagen):([^\]]+)\]\]\s*<\/p>/g, (_, k, t) => `[[${k}:${t}]]`);
+  html = html.replace(/\[\[comentario:([^\]]+)\]\]/g, (_, t) => comentario(t));
+  html = html.replace(/\[\[imagen:([^\]]+)\]\]/g, (_, t) => imagenPendiente(t));
   html = html.replace(/\[\[pv\]\]/g, '<span class="pv">[por verificar]</span>');
   html = html.replace(/href="\/(?!\/)/g, `href="${raiz}`); // enlaces internos escritos como /ruta/
   return html;
@@ -188,7 +221,7 @@ function pagina({ url, titulo, label, resumen, estado, actualizado, cuerpo, titu
   let [ant, sig] = vecinos(url);
   if (anterior !== undefined) ant = anterior;
   if (siguiente !== undefined) sig = siguiente;
-  const cabecera = sinCabecera ? '' : `<header class="cabecera">${label ? `<p class="label">${esc(label)}</p>` : ''}<h1>${esc(titulo)}</h1>${resumen ? `<p class="resumen">${resumen}</p>` : ''}${estado || actualizado ? `<p class="row">${chipsEstado(estado, actualizado)}</p>` : ''}</header>`;
+  const cabecera = sinCabecera ? '' : `<header class="cabecera">${estado || actualizado ? `<p class="sello">${chipsEstado(estado, actualizado)}</p>` : ''}${label ? `<p class="label">${esc(label)}</p>` : ''}<h1>${esc(titulo)}</h1>${resumen ? `<p class="resumen">${resumen}</p>` : ''}</header>`;
   return `<!DOCTYPE html>
 <html lang="es" data-raiz="${raiz}">
 <head>
@@ -286,8 +319,14 @@ function enlazarTerminos(html, raiz) {
   });
 }
 const filaIndice = (href, titulo, texto, meta = '') => `<li><a href="${href}">${titulo}</a>${texto ? `<p>${texto}</p>` : ''}${meta ? `<span class="meta">${meta}</span>` : ''}</li>`;
-const enlaceMapa = (raiz, nodo, texto = 'Ver en el mapa interactivo') => nodo ? `<a class="enlace-mapa" href="${raiz}marco-teorico/mapa-interactivo/?nodo=${nodo}">${texto}</a>` : '';
+const enlaceMapa = (raiz, nodo, texto = 'Ver en el mapa') => nodo ? `<a class="enlace-mapa ver-mas" href="${raiz}marco-teorico/mapa-interactivo/?nodo=${nodo}">${texto}</a>` : '';
 
+const ESCENAS = {
+  c1: 'Su mano queda pegada al teléfono con hilos estirados mientras el cuaderno sigue cerrado.',
+  c2: 'La pantalla es una palanca de tragamonedas y un punto rojo de notificación tira de su mirada como un anzuelo.',
+  c3: 'Desbloquea el teléfono sin mirarlo, con los ojos todavía en el libro: la mano se mueve sola.',
+  c4: 'Abre el teléfono con un propósito claro; una flecha marca el camino y el resto de las apps se desvanece.',
+};
 // páginas de cada constructo
 CONST.forEach((c, i) => {
   const url = urlConstructo(c.id);
@@ -303,12 +342,13 @@ CONST.forEach((c, i) => {
     { id: 'fuentes', texto: 'Fuentes pilares', nivel: 2 },
   ];
   const otros = Object.fromEntries(CONST.map((x) => [x.id, x]));
-  const cuerpo = `<div class="definicion"><p class="label">Definición</p><p class="def">${esc(c.definicion)}</p><p class="meta">${esc(c.definicion_fuente)}</p><p>${enlaceMapa(raiz, c.id, 'Ver este constructo en el mapa interactivo')}</p></div>
+  const cuerpo = `<div class="def-con-imagen"><div class="definicion"><p class="label">Definición</p><p class="def">${esc(c.definicion)}</p><p class="meta">${esc(c.definicion_fuente)}</p></div>${imagenPendiente(ESCENAS[c.id])}</div>
+<p class="ver-mas-fila">${enlaceMapa(raiz, c.id, 'Ver en el mapa')}</p>
 <h2 id="lectura">Lectura del constructo</h2>
 <div class="contenido">${c.analisis.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
 <h2 id="argumentos">Argumentos</h2>
 <p class="intro">Tres argumentos sostienen el constructo. Los términos subrayados llevan a su concepto.</p>
-<ol class="args">${c.argumentos.map((a, j) => `<li id="argumento-${j + 1}"><h3>${esc(a.titulo)}</h3><p>${enlazarTerminos(a.texto, raiz)}</p><p class="src">${esc(a.fuentes)}</p>${a.aporte ? `<p class="own"><strong>Aporte propio por formalizar.</strong> ${esc(a.aporte)}</p>` : ''}</li>`).join('')}</ol>
+<ol class="args">${c.argumentos.map((a, j) => `<li id="argumento-${j + 1}"><h3>${esc(a.titulo)}</h3><p>${enlazarTerminos(a.texto, raiz)}</p><p class="src">${esc(a.fuentes)}</p>${a.aporte ? comentario(`<p><strong>Aporte propio por formalizar.</strong> ${esc(a.aporte)}</p>`) : ''}</li>`).join('')}</ol>
 <h2 id="conceptos">Conceptos</h2>
 <dl class="glosario">${conceptos.map((k) => `<div><dt><a href="${raiz}${urlConcepto(k.id)}">${esc(k.nombre)}</a></dt><dd>${esc(k.definicion)}<span class="meta">${esc(k.fuentes_texto)}</span></dd></div>`).join('')}</dl>
 <h2 id="relaciones">En el círculo vicioso</h2>
@@ -392,7 +432,7 @@ ${grupos.map((g) => `<h2 id="${g.id}">${esc(g.titulo)}</h2><dl class="glosario">
   const url = 'marco-teorico/';
   const raiz = prefijo(url);
   const cuerpo = `<div class="band"><p class="label">Cómo leerlo</p><p class="big">Cuatro constructos que se alimentan entre sí: el diseño fabrica el hábito, el hábito desplaza el propósito y la falta de propósito deriva en uso problemático.</p><p>El malestar que deja el uso problemático vuelve a gatillar el chequeo. La usuaria y el contexto no son parte del círculo: son quién lo vive y dónde ocurre.</p></div>
-<p><a class="boton" href="${raiz}marco-teorico/mapa-interactivo/">Abrir el mapa interactivo</a></p>
+<p class="ver-mas-fila"><a class="ver-mas" href="${raiz}marco-teorico/mapa-interactivo/">Ver el mapa</a></p>
 <h2 id="constructos">Los cuatro constructos</h2>
 <ul class="indice">${CONST.map((c) => filaIndice(`${raiz}${urlConstructo(c.id)}`, esc(c.id.toUpperCase() + ' ' + c.nombre), esc(c.definicion.split('. ')[0]) + '.', 'Vector ' + esc(c.vector.toLowerCase()))).join('')}</ul>
 <h2 id="mas">Glosario y evidencia</h2>
@@ -432,20 +472,20 @@ ${grupos.map((g) => `<h2 id="${g.id}">${esc(g.titulo)}</h2><dl class="glosario">
 <div class="tw"><table><caption class="sr">Comparación de los nueve contextos según cuatro criterios</caption><thead><tr><th scope="col">Contexto</th>${MET.criterios.map((x) => `<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${MET.contextos.map((c) => `<tr${c.elegido ? ' class="top"' : ''}><th scope="row">${c.n}. ${esc(c.titulo)}${c.elegido ? ' <span class="sr">(elegido)</span>' : ''}</th>${c.valores.map((v) => `<td>${nivel(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
 <div class="note"><p>Una advertencia que aplica a cualquier contexto: agregar fricción ayuda a quien chequea por hábito, pero puede aumentar el estrés de quien lo hace de forma compulsiva (${enlaceFuente('koban-2026', raiz, 'Koban, 2026')}). El levantamiento debe distinguir ambos perfiles antes de diseñar.</p></div>
 <h2 id="metodos">Métodos de diseño</h2>
-<p class="row">${chipsEstado('en revisión')}<span class="meta">Por conversar: falta registrar los métodos que ya estás aplicando.</span></p>
+${comentario('En revisión. Por conversar: falta registrar los métodos que ya estás aplicando.')}
 <p class="intro">Propuesta inicial de diez métodos de <em>Universal Methods of Design</em> (Martin y Hanington, 2012). Ninguno es encuesta. Van desde lo que mide la conducta hasta lo que explica su sentido; el número es el del método en el libro.</p>
 <div class="note"><p>Dos límites que advierten las propias fuentes. El autorreporte es poco fiable para gestos tan breves y automáticos: las personas no recuerdan haber tomado el teléfono (Heitmayer y Lahlou, 2021). Y saberse observada cambia la conducta (efecto Hawthorne). Por eso conviene combinar al menos un método que registre conducta con uno que recoja significado.</p></div>
 <div class="metodos">${MET.metodos.map((m, i) => `<details class="metodo" id="metodo-${m.num}"><summary><span class="num" aria-hidden="true">${i + 1}</span><span class="tit"><strong>${esc(m.es)}</strong><span class="meta">${esc(m.en)} · método ${m.num}</span></span><span class="chip">${esc(m.foco)}</span></summary><dl><div><dt>Qué es</dt><dd>${esc(m.que)}</dd></div><div><dt>Cómo aplicarlo</dt><dd>${esc(m.como)}</dd></div><div><dt>Qué entrega</dt><dd>${esc(m.entrega)}</dd></div><div><dt>Cuidado</dt><dd>${esc(m.cuidado)}</dd></div></dl></details>`).join('')}</div>
 <p class="meta" style="margin-top:16px">Fuera de los diez: Love Letter and Breakup Letter (la usuaria le escribe una carta de amor y una de ruptura a su teléfono; número del método <span class="pv">por verificar</span>) y Entrevistas (48), que ya va dentro de varios de los anteriores.</p>
 <p class="meta">Martin, B., y Hanington, B. (2012). <i>Universal methods of design: 100 ways to research complex problems, develop innovative ideas, and design effective solutions</i>. Rockport Publishers.</p>
 <h2 id="plan-minimo">Plan mínimo</h2>
-<p class="row">${chipsEstado('en revisión')}<span class="meta">Propuesta para discutir con la profesora</span></p>
+${comentario('En revisión. Propuesta para discutir con la profesora.')}
 <p class="intro">Cuatro métodos bien hechos con pocas participantes entregan más que diez superficiales. Calza con la indicación de la profesora Manns: muestra por conveniencia, calidad antes que cantidad.</p>
 <ol class="pasos-plan">${MET.plan.map((p) => `<li><h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p></li>`).join('')}</ol>
 <h3 style="margin-top:32px">Qué responde cada paso</h3>
 <div class="tw"><table><thead><tr><th scope="col">Pregunta</th><th scope="col">Método</th><th scope="col">Constructo que alimenta</th></tr></thead><tbody>${MET.preguntas.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>
 <h2 id="aspectos-eticos">Aspectos éticos</h2>
-<p class="row">${chipsEstado('pendiente')}</p>
+${comentario('Pendiente.')}
 <ul class="contenido-lista"><li>Consentimiento informado por escrito.</li><li>Datos anónimos.</li><li>La participante puede retirarse en cualquier momento.</li><li>Si se usan capturas de pantalla o fotos, que no aparezcan terceros ni conversaciones privadas.</li><li>En observación en espacios públicos, no registrar caras ni datos de personas identificables.</li></ul>
 <p class="meta">Falta cerrar la versión final con la profesora.</p>`;
   escribir(url, pagina({ url, titulo: 'Marco metodológico', label: 'Capítulo 3', resumen: 'Para quién, dónde y qué se observa, con qué métodos y bajo qué resguardos éticos.', estado: 'en revisión', actualizado: '2026-12-02', cuerpo, titulos, rastro: [{ titulo: 'Marco metodológico' }] }));
@@ -479,7 +519,7 @@ for (const n of NAV.filter((x) => x.grupo && x.url && !x.proximamente)) {
 <p class="meta">${nCitas} ${nCitas === 1 ? 'cita' : 'citas'}${f.verificacion.apa !== 'verificado' ? ' · APA por verificar' : ''}</p>
 </article>`;
   }).join('\n');
-  const cuerpo = `<div class="note"><p>Las 16 fuentes formales del proyecto. Cada una es núcleo (pilar) de un constructo y puede servir de apoyo en otros. El constructo núcleo sale de la carpeta Bibliografía/C1 a C4; los apoyos, de las referencias cruzadas de la página BASE.</p></div>
+  const cuerpo = `${comentario(`<p>Las 16 fuentes formales del proyecto. Cada una es núcleo (pilar) de un constructo y puede servir de apoyo en otros. El constructo núcleo sale de la carpeta Bibliografía/C1 a C4; los apoyos, de las referencias cruzadas de la página BASE.</p>`)}
 <details class="filtros-caja" open><summary>Filtros</summary><div class="filtros">${filtroC}${filtroR}<p class="row"><span id="contador" class="estado-lista" role="status" aria-live="polite"></span><button type="button" class="fbtn" id="limpiar">Quitar filtros</button></p></div></details>
 <div class="grid g2" data-filtrable>${tarjetas}</div>
 <p class="vacio" id="sin-resultados" hidden>Ninguna fuente cumple esos filtros. Prueba con otro constructo o quita el filtro de rol.</p>`;
@@ -514,7 +554,7 @@ FUENTES.forEach((f, i) => {
 ${f.pdf_local ? `<dt>PDF local</dt><dd><code>docs/${esc(f.pdf_local)}</code><br><span class="meta">Solo en tu computador: los PDF no se suben al repositorio. Con el PDF en esa carpeta, el enlace «PDF» de cada cita lo abre en su página.</span></dd>` : ''}
 <dt>Citas</dt><dd>${citas.length} en total${porVerificar ? `, ${porVerificar} con página por verificar` : ', todas con página verificada'}. <a href="${raiz}fuentes/citas/?fuente=${f.id}">Verlas en el buscador de citas</a></dd>
 </dl>
-${notaVerif.length ? `<div class="note"><p>${notaVerif.join(' ')}</p></div>` : ''}
+${notaVerif.length ? comentario(notaVerif.join(' ')) : ''}
 <h2 id="resumen">Resumen</h2>
 <p>${esc(f.resumen || '')}</p>
 ${conceptos.length ? `<h2 id="conceptos">Conceptos que sustenta</h2><div class="grid g2">${conceptos.map((k) => `<a class="card enlace" href="${raiz}marco-teorico/conceptos/${k.id}/"><p class="label">${esc(k.constructo ? CONSTRUCTOS[k.constructo] : 'Concepto general')}</p><h3>${esc(k.nombre)}</h3><p>${esc(k.definicion)}</p><p class="meta">${esc(k.fuentes_texto)}</p></a>`).join('')}</div>` : ''}
@@ -542,7 +582,7 @@ ${!claves.length && !extractos.length ? '<p class="vacio">Todavía no hay citas 
 <p class="row"><span id="contador" class="estado-lista" role="status" aria-live="polite"></span><button type="button" class="fbtn" id="limpiar">Quitar filtros</button></p>
 </div></details>`;
   const orden = [...CITAS].sort((a, b) => (a.tipo === b.tipo ? 0 : a.tipo === 'clave' ? -1 : 1) || F[a.fuente].corto.localeCompare(F[b.fuente].corto, 'es'));
-  const cuerpo = `<div class="note"><p>Las citas van en inglés, tal como están en la fuente. Las <strong>citas clave</strong> vienen de la página BASE; los <strong>extractos</strong>, de los archivos Citas-* de cada fuente. Cada página se comprobó buscando el texto en el PDF. En Anderson y Wood, Flayelle et al. y Mostyn Sullivan y George se calculó contando desde la primera página del artículo, porque el PDF no trae la paginación impresa.</p></div>
+  const cuerpo = `${comentario(`<p>Las citas van en inglés, tal como están en la fuente. Las <strong>citas clave</strong> vienen de la página BASE; los <strong>extractos</strong>, de los archivos Citas-* de cada fuente. Cada página se comprobó buscando el texto en el PDF. En Anderson y Wood, Flayelle et al. y Mostyn Sullivan y George se calculó contando desde la primera página del artículo, porque el PDF no trae la paginación impresa.</p>`)}
 ${filtros}
 <div data-filtrable>${orden.map((c) => bloqueCita(c, raiz)).join('\n')}</div>
 <p class="vacio" id="sin-resultados" hidden>Ninguna cita cumple esos filtros. Prueba con otra palabra o quita algún filtro.</p>`;

@@ -38,3 +38,13 @@ Base 4: `--s1` 4, `--s2` 8, `--s3` 12, `--s4` 16, `--s5` 24, `--s6` 32, `--s7` 4
 ## Reglas de lectura
 
 Destacados, definiciones, citas y notas usan la misma regla a la izquierda (`--regla`, 3 px). Acento para lo importante, gris para lo secundario.
+
+## Piezas de página
+
+- **Fecha y estado:** arriba a la derecha de la cabecera. "Vigente" no se muestra; "En revisión" y "Pendiente" sí, en texto.
+- **Autores citados:** itálica subrayada en `--autor` (azul claro), para no competir con el acento.
+- **Citas:** atribución en APA, `(Autor, año, p. x)`.
+- **Comentarios de trabajo** (`comentario()` en build, `[[comentario:texto]]` en Markdown): burbuja gris con avatar. En pantallas anchas se van al margen derecho cuando tienen prosa al lado.
+- **Ver más:** enlace pequeño al final de la sección, en vez de botones "Abrir...".
+- **Palabras clave:** etiquetas desplegables (`[[clave:id|texto]]`) que muestran la definición.
+- **Imagen pendiente** (`[[imagen:concepto]]`): caja 3:2 que describe la imagen que va ahí.
