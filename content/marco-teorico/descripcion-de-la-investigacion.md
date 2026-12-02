@@ -1,14 +1,12 @@
 ---
-titulo: Antecedentes y problema
-label: Planteamiento
-resumen: Qué muestra la literatura sobre el gesto de revisar el celular y por qué ese gesto, cuando no tiene propósito, es un problema.
+titulo: Descripción de la investigación
+label: Capítulo 2 · Marco teórico
+resumen: Lo que muestran los estudios sobre el gesto de revisar el celular, y por qué ese gesto, cuando no tiene propósito, es un problema.
 estado: en revisión
 actualizado: 2026-12-02
 ---
 
-<div class="note"><p>Esta página está armada con los datos que ya usa la página BASE, todos de las fuentes formales. Falta el análisis propio de antecedentes que te propusiste el 27 de octubre; por eso queda «en revisión».</p></div>
-
-## Antecedentes
+## Qué muestran los estudios
 
 ### El gesto parte de la persona, no del teléfono
 
@@ -37,22 +35,3 @@ Al medir el propósito con que se abre cada aplicación, el uso no intencional r
 ### Evidencia propia
 
 Tienes observación documentada de revisión del celular en cines, teatros y reuniones familiares y sociales: contextos donde revisar el teléfono no está bien visto y donde igual ocurre. [[pv]] Falta formalizarla (fecha, lugares, cómo se registró) para usarla como antecedente.
-
-## El problema
-
-Revisar el celular dejó de ser una decisión. Es un gesto automático que la persona inicia sola, y el uso que parte sin un objetivo es el que más se lamenta después.
-
-<div class="band">
-<p class="label">Por qué es problemático</p>
-<p class="big">Es un círculo vicioso: está diseñado para que ocurra y se alimenta solo.</p>
-<p>El malestar gatilla el uso y el uso sin sentido deja malestar. Combina pérdida de control con consecuencias en la vida diaria, sin llegar a ser reconocido como una adicción.</p>
-</div>
-
-- **Está diseñado para que ocurra.** Los patrones de captura de atención son recurrentes y están catalogados ([[fuente:monge-roffarello-2023]]).
-- **Combina pérdida de control y deterioro funcional**, los dos criterios que vuelven problemático un uso ([[fuente:vanden-abeele-2021]]).
-- **No es una adicción.** La evidencia no alcanza para llamarlo así; el término es uso problemático ([[fuente:panova-carbonell-2018]]).
-- **Es inconsciente.** Quien lo vive no lo reconoce como problema, así que no va a pedir una solución y preguntarle directamente por su uso no basta para conocerlo ([[fuente:heitmayer-lahlou-2021]]; [[fuente:dekker-2025]]).
-
-[[cita:vanden-abeele-2021-01]]
-
-[[cita:panova-carbonell-2018-01]]

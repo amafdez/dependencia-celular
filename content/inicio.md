@@ -1,36 +1,28 @@
 ---
 titulo: Dependencia celular
-label: Proyecto de título · Diseño UDD
-resumen: Investigación de diseño sobre el gesto de revisar el celular sin propósito. Aquí está todo el proyecto en un solo lugar: el problema, el marco teórico, las fuentes y las citas, conectados entre sí.
-estado: vigente
+descripcion: Proyecto de título de Diseño, Universidad del Desarrollo. Investigación sobre el gesto de revisar el celular sin propósito.
+estado: en revisión
 actualizado: 2026-12-02
+cabecera: no
+toc: no
 ---
 
-<div class="band">
-<p class="label">En una frase</p>
-<p class="big">Diseño una alternativa para desentrenar el gesto de revisar el celular sin propósito en universitarias de 20 a 24 años, mientras estudian solas.</p>
-<p>Lo hago a partir de entender cómo se relacionan los mecanismos adictivos del diseño, el hábito de chequeo y la intencionalidad de uso con que el uso del smartphone se vuelva problemático.</p>
-</div>
+<header class="portada">
+<p class="portada-sup">Proyecto de título · Diseño · Universidad del Desarrollo · 2026</p>
+<h1>Dependencia celular</h1>
+<p class="portada-tesis">Diseño para desentrenar el gesto de revisar el celular sin propósito, en universitarias de 20 a 24 años que estudian solas.</p>
+</header>
 
-## Índice y estado
+<section class="resumen-memoria" aria-labelledby="resumen">
+<h2 id="resumen">Resumen</h2>
+<p class="borrador"><span class="chip est-borrador">Borrador</span> Redactado a partir del contenido del sitio. Falta tu revisión.</p>
 
-<div class="tw"><table>
-<thead><tr><th>Parte</th><th>Estado</th><th>Qué falta</th></tr></thead>
-<tbody>
-<tr><td><a href="/planteamiento/usuaria-y-contexto/">Usuaria y contexto</a></td><td><span class="chip est-vigente">Vigente</span></td><td>Decidir si se acota a una carrera.</td></tr>
-<tr><td><a href="/planteamiento/pregunta-y-objetivos/">Pregunta y objetivos</a></td><td><span class="chip est-revision">En revisión</span></td><td>Reescribirlos y alinear la pregunta con la usuaria vigente.</td></tr>
-<tr><td><a href="/planteamiento/antecedentes-y-problema/">Antecedentes y problema</a></td><td><span class="chip est-revision">En revisión</span></td><td>Antecedentes con análisis propio.</td></tr>
-<tr><td><a href="/marco-teorico/">Marco teórico: C1 a C4</a></td><td><span class="chip est-vigente">Vigente</span></td><td>Formalizar la observación propia como antecedente de C3.</td></tr>
-<tr><td><a href="/fuentes/">Fuentes</a> y <a href="/fuentes/citas/">citas</a></td><td><span class="chip est-vigente">Vigente</span></td><td>Volumen y páginas finales de Demetrovics et al. (2025).</td></tr>
-<tr><td><a href="/metodologia/">Metodología</a></td><td><span class="chip est-revision">En revisión</span></td><td>Muestra, diagrama metodológico y aspectos éticos finales.</td></tr>
-<tr><td>Oportunidad</td><td><span class="chip est-borrador">Borrador</span></td><td>Elegir el proyecto de la exploración. <a href="/pendientes/">Ver pendientes</a></td></tr>
-</tbody></table></div>
+Revisar el celular se volvió un gesto automático: casi nueve de cada diez veces lo inicia la persona y no una notificación, y el uso que parte sin propósito es el que más arrepentimiento deja después. Este proyecto estudia cómo los mecanismos adictivos del diseño, el hábito de chequeo y la intencionalidad de uso se relacionan con que el uso del smartphone se vuelva problemático, en mujeres universitarias de 20 a 24 años que estudian solas con el teléfono a la vista. La literatura coincide en que no se trata de una adicción sino de un uso problemático, marcado por la pérdida de control y el deterioro funcional, y en que quitar las notificaciones, apelar a la voluntad o restringir el tiempo de uso no basta para cambiarlo. Lo que no dice es con qué reemplazar el gesto. A partir de ese vacío, el proyecto propone diseñar una alternativa que desentrene el chequeo sin propósito y devuelva fricción e intención al momento del desbloqueo.
 
-## El círculo vicioso
+<p class="palabras-clave"><strong>Palabras clave:</strong> uso problemático del smartphone, hábito de chequeo, mecanismos adictivos, intencionalidad de uso, desbloqueo.</p>
+</section>
 
-Los cuatro constructos no están en fila: forman un círculo que se sostiene solo, con el diseño en el centro alimentándolo. La usuaria y el contexto no son parte del círculo: la usuaria es quien lo vive y el contexto es donde ocurre.
-
-<div class="circ">
+<figure class="figura">
 <svg viewBox="0 0 1000 480" role="img" aria-label="Círculo vicioso: el hábito de chequeo desplaza la intencionalidad, que deriva en uso problemático, que deja malestar, que vuelve a gatillar el hábito. En el centro, los mecanismos adictivos alimentan cada paso.">
 <defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b4052"/></marker>
 <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7d075c"/></marker></defs>
@@ -56,8 +48,11 @@ Los cuatro constructos no están en fila: forman un círculo que se sostiene sol
 <g><rect x="128" y="217" width="196" height="56" rx="20" fill="#f6eaf2" stroke="#7d075c" stroke-width="1.5"/><text x="226" y="241" text-anchor="middle" font-size="15" font-weight="700" fill="#2b4052">Malestar</text><text x="226" y="259" text-anchor="middle" font-size="13" fill="#3f5e78">aburrimiento, estrés, culpa</text></g>
 <g><rect x="396" y="216" width="208" height="58" rx="20" fill="#7d075c"/><text x="500" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">C2 Mecanismos</text><text x="500" y="258" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">adictivos</text></g>
 </svg>
-</div>
+<figcaption>Figura 1. El círculo vicioso entre los cuatro constructos. Elaboración propia. <a href="/marco-teorico/mapa-interactivo/">Ver el mapa completo</a></figcaption>
+</figure>
 
-<p><a class="enlace-mapa" href="/marco-teorico/mapa-interactivo/">Abrir el mapa interactivo completo, con conceptos y fuentes</a></p>
+<section aria-labelledby="indice">
+<h2 id="indice">Índice</h2>
 
-<p class="meta" style="margin-top:16px">Para buscar cualquier cosa desde cualquier página: <kbd>Ctrl K</kbd> o <kbd>Cmd K</kbd>.</p>
+[[indice]]
+</section>

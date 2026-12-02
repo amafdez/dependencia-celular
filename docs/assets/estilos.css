@@ -409,3 +409,142 @@ textarea.notas{width:100%;max-width:72ch;font:400 15px/22px var(--font-sans);col
   ol.pasos-plan li:nth-child(3){border-left:0}
   ol.pasos-plan li:nth-child(n+3){border-top:1px solid var(--border)}
 }
+
+/* =========================================================
+   Lectura (dic 2026): capa que prioriza leer cómodo.
+   Prosa en Literata; interfaz y títulos en Arial Nova.
+   ========================================================= */
+:root{--font-lectura:"Literata",Georgia,"Times New Roman",serif;--medida:40rem;--ancho:60rem}
+body{background:#fff}
+.side{background:var(--surface);border-right:1px solid var(--border)}
+.cuerpo{padding:40px 56px 96px;max-width:none}
+main{max-width:var(--ancho)}
+.principal>*,.contenido>*{max-width:var(--medida)}
+.principal>.mapwrap,.principal>.tw,.principal>.grid,.principal>.metodos,.principal>.gantt,.principal>.tareas,.principal>.filtros-caja,.principal>[data-filtrable],.principal>ol.pasos-plan,.principal>.glosario,.principal>.indice,.principal>.figura,.contenido>.tw,.contenido>.grid,.contenido>.circ,.contenido>.figura{max-width:var(--ancho)}
+
+/* Tipografía */
+main p,.principal li,.principal dd,.contenido li{font-family:var(--font-lectura);font-size:18px;line-height:1.7}
+.cita .pie,.cita .pie *,.migas *,.nav *{font-family:var(--font-sans)}
+p{max-width:var(--medida);margin:0 0 1em}
+h1{font:700 44px/1.1 var(--font-sans);letter-spacing:-.02em;margin:0 0 16px;max-width:22ch}
+h2{font:700 30px/1.2 var(--font-sans);letter-spacing:-.01em;margin:72px 0 20px}
+h3{font:700 21px/1.3 var(--font-sans);margin:40px 0 10px}
+.contenido h2+p,.principal h2+p{margin-top:0}
+.label{font:400 15px/20px var(--font-sans);letter-spacing:0;text-transform:none;color:var(--text-secondary);margin:0 0 8px}
+.meta{font:400 14px/20px var(--font-sans);letter-spacing:0}
+.cabecera{margin:8px 0 40px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+.cabecera .resumen{font:400 21px/1.55 var(--font-lectura);color:var(--text-secondary);max-width:36rem;margin:0 0 16px}
+.intro{font-family:var(--font-lectura);font-size:18px}
+.contenido ul,.contenido ol{padding-left:1.2em}
+.contenido li{margin-bottom:.5em}
+.contenido a,.principal p a{text-underline-offset:3px;text-decoration-thickness:1px}
+strong{font-weight:600}
+
+/* Etiquetas: minúscula, discretas */
+.chip{font:600 13px/18px var(--font-sans);letter-spacing:0;text-transform:none;padding:3px 10px}
+.nav .prox small,.nav a small,.nav .grupo-btn small{font:400 12px/16px var(--font-sans);letter-spacing:0;text-transform:none}
+th{font:600 13px/18px var(--font-sans);letter-spacing:0;text-transform:none}
+.fbtn{font:600 14px/18px var(--font-sans);letter-spacing:0;text-transform:none}
+.filtros legend,.filtros-caja>summary{font:600 14px/20px var(--font-sans);letter-spacing:0;text-transform:none}
+.btn-menu{letter-spacing:0;text-transform:none;font:600 14px/16px var(--font-sans)}
+.marca small{letter-spacing:0;text-transform:none;font:400 12px/14px var(--font-sans)}
+
+/* Navegación lateral más liviana */
+.nav a,.nav .grupo-btn,.nav .prox{border-radius:8px;border:0;border-left:3px solid transparent;padding:8px 12px}
+.nav a:hover,.nav .grupo-btn:hover{background:#fff}
+.nav a[aria-current="page"]{background:#fff;border-left-color:var(--accent);color:var(--accent);font-weight:700}
+.nav .grupo-btn.activo{color:var(--text-primary)}
+
+/* Destacados: texto, no cajas */
+.band{background:none;color:var(--text-primary);border-radius:0;border-left:4px solid var(--accent);padding:4px 0 4px 28px;margin:32px 0}
+.band .label{color:var(--text-secondary)}
+.band .big{font:400 26px/1.45 var(--font-lectura);color:var(--text-primary);max-width:34rem;margin:0 0 16px}
+.band p{color:var(--text-secondary)}
+.band a,.band .enlace-mapa{color:var(--accent)}
+.band .t{border-bottom-color:var(--slate-grey)}
+.definicion .def{font-family:var(--font-lectura);font-weight:400}
+.note{border:0;border-radius:0;border-left:2px solid var(--border);padding:2px 0 2px 20px;font:400 16px/1.6 var(--font-lectura);color:var(--text-secondary);margin:24px 0}
+.note p{font-size:16px}
+.card p,.card dd,ol.args p,.lista-enlaces li,.tarea p,.metodo dd,.contexto dd,.glosario dd,.indice li>p{font-family:var(--font-lectura)}
+.card p{font-size:16px;line-height:1.55}
+.card{border-radius:12px}
+
+/* Citas: como citas, no como tarjetas */
+.cita{background:none;border:0;border-left:3px solid var(--alabaster-grey);border-radius:0;padding:4px 0 4px 24px;margin:28px 0;max-width:var(--medida);gap:10px}
+.cita.clave{border-left-color:var(--accent)}
+.cita blockquote{font:italic 400 18px/1.65 var(--font-lectura);color:var(--text-primary)}
+.cita blockquote p{font:inherit}
+.cita .pie{font:400 14px/20px var(--font-sans);gap:4px 14px}
+.cita .pie .row{gap:6px}
+.cita .pie .chip{background:none;border:0;padding:0;color:var(--text-secondary);font-weight:400}
+.cita .pie .chip.pl{color:var(--accent);font-weight:600}
+.cita .pie .chip+.chip::before{content:"·";margin-right:6px;color:var(--cool-steel)}
+.cita .enlaces{margin-left:0}
+.cita .enlaces a{font:600 14px/20px var(--font-sans)}
+.cita .nota{font:400 16px/1.55 var(--font-lectura);color:var(--text-secondary)}
+.cita.larga:not(.abierta) blockquote::after{background:linear-gradient(rgba(255,255,255,0),#fff)}
+.cita:target{box-shadow:none;background:var(--accent-soft)}
+
+/* Migas sobre fondo blanco */
+.migas{margin:-40px -56px 32px;padding:14px 56px;background:rgba(255,255,255,.95)}
+.migas-seccion summary{background:none;padding:2px 0;color:var(--accent)}
+
+@media (max-width:899px){
+  .cuerpo{padding:24px 20px 64px}
+  .migas{margin:-24px -20px 20px;padding:10px 20px}
+  h1{font-size:32px}
+  h2{font-size:25px;margin-top:56px}
+  main p,.principal li,.principal dd,.contenido li{font-size:17px}
+  .cabecera .resumen{font-size:19px}
+  .band{padding-left:20px}
+  .band .big{font-size:21px}
+  .cita{padding-left:16px}
+}
+
+/* Portada */
+.portada{padding:24px 0 40px;margin-bottom:8px;border-bottom:1px solid var(--border)}
+.portada-sup{font:400 15px/20px var(--font-sans)!important;color:var(--text-secondary);margin:0 0 20px}
+.portada h1{font:700 clamp(48px,7vw,88px)/.98 var(--font-sans);letter-spacing:-.035em;margin:0 0 24px;max-width:none;color:var(--charcoal-blue)}
+.portada-tesis{font:400 clamp(21px,2.2vw,26px)/1.45 var(--font-lectura)!important;color:var(--text-primary);max-width:34rem!important;margin:0}
+.resumen-memoria h2{margin-top:48px}
+.borrador{font:400 14px/20px var(--font-sans)!important;color:var(--text-secondary);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.palabras-clave{font-size:16px!important;color:var(--text-secondary)}
+.palabras-clave strong{color:var(--text-primary)}
+
+/* Figuras numeradas */
+.figura{margin:48px 0;max-width:var(--ancho)}
+.figura .circ{margin:0;border-radius:12px}
+.figura figcaption{font:400 14px/20px var(--font-sans);color:var(--text-secondary);margin-top:12px;max-width:var(--medida)}
+
+/* Índice de capítulos */
+.indice-capitulos{list-style:none;margin:0;padding:0;border-top:1px solid var(--border);max-width:var(--ancho)!important}
+.indice-capitulos li{margin:0;font-family:var(--font-sans)}
+.indice-capitulos a{display:grid;grid-template-columns:56px minmax(0,1fr) auto;column-gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--border);text-decoration:none;color:var(--text-primary)}
+.indice-capitulos a:hover .cap-tit{color:var(--accent)}
+.indice-capitulos .ncap{font:700 28px/1 var(--font-sans);color:var(--accent);grid-row:1 / span 2}
+.indice-capitulos .cap-tit{font:700 21px/1.3 var(--font-sans)}
+.indice-capitulos .cap-desc{grid-column:2;font:400 16px/1.5 var(--font-lectura);color:var(--text-secondary);margin-top:2px}
+.indice-capitulos .chip{grid-column:3;grid-row:1;align-self:center}
+
+/* Navegación: número de capítulo y herramientas */
+.nav .ncap{display:inline-block;width:20px;font-weight:700;color:var(--accent);flex:none}
+.nav .herramienta a{color:var(--text-secondary);font-size:13px}
+
+/* Fichas de datos */
+.ficha{margin:0 0 8px;border-top:1px solid var(--border);max-width:var(--ancho)!important}
+.ficha>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:14px 0;border-bottom:1px solid var(--border)}
+.ficha dt{font:600 15px/1.6 var(--font-sans);color:var(--text-secondary)}
+.ficha dd{margin:0;font:400 17px/1.6 var(--font-lectura);max-width:var(--medida)}
+.vacio-capitulo{color:var(--text-secondary);font-style:italic}
+
+@media (max-width:899px){
+  .indice-capitulos a{grid-template-columns:40px minmax(0,1fr)}
+  .indice-capitulos .chip{grid-column:2;grid-row:auto;justify-self:start;margin-top:8px}
+  .indice-capitulos .ncap{font-size:22px}
+  .ficha>div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .ficha .pv{white-space:normal}
+}
+
+/* Fichas de contexto y método: texto compacto dentro de columnas */
+.principal .metodo dd{font:400 15px/1.55 var(--font-lectura);max-width:none}
+.principal .metodo dt{font:600 13px/18px var(--font-sans);letter-spacing:0;text-transform:none}

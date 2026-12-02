@@ -1,97 +1,25 @@
 [
- {
-  "titulo": "Inicio",
-  "url": ""
- },
- {
-  "grupo": "Planteamiento",
-  "id": "planteamiento",
-  "url": "planteamiento/",
-  "items": [
-   {
-    "titulo": "Antecedentes y problema",
-    "url": "planteamiento/antecedentes-y-problema/"
-   },
-   {
-    "titulo": "Pregunta y objetivos",
-    "url": "planteamiento/pregunta-y-objetivos/"
-   },
-   {
-    "titulo": "Usuaria y contexto",
-    "url": "planteamiento/usuaria-y-contexto/"
-   }
-  ]
- },
- {
-  "grupo": "Marco teórico",
-  "id": "marco",
-  "url": "marco-teorico/",
-  "items": [
-   {
-    "titulo": "Mapa interactivo",
-    "url": "marco-teorico/mapa-interactivo/"
-   },
-   {
-    "titulo": "C1 Uso problemático",
-    "url": "marco-teorico/c1-uso-problematico/"
-   },
-   {
-    "titulo": "C2 Mecanismos adictivos",
-    "url": "marco-teorico/c2-mecanismos-adictivos/"
-   },
-   {
-    "titulo": "C3 Hábito de chequeo",
-    "url": "marco-teorico/c3-habito-de-chequeo/"
-   },
-   {
-    "titulo": "C4 Intencionalidad de uso",
-    "url": "marco-teorico/c4-intencionalidad-de-uso/"
-   },
-   {
-    "titulo": "Conceptos",
-    "url": "marco-teorico/conceptos/"
-   },
-   {
-    "titulo": "El vacío",
-    "url": "marco-teorico/el-vacio/"
-   }
-  ]
- },
- {
-  "titulo": "Estado del arte",
-  "proximamente": true
- },
- {
-  "titulo": "Metodología",
-  "url": "metodologia/"
- },
- {
-  "titulo": "Oportunidad",
-  "proximamente": true
- },
- {
-  "sep": true
- },
- {
-  "grupo": "Fuentes",
-  "id": "fuentes",
-  "items": [
-   {
-    "titulo": "Biblioteca",
-    "url": "fuentes/"
-   },
-   {
-    "titulo": "Citas",
-    "url": "fuentes/citas/"
-   }
-  ]
- },
- {
-  "titulo": "Pendientes",
-  "url": "pendientes/"
- },
- {
-  "titulo": "Registro de cambios",
-  "url": "registro-de-cambios/"
- }
+ {"titulo": "Portada", "url": ""},
+ {"n": 1, "titulo": "Introducción", "url": "introduccion/", "desc": "Problema, justificación, pregunta y objetivos."},
+ {"n": 2, "grupo": "Marco teórico", "id": "marco", "url": "marco-teorico/", "desc": "Glosario, los cuatro constructos, el mapa y la descripción de la investigación.", "items": [
+  {"titulo": "Descripción de la investigación", "url": "marco-teorico/descripcion-de-la-investigacion/"},
+  {"titulo": "Glosario de conceptos", "url": "marco-teorico/conceptos/"},
+  {"titulo": "C1 Uso problemático", "url": "marco-teorico/c1-uso-problematico/"},
+  {"titulo": "C2 Mecanismos adictivos", "url": "marco-teorico/c2-mecanismos-adictivos/"},
+  {"titulo": "C3 Hábito de chequeo", "url": "marco-teorico/c3-habito-de-chequeo/"},
+  {"titulo": "C4 Intencionalidad de uso", "url": "marco-teorico/c4-intencionalidad-de-uso/"},
+  {"titulo": "Mapa interactivo", "url": "marco-teorico/mapa-interactivo/"}
+ ]},
+ {"n": 3, "titulo": "Marco metodológico", "url": "marco-metodologico/", "desc": "Parámetros de la investigación, métodos de diseño y aspectos éticos."},
+ {"n": 4, "titulo": "Estado del arte", "url": "estado-del-arte/", "desc": "Referentes y proyectos que ya abordan el problema."},
+ {"n": 5, "titulo": "Oportunidad de diseño", "url": "oportunidad/", "desc": "El vacío y cómo se baja a una intervención."},
+ {"n": 6, "titulo": "Desarrollo", "url": "desarrollo/", "desc": "Iteraciones, decisiones de forma y prototipos."},
+ {"n": 7, "titulo": "Validación", "url": "validacion/", "desc": "Pruebas con usuarias y sus resultados."},
+ {"n": 8, "grupo": "Fuentes y citas", "id": "fuentes", "url": "fuentes/", "desc": "Las 16 fuentes con su ficha y las 246 citas.", "items": [
+  {"titulo": "Biblioteca", "url": "fuentes/"},
+  {"titulo": "Citas", "url": "fuentes/citas/"}
+ ]},
+ {"sep": true},
+ {"titulo": "Organización", "url": "organizacion/", "herramienta": true},
+ {"titulo": "Registro de cambios", "url": "registro-de-cambios/", "herramienta": true}
 ]
