@@ -183,3 +183,18 @@ if(dlg){
   ta.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){try{localStorage.setItem(K,ta.value);if(est)est.textContent='Guardado en este navegador.'}catch(e){if(est)est.textContent='No se pudo guardar.'}},400)});
 })();
 })();
+
+// Palabras clave: una sola etiqueta abierta a la vez; Esc o clic afuera la cierra.
+(function(){
+  var tags=[].slice.call(document.querySelectorAll('details.tag'));
+  if(!tags.length)return;
+  tags.forEach(function(t){t.addEventListener('toggle',function(){if(t.open)tags.forEach(function(o){if(o!==t)o.open=false})})});
+  document.addEventListener('click',function(e){if(!e.target.closest('details.tag'))tags.forEach(function(o){o.open=false})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')tags.forEach(function(o){if(o.open){o.open=false;o.querySelector('summary').focus()}})});
+})();
+
+// Si la dirección apunta a un desplegable (por ejemplo #argumento-2), se abre.
+(function(){
+  function abrir(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(decodeURIComponent(id));if(el&&el.tagName==='DETAILS'){el.open=true;el.scrollIntoView()}}
+  abrir();window.addEventListener('hashchange',abrir);
+})();

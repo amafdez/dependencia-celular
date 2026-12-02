@@ -53,12 +53,10 @@ function draw(){
 }
 var T={c:'Constructo',k:'Concepto',a:'Fuente',g:'Concepto general',u:'Usuaria y contexto',v:'Oportunidad de diseño'};
 var G={c:'Constructos',k:'Conceptos',a:'Fuentes',g:'Conceptos generales',u:'Usuaria y contexto',v:'Oportunidad de diseño'};
-var ABRIR={c:'Abrir el constructo',k:'Abrir el concepto',a:'Abrir la ficha de la fuente',g:'Abrir el concepto',u:'Ver usuaria y contexto',v:'Leer sobre el vacío'};
 function detalle(){
-  if(!sel){det.innerHTML='<p class="label">Detalle</p><p>Selecciona un nodo del mapa con un clic o con Tab y Enter. Las flechas gruesas entre constructos forman el círculo vicioso. Las líneas delgadas unen cada concepto con las fuentes que lo sostienen; las punteadas moradas conectan a la usuaria y el contexto, que no son parte del círculo sino quién lo vive y dónde ocurre. Al centro está el vacío, la oportunidad de diseño.</p>';return}
-  var n=byId[sel];var ns=Array.from(neigh(sel)).filter(function(x){return x!==sel}).map(function(x){return byId[x]});
-  var grp=function(t){var a=ns.filter(function(x){return x.t===t});return a.length?'<p class="label" style="margin-top:12px">'+G[t]+'</p><div class="row">'+a.map(function(x){return '<button type="button" class="fbtn fbtn-min" data-go="'+x.id+'">'+esc(x.l)+'</button>'}).join('')+'</div>':''};
-  det.innerHTML='<p class="label">'+T[n.t]+(n.g?' · '+esc(byId[n.g].l):'')+'</p><h3>'+esc(n.l)+'</h3>'+(n.d?'<p>'+n.d+'</p>':'')+(n.href?'<p><a href="'+R+n.href+'"><strong>'+ABRIR[n.t]+'</strong></a></p>':'')+grp('v')+grp('c')+grp('g')+grp('k')+grp('u')+grp('a');
+  if(!sel){det.innerHTML='<p class="label">Vista previa</p><p>Selecciona un nodo para ver qué es. El mapa marca con qué se conecta.</p>';return}
+  var n=byId[sel];
+  det.innerHTML='<p class="label">'+T[n.t]+(n.g?' · '+esc(byId[n.g].l):'')+'</p><h3>'+esc(n.l)+'</h3>'+(n.d?'<p>'+n.d+'</p>':'')+(n.href?'<a class="ver-mas" href="'+R+n.href+'">Ver más</a>':'');
 }
 function pick(id){sel=(sel===id)?null:id;draw();detalle();var g=svg.querySelector('[data-id="'+id+'"]');if(g)g.focus()}
 var svg=document.getElementById('gmap'),det=document.getElementById('detail'),fil=document.getElementById('filters');

@@ -11,15 +11,16 @@ toc: no
 <p class="portada-sup">Proyecto de título · Diseño · Universidad del Desarrollo · 2026</p>
 <h1>Dependencia celular</h1>
 <p class="portada-tesis">Diseño para desentrenar el gesto de revisar el celular sin propósito, en universitarias de 20 a 24 años que estudian solas.</p>
+[[imagen:Retrato plano y dibujado: el rostro de una universitaria se estira hacia el teléfono que sostiene, mientras su cuaderno queda atrás.]]
 </header>
 
 <section class="resumen-memoria" aria-labelledby="resumen">
 <h2 id="resumen">Resumen</h2>
-<p class="borrador"><span class="chip est-borrador">Borrador</span> Redactado a partir del contenido del sitio. Falta tu revisión.</p>
+[[comentario:Borrador. Lo redacté a partir del contenido del sitio; falta tu revisión.]]
 
 Revisar el celular se volvió un gesto automático: casi nueve de cada diez veces lo inicia la persona y no una notificación, y el uso que parte sin propósito es el que más arrepentimiento deja después. Este proyecto estudia cómo los mecanismos adictivos del diseño, el hábito de chequeo y la intencionalidad de uso se relacionan con que el uso del smartphone se vuelva problemático, en mujeres universitarias de 20 a 24 años que estudian solas con el teléfono a la vista. La literatura coincide en que no se trata de una adicción sino de un uso problemático, marcado por la pérdida de control y el deterioro funcional, y en que quitar las notificaciones, apelar a la voluntad o restringir el tiempo de uso no basta para cambiarlo. Lo que no dice es con qué reemplazar el gesto. A partir de ese vacío, el proyecto propone diseñar una alternativa que desentrene el chequeo sin propósito y devuelva fricción e intención al momento del desbloqueo.
 
-<p class="palabras-clave"><strong>Palabras clave:</strong> uso problemático del smartphone, hábito de chequeo, mecanismos adictivos, intencionalidad de uso, desbloqueo.</p>
+<div class="palabras-clave"><p class="label">Palabras clave</p><div class="tags">[[clave:c1|Uso problemático del smartphone]] [[clave:c3|Hábito de chequeo]] [[clave:c2|Mecanismos adictivos]] [[clave:c4|Intencionalidad de uso]] [[clave:desbloqueo|Desbloqueo]]</div></div>
 </section>
 
 <figure class="figura">
