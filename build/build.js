@@ -63,8 +63,9 @@ function comentario(html) {
 }
 // Imagen pendiente: marca el lugar y el concepto que debe ilustrar.
 function imagenPendiente(concepto, clase = '', id = '', raiz = '') {
-  if (id && fs.existsSync(path.join(RAIZ, 'assets', 'img', id + '.svg'))) {
-    return `<figure class="ph-imagen ilustracion${clase ? ' ' + clase : ''}"><img src="${raiz}assets/img/${id}.svg" alt="${esc(concepto)}" width="900" height="600" loading="lazy" decoding="async"></figure>`;
+  const ext = id && ['webp', 'jpg', 'png', 'svg'].find((e) => fs.existsSync(path.join(RAIZ, 'assets', 'img', `${id}.${e}`)));
+  if (ext) {
+    return `<figure class="ph-imagen ilustracion${clase ? ' ' + clase : ''}"><img src="${raiz}assets/img/${id}.${ext}" alt="${esc(concepto)}" width="900" height="600" loading="lazy" decoding="async"></figure>`;
   }
   return `<figure class="ph-imagen${clase ? ' ' + clase : ''}"><div class="ph-caja"><span class="ph-tag">Imagen pendiente</span><p>${esc(concepto)}</p></div></figure>`;
 }
@@ -281,7 +282,7 @@ for (const e of fs.existsSync(SALIDA) ? fs.readdirSync(SALIDA) : []) if (e !== '
 fs.mkdirSync(path.join(SALIDA, 'assets'), { recursive: true });
 for (const f of ['estilos.css', 'app.js', 'mapa.js']) fs.copyFileSync(path.join(RAIZ, 'assets', f), path.join(SALIDA, 'assets', f));
 fs.mkdirSync(path.join(SALIDA, 'assets', 'img'), { recursive: true });
-for (const f of fs.readdirSync(path.join(RAIZ, 'assets', 'img'))) fs.copyFileSync(path.join(RAIZ, 'assets', 'img', f), path.join(SALIDA, 'assets', 'img', f));
+for (const f of fs.existsSync(path.join(RAIZ, 'assets', 'img')) ? fs.readdirSync(path.join(RAIZ, 'assets', 'img')) : []) fs.copyFileSync(path.join(RAIZ, 'assets', 'img', f), path.join(SALIDA, 'assets', 'img', f));
 fs.writeFileSync(path.join(SALIDA, '.nojekyll'), '');
 fs.writeFileSync(path.join(SALIDA, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 
