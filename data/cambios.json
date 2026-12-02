@@ -1,0 +1,14 @@
+[
+  {
+    "fecha": "2026-12-02",
+    "titulo": "Versión inicial del sitio",
+    "cambios": [
+      "El sitio pasa de una página única (BASE) a un sitio navegable generado desde content/ y data/.",
+      "Planteamiento: antecedentes y problema, pregunta y objetivos (en revisión), usuaria y contexto.",
+      "Fuentes: las 16 fuentes formales con ficha propia, APA, DOI, constructos y rol.",
+      "Citas: citas clave de la página BASE y extractos de los archivos Citas-*, con página verificada contra el PDF cuando fue posible.",
+      "Correcciones al verificar contra los PDFs: DOI de Chen et al. (2023) agregado; páginas de Panova y Carbonell (2018) agregadas (252–259); cita clave de Brand et al. (2022) en p. 151 (no 150); cita clave de Demetrovics et al. (2025) en p. 2 (no 1).",
+      "Buscador global (Ctrl/Cmd+K) sobre páginas, fuentes y citas."
+    ]
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {"titulo": "Inicio", "url": ""},
+  {"grupo": "Planteamiento", "id": "planteamiento", "url": "planteamiento/", "items": [
+    {"titulo": "Antecedentes y problema", "url": "planteamiento/antecedentes-y-problema/"},
+    {"titulo": "Pregunta y objetivos", "url": "planteamiento/pregunta-y-objetivos/"},
+    {"titulo": "Usuaria y contexto", "url": "planteamiento/usuaria-y-contexto/"}
+  ]},
+  {"grupo": "Marco teórico", "id": "marco", "proximamente": true, "items": [
+    {"titulo": "Mapa interactivo"},
+    {"titulo": "C1 Uso problemático"},
+    {"titulo": "C2 Mecanismos adictivos"},
+    {"titulo": "C3 Hábito de chequeo"},
+    {"titulo": "C4 Intencionalidad de uso"},
+    {"titulo": "Conceptos"},
+    {"titulo": "Mientras tanto: página BASE", "url": "base/"}
+  ]},
+  {"titulo": "Estado del arte", "proximamente": true},
+  {"titulo": "Metodología", "proximamente": true},
+  {"titulo": "Oportunidad", "proximamente": true},
+  {"sep": true},
+  {"grupo": "Fuentes", "id": "fuentes", "items": [
+    {"titulo": "Biblioteca", "url": "fuentes/"},
+    {"titulo": "Citas", "url": "fuentes/citas/"}
+  ]},
+  {"titulo": "Pendientes", "proximamente": true},
+  {"titulo": "Registro de cambios", "url": "registro-de-cambios/"}
+]
