@@ -327,6 +327,42 @@ const ESCENAS = {
   c3: 'Desbloquea el teléfono sin mirarlo, con los ojos todavía en el libro: la mano se mueve sola.',
   c4: 'Abre el teléfono con un propósito claro; una flecha marca el camino y el resto de las apps se desvanece.',
 };
+
+// Minimapa del círculo vicioso con un constructo destacado.
+function minimapa(actual) {
+  const nodos = {
+    c3: { x: 406, y: 48, w: 188, h: 56, l: ['C3 Hábito', 'de chequeo'] },
+    c4: { x: 676, y: 217, w: 196, h: 56, l: ['C4 Intencionalidad', 'de uso'] },
+    c1: { x: 406, y: 386, w: 188, h: 56, l: ['C1 Uso', 'problemático'] },
+    m: { x: 128, y: 217, w: 196, h: 56, l: ['Malestar'] },
+    c2: { x: 396, y: 216, w: 208, h: 58, l: ['C2 Mecanismos', 'adictivos'] },
+  };
+  const toca = (a, b) => a === actual || b === actual || (actual === 'c1' && (a === 'm' || b === 'm')) || (actual === 'c3' && a === 'm');
+  const aristas = [
+    ['c3', 'c4', 'M568 102 A150 150 0 0 1 652 198', 'desplaza a', 690, 160, 'start'],
+    ['c4', 'c1', 'M652 292 A150 150 0 0 1 568 388', 'deriva en', 672, 360, 'start'],
+    ['c1', 'm', 'M432 388 A150 150 0 0 1 348 292', 'deja', 318, 360, 'end'],
+    ['m', 'c3', 'M348 198 A150 150 0 0 1 432 102', 'vuelve a gatillar', 330, 160, 'end'],
+    ['c2', 'c3', 'M500 216 L500 108', 'fabrica', 500, 163, 'middle'],
+    ['c2', 'c4', 'M604 245 L672 245', 'desvía', 638, 236, 'middle'],
+    ['c2', 'c1', 'M500 274 L500 382', 'amplifica', 500, 333, 'middle'],
+    ['c2', 'm', 'M396 245 L328 245', 'refuerza', 362, 236, 'middle'],
+  ];
+  const A = '#7d075c', G = '#c3ccd6', T = '#2b4052';
+  let h = `<svg viewBox="100 30 800 430" role="img" aria-label="${esc(CONSTRUCTOS[actual])} en el círculo vicioso"><defs><marker id="mA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${A}"/></marker><marker id="mG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${G}"/></marker></defs>`;
+  for (const [a, b, d, t, x, y, an] of aristas) {
+    const on = toca(a, b);
+    h += `<path d="${d}" fill="none" stroke="${on ? A : G}" stroke-width="${on ? 2.5 : 1.5}" ${a === 'c2' ? 'stroke-dasharray="4 3"' : ''} marker-end="url(#${on ? 'mA' : 'mG'})"/>`;
+    h += `<text x="${x}" y="${y}" text-anchor="${an}" font-size="13" font-weight="700" fill="${on ? A : '#8a9fb2'}" paint-order="stroke" stroke="#fff" stroke-width="4">${t}</text>`;
+  }
+  for (const [id, n] of Object.entries(nodos)) {
+    const yo = id === actual, cerca = !yo && aristas.some(([a, b]) => toca(a, b) && (a === id || b === id));
+    const fill = yo ? A : '#fff', stroke = yo ? A : cerca ? T : G, color = yo ? '#fff' : cerca ? T : '#8a9fb2';
+    const cx = n.x + n.w / 2, y0 = n.y + n.h / 2 - (n.l.length - 1) * 9 + 5;
+    h += `<g><rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="20" fill="${fill}" stroke="${stroke}" stroke-width="${yo ? 0 : 1.5}"/>${n.l.map((l, k) => `<text x="${cx}" y="${y0 + k * 18}" text-anchor="middle" font-size="15" font-weight="700" fill="${color}">${l}</text>`).join('')}</g>`;
+  }
+  return h + '</svg>';
+}
 // páginas de cada constructo
 CONST.forEach((c, i) => {
   const url = urlConstructo(c.id);
@@ -334,31 +370,36 @@ CONST.forEach((c, i) => {
   const conceptos = c.conceptos.map((id) => K[id]).filter(Boolean);
   const citas = c.citas.map((id) => CITAS.find((x) => x.id === id)).filter(Boolean);
   const titulos = [
-    { id: 'lectura', texto: 'Lectura del constructo', nivel: 2 },
-    { id: 'argumentos', texto: 'Argumentos', nivel: 2 },
     { id: 'conceptos', texto: 'Conceptos', nivel: 2 },
-    { id: 'relaciones', texto: 'En el círculo vicioso', nivel: 2 },
-    { id: 'citas-clave', texto: 'Citas clave', nivel: 2 },
-    { id: 'fuentes', texto: 'Fuentes pilares', nivel: 2 },
+    { id: 'resumen', texto: 'Resumen', nivel: 2 },
+    { id: 'argumentos', texto: 'Argumentos', nivel: 2 },
+    { id: 'relaciones', texto: 'Relación con los demás constructos', nivel: 2 },
+    { id: 'fuentes', texto: 'Fuentes', nivel: 2 },
   ];
   const otros = Object.fromEntries(CONST.map((x) => [x.id, x]));
+  const [primero, ...resto] = c.analisis;
+  // Fuentes: pilares primero, luego las que aportan citas clave; cada una con su resumen y sus citas.
+  const idsFuentes = [...new Set([...c.pilares, ...(c.apoyo_web ? [c.apoyo_web] : []), ...citas.map((x) => x.fuente)])];
+  const fichaFuente = (f) => {
+    const suyas = citas.filter((x) => x.fuente === f.id);
+    const rol = c.pilares.includes(f.id) ? 'Pilar' : 'Apoyo';
+    return `<details class="desplegable fuente-desp"><summary><span class="des-tit"><span class="autor-txt">${esc(autorAnio(f))}</span><span class="des-sub">${esc(f.titulo_base || '')}</span></span><span class="des-meta">${rol}${suyas.length ? ` · ${suyas.length} ${suyas.length === 1 ? 'cita clave' : 'citas clave'}` : ''}</span></summary><div class="des-cuerpo">${f.resumen ? `<p>${esc(f.resumen)}</p>` : ''}${suyas.map((x) => bloqueCita(x, raiz, { sinFuente: true })).join('\n')}<p class="ver-mas-fila"><a class="ver-mas" href="${raiz}fuentes/${f.id}/">Ver más</a></p></div></details>`;
+  };
   const cuerpo = `<div class="def-con-imagen"><div class="definicion"><p class="label">Definición</p><p class="def">${esc(c.definicion)}</p><p class="meta">${esc(c.definicion_fuente)}</p></div>${imagenPendiente(ESCENAS[c.id])}</div>
-<p class="ver-mas-fila">${enlaceMapa(raiz, c.id, 'Ver en el mapa')}</p>
-<h2 id="lectura">Lectura del constructo</h2>
-<div class="contenido">${c.analisis.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
-<h2 id="argumentos">Argumentos</h2>
-<p class="intro">Tres argumentos sostienen el constructo. Los términos subrayados llevan a su concepto.</p>
-<ol class="args">${c.argumentos.map((a, j) => `<li id="argumento-${j + 1}"><h3>${esc(a.titulo)}</h3><p>${enlazarTerminos(a.texto, raiz)}</p><p class="src">${esc(a.fuentes)}</p>${a.aporte ? comentario(`<p><strong>Aporte propio por formalizar.</strong> ${esc(a.aporte)}</p>`) : ''}</li>`).join('')}</ol>
 <h2 id="conceptos">Conceptos</h2>
-<dl class="glosario">${conceptos.map((k) => `<div><dt><a href="${raiz}${urlConcepto(k.id)}">${esc(k.nombre)}</a></dt><dd>${esc(k.definicion)}<span class="meta">${esc(k.fuentes_texto)}</span></dd></div>`).join('')}</dl>
-<h2 id="relaciones">En el círculo vicioso</h2>
-<p class="intro">Cómo se conecta con los otros tres constructos.</p>
-<div class="grid g3">${Object.entries(c.relaciones).map(([o, r]) => `<a class="card enlace" href="${raiz}${urlConstructo(o)}"><p class="label">${esc(c.id.toUpperCase())} ${esc(r.verbo)} ${esc(o.toUpperCase())}</p><h3>${esc(otros[o].nombre)}</h3><p>${esc(r.texto)}</p></a>`).join('')}</div>
-<h2 id="citas-clave">Citas clave</h2>
-${citas.map((x) => bloqueCita(x, raiz)).join('\n')}
-<h2 id="fuentes">Fuentes pilares</h2>
-<ul class="indice">${c.pilares.map((id) => F[id]).map((f) => filaIndice(`${raiz}fuentes/${f.id}/`, esc(f.corto), esc(f.titulo_base || ''))).join('')}${c.apoyo_web ? filaIndice(`${raiz}fuentes/${c.apoyo_web}/`, esc(F[c.apoyo_web].corto), esc(F[c.apoyo_web].titulo_base || ''), 'Apoyo web') : ''}</ul>
-<p class="meta" style="margin-top:16px"><a href="${raiz}fuentes/?constructo=${c.id}">Ver todas las fuentes de ${esc(c.id.toUpperCase())}, también las de apoyo</a></p>`;
+<div class="palabras-clave conceptos"><div class="tags">${conceptos.map((k) => etiquetaClave(k.id, k.nombre, raiz)).join(' ')}</div></div>
+<h2 id="resumen">Resumen</h2>
+<div class="contenido"><p>${esc(primero)}</p>${resto.length ? `<details class="leer-mas"><summary>Seguir leyendo</summary>${resto.map((p) => `<p>${esc(p)}</p>`).join('')}</details>` : ''}</div>
+<h2 id="argumentos">Argumentos</h2>
+<div class="desplegables">${c.argumentos.map((a, j) => `<details class="desplegable" id="argumento-${j + 1}"><summary><span class="des-num">${j + 1}</span><span class="des-tit">${esc(a.titulo)}</span></summary><div class="des-cuerpo"><p>${enlazarTerminos(a.texto, raiz)}</p><p class="src">${esc(a.fuentes)}</p>${a.aporte ? comentario(`<p><strong>Aporte propio por formalizar.</strong> ${esc(a.aporte)}</p>`) : ''}</div></details>`).join('')}</div>
+<h2 id="relaciones">Relación con los demás constructos</h2>
+<div class="relaciones">
+<figure class="minimapa">${minimapa(c.id)}<figcaption>${esc(c.id.toUpperCase())} en el círculo vicioso. ${enlaceMapa(raiz, c.id, 'Ver en el mapa')}</figcaption></figure>
+<div class="desplegables">${Object.entries(c.relaciones).map(([o, r]) => `<details class="desplegable"><summary><span class="des-tit"><span class="des-sub">${esc(c.id.toUpperCase())} ${esc(r.verbo)}</span>${esc(o.toUpperCase() + ' ' + otros[o].nombre)}</span></summary><div class="des-cuerpo"><p>${esc(r.texto)}</p><p class="ver-mas-fila"><a class="ver-mas" href="${raiz}${urlConstructo(o)}">Ver ${esc(o.toUpperCase())}</a></p></div></details>`).join('')}</div>
+</div>
+<h2 id="fuentes">Fuentes</h2>
+<div class="desplegables">${idsFuentes.map((id) => F[id]).filter(Boolean).map(fichaFuente).join('')}</div>
+<p class="ver-mas-fila"><a class="ver-mas" href="${raiz}fuentes/?constructo=${c.id}">Ver todas las fuentes de ${esc(c.id.toUpperCase())}</a></p>`;
   const ant = i === 0 ? { titulo: 'Mapa interactivo', url: 'marco-teorico/mapa-interactivo/' } : { titulo: `${CONST[i - 1].id.toUpperCase()} ${CONST[i - 1].nombre}`, url: urlConstructo(CONST[i - 1].id) };
   const sig = CONST[i + 1] ? { titulo: `${CONST[i + 1].id.toUpperCase()} ${CONST[i + 1].nombre}`, url: urlConstructo(CONST[i + 1].id) } : { titulo: 'Conceptos', url: 'marco-teorico/conceptos/' };
   const titulo = `${c.id.toUpperCase()} ${c.nombre}`;

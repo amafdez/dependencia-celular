@@ -192,3 +192,9 @@ if(dlg){
   document.addEventListener('click',function(e){if(!e.target.closest('details.tag'))tags.forEach(function(o){o.open=false})});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')tags.forEach(function(o){if(o.open){o.open=false;o.querySelector('summary').focus()}})});
 })();
+
+// Si la dirección apunta a un desplegable (por ejemplo #argumento-2), se abre.
+(function(){
+  function abrir(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(decodeURIComponent(id));if(el&&el.tagName==='DETAILS'){el.open=true;el.scrollIntoView()}}
+  abrir();window.addEventListener('hashchange',abrir);
+})();
