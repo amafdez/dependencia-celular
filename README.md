@@ -6,11 +6,11 @@ El contenido vive separado del código:
 
 ```
 content/      Páginas de texto en Markdown (una por archivo)
-data/         Fuentes, citas, conceptos, menú y registro de cambios (JSON)
-assets/       estilos.css (tokens y componentes) y app.js (menú, buscador, filtros)
+data/         Fuentes, citas, constructos, conceptos, mapa, metodología, pendientes, menú y registro de cambios (JSON)
+assets/       estilos.css (tokens y componentes), app.js (menú, buscador, filtros) y mapa.js (mapa interactivo)
 build/        build.js: genera el sitio
 docs/         El sitio generado. Es lo que publica GitHub Pages. No se edita a mano.
-legacy/       La página BASE anterior, mientras se migra al sitio
+legacy/       La página BASE anterior, como respaldo (ya no se publica)
 docs/fuentes-pdf/  Tus PDF, solo en tu computador (está en .gitignore)
 ```
 
@@ -37,6 +37,10 @@ Debajo va el texto en Markdown. Los títulos `##` y `###` arman solos la tabla "
 - Los enlaces internos se escriben desde la raíz: `[texto](/fuentes/citas/)`.
 
 **Una fuente o una cita.** Edita `data/fuentes.json` o `data/citas.json`. Cada cita tiene un `id` fijo (por ejemplo `koban-2026-03`): no lo cambies, porque es su URL. Para una cita nueva usa el siguiente número libre de esa fuente.
+
+**Marco teórico.** Cada constructo está en `data/constructos.json` y cada concepto en `data/conceptos.json`. En los argumentos, un término marcado con `<span class="t">...</span>` se enlaza solo a su concepto si el nombre coincide. Los nodos y flechas del mapa están en `data/mapa.json`.
+
+**Pendientes.** Edita `data/pendientes.json`. Estados posibles: por hacer, en curso, hecho, en pausa, descartado. Si una tarea tiene `inicio` y `fin` (formato 2026-12-15), aparece en la línea de tiempo.
 
 **Registro de cambios.** Cada vez que cambies contenido, agrega una entrada al inicio de `data/cambios.json` con la fecha.
 

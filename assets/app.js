@@ -68,6 +68,9 @@ document.querySelectorAll('.cita.larga').forEach(function(c){
 });
 
 /* ---------- Filtros de listados (fuentes y citas) ---------- */
+/* En pantallas chicas los filtros parten plegados, salvo que la URL ya traiga alguno */
+var caja=document.querySelector('.filtros-caja');
+if(caja&&window.matchMedia('(max-width:899px)').matches&&!location.search)caja.open=false;
 var lista=document.querySelector('[data-filtrable]');
 if(lista){
   var items=[].slice.call(lista.querySelectorAll('[data-item]'));

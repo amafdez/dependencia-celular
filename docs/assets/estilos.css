@@ -139,7 +139,12 @@ svg text{font-family:var(--font-sans)}
 .cita:target{box-shadow:0 0 0 3px var(--accent-soft),0 0 0 4px var(--accent)}
 
 /* Filtros y listados */
-.filtros{display:flex;flex-direction:column;gap:12px;margin:24px 0;padding:16px 24px;background:var(--surface-raised);border:1px solid var(--border);border-radius:16px}
+.filtros-caja{margin:24px 0;background:var(--surface-raised);border:1px solid var(--border);border-radius:16px}
+.filtros-caja>summary{font:700 12px/16px var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary);padding:14px 24px;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+.filtros-caja>summary::-webkit-details-marker{display:none}
+.filtros-caja>summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px}
+.filtros-caja[open]>summary::after{transform:rotate(-135deg);margin-top:2px}
+.filtros{display:flex;flex-direction:column;gap:12px;padding:0 24px 16px}
 .filtros fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .filtros legend{float:left;margin-right:8px;font:700 12px/36px var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary);min-width:96px}
 .fbtn{font:700 12px/16px var(--font-sans);letter-spacing:.08em;text-transform:uppercase;padding:9px 16px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface-raised);color:var(--text-primary);cursor:pointer;min-height:36px}
@@ -196,6 +201,35 @@ dialog.buscador::backdrop{background:rgba(43,64,82,.45)}
 .buscador .res[aria-selected="true"] a{background:var(--accent-soft);border-color:var(--accent)}
 .buscador .ayuda{padding:8px 20px 12px;font:400 12px/16px var(--font-sans);color:var(--text-secondary);border-top:1px solid var(--border)}
 .buscador .info{padding:16px 24px;color:var(--text-secondary)}
+
+/* Lectura editorial: definiciones, glosarios e índices */
+.definicion{border-left:4px solid var(--accent);padding:4px 0 4px 24px;margin:8px 0 8px}
+.definicion .def{font:400 24px/34px var(--font-sans);letter-spacing:-.005em;max-width:46ch;margin:0 0 12px;color:var(--text-primary)}
+.definicion .meta{max-width:72ch;margin:0 0 8px}
+.glosario{margin:0;border-top:1px solid var(--border);max-width:900px}
+.glosario>div{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:16px 0;border-bottom:1px solid var(--border)}
+.glosario dt a{font-weight:700;color:var(--text-primary);text-decoration:none;border-bottom:1px dotted var(--slate-grey)}
+.glosario dt a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.glosario dd{margin:0;font:400 15px/23px var(--font-sans);max-width:68ch}
+.glosario dd .meta{display:block;margin-top:6px}
+.indice{list-style:none;margin:0;padding:0;border-top:1px solid var(--border);max-width:900px}
+.indice li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;padding:14px 0;border-bottom:1px solid var(--border)}
+.indice li>a{font-weight:700;color:var(--text-primary);text-decoration:none;grid-column:1}
+.indice li>a:hover{color:var(--accent);text-decoration:underline}
+.indice li>p{grid-column:1;margin:2px 0 0;font:400 14px/20px var(--font-sans);color:var(--text-secondary)}
+.indice li>.meta{grid-column:2;grid-row:1;align-self:center}
+.indice.numerado{counter-reset:n}
+.indice.numerado li{counter-increment:n;grid-template-columns:40px minmax(0,1fr) auto}
+.indice.numerado li::before{content:counter(n);grid-row:1 / span 2;font:700 24px/28px var(--font-sans);color:var(--accent)}
+.indice.numerado li>a,.indice.numerado li>p{grid-column:2}
+.indice.numerado li>.meta{grid-column:3}
+.boton{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:var(--accent);color:#fff;font:700 14px/20px var(--font-sans);text-decoration:none}
+.boton:hover{background:var(--accent-hover);color:#fff}
+.decision{max-width:900px}
+.decision h3{margin:0}
+.metodo.elegido{border:2px solid var(--accent);background:var(--accent-soft)}
+.contextos .metodo summary .tit .meta{font-size:13px;line-height:18px}
+.contextos .metodo dl{grid-template-columns:repeat(3,minmax(0,1fr))}
 
 /* Marco teórico */
 a.t{color:var(--text-primary);text-decoration:none}
@@ -327,7 +361,6 @@ textarea.notas{width:100%;max-width:72ch;font:400 15px/22px var(--font-sans);col
   .pasos{grid-template-columns:1fr}.pasos .sig{grid-column:1}
   dl.datos{grid-template-columns:1fr;gap:2px}
   dl.datos dd{margin-bottom:8px}
-  .filtros{padding:16px}
   .filtros legend{float:none;line-height:16px;margin-bottom:4px;width:100%}
   ol.args li{padding:64px 20px 20px}
   ol.args li::before{top:20px;left:20px}
@@ -338,6 +371,15 @@ textarea.notas{width:100%;max-width:72ch;font:400 15px/22px var(--font-sans);col
   ol.pasos-plan li{border-left:0;border-top:1px solid var(--border)}
   ol.pasos-plan li:first-child{border-top:0}
   .tarea{grid-template-columns:1fr;gap:8px}
+  .glosario>div{grid-template-columns:1fr;gap:4px}
+  .indice li,.indice.numerado li{grid-template-columns:minmax(0,1fr)}
+  .indice.numerado li::before{grid-row:auto;font-size:16px;line-height:20px}
+  .indice li>a,.indice li>p,.indice li>.meta,.indice.numerado li>a,.indice.numerado li>p,.indice.numerado li>.meta{grid-column:1;grid-row:auto}
+  .definicion .def{font-size:20px;line-height:29px}
+  .contextos .metodo dl{grid-template-columns:1fr}
+  .contextos .metodo summary .chip{display:none}
+  .filtros-caja>summary{padding:14px 16px}
+  .filtros{padding:0 16px 16px}
   .tarea .meta{text-align:left;padding:0}
   .g-fila{grid-template-columns:1fr;gap:4px}
 }

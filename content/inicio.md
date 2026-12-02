@@ -12,7 +12,7 @@ actualizado: 2026-12-02
 <p>Lo hago a partir de entender cómo se relacionan los mecanismos adictivos del diseño, el hábito de chequeo y la intencionalidad de uso con que el uso del smartphone se vuelva problemático.</p>
 </div>
 
-## Estado del proyecto
+## Índice y estado
 
 <div class="tw"><table>
 <thead><tr><th>Parte</th><th>Estado</th><th>Qué falta</th></tr></thead>
@@ -59,16 +59,5 @@ Los cuatro constructos no están en fila: forman un círculo que se sostiene sol
 </div>
 
 <p><a class="enlace-mapa" href="/marco-teorico/mapa-interactivo/">Abrir el mapa interactivo completo, con conceptos y fuentes</a></p>
-
-## Accesos rápidos
-
-<div class="grid g3">
-<a class="card" href="/planteamiento/"><p class="label">Planteamiento</p><h3>El problema</h3><p>Antecedentes, pregunta, objetivos, usuaria y contexto.</p></a>
-<a class="card" href="/fuentes/"><p class="label">Fuentes</p><h3>Biblioteca</h3><p>Las 16 fuentes formales, filtrables por constructo y rol.</p></a>
-<a class="card" href="/marco-teorico/"><p class="label">Marco teórico</p><h3>Los cuatro constructos</h3><p>Argumentos, conceptos y cómo forman el círculo vicioso.</p></a>
-<a class="card" href="/fuentes/citas/"><p class="label">Fuentes</p><h3>Citas</h3><p>Todas las citas con su página, buscables por palabra.</p></a>
-<a class="card" href="/metodologia/"><p class="label">Metodología</p><h3>Cómo se investiga</h3><p>Contexto elegido, métodos y plan mínimo.</p></a>
-<a class="card" href="/pendientes/"><p class="label">Planificador</p><h3>Pendientes</h3><p>Lo que falta decidir, escribir o verificar.</p></a>
-</div>
 
 <p class="meta" style="margin-top:16px">Para buscar cualquier cosa desde cualquier página: <kbd>Ctrl K</kbd> o <kbd>Cmd K</kbd>.</p>
