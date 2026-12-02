@@ -142,6 +142,7 @@ function atajos(html, raiz) {
   html = html.replace(/<p>\s*\[\[(comentario|imagen):([^\]]+)\]\]\s*<\/p>/g, (_, k, t) => `[[${k}:${t}]]`);
   html = html.replace(/\[\[comentario:([^\]]+)\]\]/g, (_, t) => comentario(t));
   html = html.replace(/\[\[imagen:(?:([\w-]+)\|)?([^\]]+)\]\]/g, (_, id, t) => imagenPendiente(t, '', id, raiz));
+  html = html.replace(/<p>\s*\[\[grafico:([\w-]+)\]\]\s*<\/p>/g, (_, id) => grafico(id, raiz));
   html = html.replace(/\[\[pv\]\]/g, '<span class="pv">[por verificar]</span>');
   html = html.replace(/href="\/(?!\/)/g, `href="${raiz}`); // enlaces internos escritos como /ruta/
   return html;
@@ -163,6 +164,47 @@ function markdown(cuerpo, raiz) {
   return { html, titulos };
 }
 
+
+// ---------- gráficos de datos ----------
+// Cifras tomadas del texto de las páginas (verificadas en sus fuentes). Énfasis en acento, contexto en gris con etiqueta directa.
+const GA = '#7d075c', GG = '#c3ccd6', GT = '#2b4052', GT2 = '#3f5e78';
+const GRAFICOS = {
+  autoiniciados: () => {
+    let celdas = '';
+    for (let i = 0; i < 100; i++) {
+      const x = (i % 10) * 22, y = Math.floor(i / 10) * 22;
+      celdas += `<rect x="${x}" y="${y}" width="18" height="18" rx="4" fill="${i < 89 ? GA : GG}"/>`;
+    }
+    return { svg: `<svg viewBox="0 0 218 218" class="g-waffle" role="img" aria-label="De cada 100 interacciones con el teléfono, 89 las inicia la persona y 11 una notificación."><title>89 de 100 interacciones las inicia la persona</title>${celdas}</svg>`,
+      datos: `<p class="g-cifra"><strong>89</strong> de cada 100 las inicia la persona</p><p class="g-leyenda"><span class="g-punto" style="background:${GA}"></span>Iniciadas por la persona <span class="g-punto" style="background:${GG}"></span>Gatilladas por una notificación (11)</p>`,
+      fuente: 'heitmayer-lahlou-2021', pie: 'Interacciones con el smartphone registradas en video en primera persona.' };
+  },
+  'cada-cinco-minutos': () => {
+    let marcas = '';
+    for (let m = 0; m <= 60; m += 5) marcas += `<line x1="${10 + m * 5}" y1="${m % 15 === 0 ? 34 : 38}" x2="${10 + m * 5}" y2="46" stroke="${GG}" stroke-width="1.5"/>`;
+    let desb = '';
+    for (let m = 5; m <= 60; m += 5) desb += `<circle cx="${10 + m * 5}" cy="22" r="6" fill="${GA}"><title>Minuto ${m}</title></circle>`;
+    const et = [0, 15, 30, 45, 60].map((m) => `<text x="${10 + m * 5}" y="62" text-anchor="middle" font-size="11" fill="${GT2}">${m} min</text>`).join('');
+    return { svg: `<svg viewBox="-12 0 340 70" role="img" aria-label="Cerca de un desbloqueo cada cinco minutos: unos doce en una hora."><line x1="10" y1="46" x2="310" y2="46" stroke="${GT}" stroke-width="1.5"/>${marcas}${desb}${et}</svg>`,
+      datos: `<p class="g-cifra"><strong>12</strong> desbloqueos en una hora, uno cada cinco minutos, en cualquier lugar</p>`,
+      fuente: 'heitmayer-lahlou-2021', pie: 'El contexto cambia cuánto dura cada uso, no cada cuánto ocurre.' };
+  },
+  universitarios: () => {
+    const persona = (x, on) => `<g fill="${on ? GA : GG}"><circle cx="${x}" cy="14" r="10"/><rect x="${x - 15}" y="28" width="30" height="34" rx="12"/></g>`;
+    const horas = 5.6, w = 288;
+    return { svg: `<svg viewBox="0 0 300 150" role="img" aria-label="Uno de cada cuatro universitarios reporta múltiples conductas de uso problemático; 5,6 horas diarias de pantalla en promedio.">${[0, 1, 2, 3].map((i) => persona(30 + i * 52, i === 0)).join('')}
+<rect x="6" y="104" width="${w}" height="14" rx="4" fill="${GG}"/><rect x="6" y="104" width="${(w * horas / 24).toFixed(1)}" height="14" rx="4" fill="${GA}"/>
+<text x="6" y="138" font-size="11" fill="${GT2}">0 h</text><text x="${6 + w * horas / 24}" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="${GT}">5,6 h</text><text x="${6 + w}" y="138" text-anchor="end" font-size="11" fill="${GT2}">24 h</text></svg>`,
+      datos: `<p class="g-cifra"><strong>1 de 4</strong> universitarios con múltiples conductas de uso problemático, y <strong>5,6 h</strong> de pantalla al día</p>`,
+      fuente: 'chen-2023', pie: 'Universitarios de 18 a 26 años.' };
+  },
+};
+function grafico(id, raiz) {
+  const g = GRAFICOS[id];
+  if (!g) throw new Error('Gráfico desconocido: ' + id);
+  const x = g();
+  return `<figure class="grafico">${x.svg}${x.datos}<figcaption>${esc(x.pie)} Fuente: ${enlaceFuente(x.fuente, raiz, autorAnio(F[x.fuente]))}.</figcaption></figure>`;
+}
 // ---------- navegación ----------
 function enlacesPlanos() {
   const out = [];
