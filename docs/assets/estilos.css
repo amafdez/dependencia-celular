@@ -548,3 +548,5 @@ th{font:600 13px/18px var(--font-sans);letter-spacing:0;text-transform:none}
 /* Fichas de contexto y método: texto compacto dentro de columnas */
 .principal .metodo dd{font:400 15px/1.55 var(--font-lectura);max-width:none}
 .principal .metodo dt{font:600 13px/18px var(--font-sans);letter-spacing:0;text-transform:none}
+.boton-organizador{display:inline-block;background:var(--accent);color:#fff!important;text-decoration:none;font:700 16px/1 var(--font-sans);padding:14px 20px;border-radius:10px}
+.boton-organizador:hover{filter:brightness(1.1)}
