@@ -1,10 +1,10 @@
 [
  {
   "id": "anderson-wood-2020",
-  "corto": "Anderson y Wood (2020)",
-  "apa": "Anderson, I. A., & Wood, W. (2020). Habits and the electronic herd: The psychology behind social media’s successes and failures. <i>Consumer Psychology Review</i>. Publicación anticipada en línea. https://doi.org/10.1002/arcp.1063",
+  "corto": "Anderson y Wood (2021)",
+  "apa": "Anderson, I. A., & Wood, W. (2021). Habits and the electronic herd: The psychology behind social media’s successes and failures. <i>Consumer Psychology Review, 4</i>(1), 83–99. https://doi.org/10.1002/arcp.1063",
   "doi": "https://doi.org/10.1002/arcp.1063",
-  "nota_apa": "El PDF del proyecto es la versión anticipada de 2020, paginada 1 a 17; verificar año, volumen y páginas de la versión final antes de citar en la memoria.",
+  "nota_apa": "El PDF del proyecto es la versión anticipada (2020, páginas 1 a 17). La versión final es de 2021, páginas 83–99: las páginas de las citas se convirtieron contando (p. 1 del PDF = p. 83).",
   "constructo": "c3",
   "roles": {
    "c2": "apoyo",
@@ -17,7 +17,7 @@
   "tipo": "artículo",
   "verificacion": {
    "doi": "verificado",
-   "apa": "por verificar"
+   "apa": "verificado"
   },
   "conceptos": [
    "senales-de-detencion",
@@ -93,10 +93,10 @@
  },
  {
   "id": "deceptive-design",
-  "corto": "Deceptive Design (s.f.)",
-  "apa": "Deceptive Design. (s.f.). <i>Types of deceptive pattern</i>. https://deceptive.design/types/",
+  "corto": "Deceptive Patterns (s.f.)",
+  "apa": "Deceptive Patterns. (s.f.). <i>Types of deceptive pattern</i>. Recuperado el 2 de diciembre de 2026, de https://deceptive.design/types/",
   "doi": null,
-  "nota_apa": "Fuente de apoyo de C2, sin revisión por pares. El sitio lo creó Harry Brignull en 2010 según Monge Roffarello et al. (2023) y hoy lo opera Testimonium Ltd. Verificar autoría, año y fecha de consulta antes de citarlo en la memoria.",
+  "nota_apa": "Sitio web sin revisión por pares, antes llamado Dark Patterns. No nombra autor para la tipología; lo opera Testimonium Ltd. Si tu guía pide autor, usa el nombre del sitio como autor corporativo, como aquí.",
   "constructo": "c2",
   "roles": {
    "c2": "apoyo"
@@ -107,7 +107,7 @@
   "tipo": "web",
   "verificacion": {
    "doi": "sin PDF",
-   "apa": "por verificar"
+   "apa": "verificado"
   },
   "conceptos": []
  },
@@ -139,7 +139,7 @@
   "corto": "Demetrovics et al. (2025)",
   "apa": "Demetrovics, Z., Czakó, A., Potenza, M. N., Griffiths, M. D., Fineberg, N. A., Stein, D. J., Ekhtiari, H., Brand, M., Montag, C., Lin, C.-Y., Li, L., Elhai, J. D., & Király, O. (2025). Are you on the internet or using screen-based devices? Revisiting the concepts of ‘internet addiction’ and ‘smartphone addiction’. <i>Journal of Behavioral Addictions</i>. Publicación anticipada en línea. https://doi.org/10.1556/2006.2025.00105",
   "doi": "https://doi.org/10.1556/2006.2025.00105",
-  "nota_apa": null,
+  "nota_apa": "Hay una versión final de 2026 en la misma revista; su volumen, número y páginas no están publicados en las fuentes consultadas. Por verificar antes de citar en la memoria.",
   "constructo": "c1",
   "roles": {
    "c1": "núcleo"
@@ -150,7 +150,7 @@
   "tipo": "artículo",
   "verificacion": {
    "doi": "verificado",
-   "apa": "verificado"
+   "apa": "por verificar"
   },
   "conceptos": [
    "uso-problematico",
@@ -160,9 +160,9 @@
  {
   "id": "flayelle-2023",
   "corto": "Flayelle et al. (2023)",
-  "apa": "Flayelle, M., Brevers, D., King, D. L., Maurage, P., Perales, J. C., & Billieux, J. (2023). A taxonomy of technology design features that promote potentially addictive online behaviours. <i>Nature Reviews Psychology</i>. https://doi.org/10.1038/s44159-023-00153-4",
+  "apa": "Flayelle, M., Brevers, D., King, D. L., Maurage, P., Perales, J. C., & Billieux, J. (2023). A taxonomy of technology design features that promote potentially addictive online behaviours. <i>Nature Reviews Psychology, 2</i>(3), 136–150. https://doi.org/10.1038/s44159-023-00153-4",
   "doi": "https://doi.org/10.1038/s44159-023-00153-4",
-  "nota_apa": "Volumen y páginas por verificar",
+  "nota_apa": "Las páginas de las citas se calcularon contando desde la primera página del PDF (p. 1 del PDF = p. 136).",
   "constructo": "c2",
   "roles": {
    "c2": "núcleo",
@@ -175,7 +175,7 @@
   "tipo": "artículo",
   "verificacion": {
    "doi": "verificado",
-   "apa": "por verificar"
+   "apa": "verificado"
   },
   "conceptos": [
    "recompensa-variable",
@@ -289,7 +289,7 @@
   "corto": "Mostyn Sullivan y George (2023)",
   "apa": "Mostyn Sullivan, B., & George, A. M. (2023). The association of motives with problematic smartphone use: A systematic review. <i>Cyberpsychology: Journal of Psychosocial Research on Cyberspace, 17</i>(1), Artículo 2. https://doi.org/10.5817/CP2023-1-2",
   "doi": "https://doi.org/10.5817/CP2023-1-2",
-  "nota_apa": null,
+  "nota_apa": "Revista con número de artículo (Artículo 2): las páginas de las citas se cuentan desde la primera página del PDF.",
   "constructo": "c4",
   "roles": {
    "c1": "apoyo",

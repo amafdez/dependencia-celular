@@ -55,6 +55,9 @@ if(toc){
   }
 }
 
+/* ---------- Enlaces a PDF locales: solo tienen sentido en tu computador ---------- */
+if(/github\.io$/.test(location.hostname)){document.querySelectorAll('a.pdf-local').forEach(function(a){a.remove()})}
+
 /* ---------- Citas largas: ver completa ---------- */
 document.querySelectorAll('.cita.larga').forEach(function(c){
   var b=document.createElement('button');b.type='button';b.className='btn-mas';b.textContent='Ver cita completa';

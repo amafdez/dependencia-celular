@@ -1,6 +1,16 @@
 [
   {
     "fecha": "2026-12-02",
+    "titulo": "Fuentes y citas verificadas",
+    "cambios": [
+      "Todas las citas tienen página. Flayelle et al. (2023), Mostyn Sullivan y George (2023) y Anderson y Wood (2021) se paginaron contando desde la primera página del PDF.",
+      "APA verificado en línea: Flayelle et al. (2023) es 2(3), 136–150; Anderson y Wood pasa a la versión final de 2021, 4(1), 83–99; Deceptive Design pasa a llamarse Deceptive Patterns (s.f.), con fecha de consulta.",
+      "Demetrovics et al. (2025) tiene una versión final de 2026 sin volumen ni páginas publicados: queda por verificar.",
+      "Cada cita enlaza al artículo en línea con la frase resaltada y, en tu computador, al PDF en su página."
+    ]
+  },
+  {
+    "fecha": "2026-12-02",
     "titulo": "Versión inicial del sitio",
     "cambios": [
       "El sitio pasa de una página única (BASE) a un sitio navegable generado desde content/ y data/.",

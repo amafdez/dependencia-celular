@@ -62,7 +62,8 @@ function enlaceFuente(id, raiz, texto) {
 function chipConstructo(c) { return `<span class="chip">${esc(CONSTRUCTOS[c])}</span>`; }
 function paginaCita(c) {
   if (!c.pagina) return '<span class="pv">Página por verificar</span>';
-  return c.pagina_estado === 'verificada' ? esc(c.pagina) : `${esc(c.pagina)} <span class="pv">(por verificar)</span>`;
+  if (c.pagina_estado !== 'verificada') return `${esc(c.pagina)} <span class="pv">(por verificar)</span>`;
+  return c.pagina_metodo === 'contada' ? `<span title="Página calculada contando desde la primera página del PDF">${esc(c.pagina)}</span>` : esc(c.pagina);
 }
 function bloqueCita(c, raiz, opciones = {}) {
   const larga = c.texto.length > 520;
@@ -72,11 +73,28 @@ function bloqueCita(c, raiz, opciones = {}) {
 <blockquote lang="en"><p>${esc(c.texto)}</p></blockquote>
 <figcaption class="pie">${opciones.sinFuente ? '' : enlaceFuente(c.fuente, raiz) + ' · '}<span>${paginaCita(c)}</span>${voz}
 <span class="row">${c.tipo === 'clave' ? '<span class="chip pl">Cita clave</span>' : ''}${c.constructos.map(chipConstructo).join('')}</span>
-<a class="ancla" href="${raiz}fuentes/${c.fuente}/#cita-${c.id}" aria-label="Enlace permanente a esta cita de ${esc(fuente.corto)}">Enlace</a></figcaption>
+<span class="enlaces">${enlacesCita(c, fuente, raiz)}<a href="${raiz}fuentes/${c.fuente}/#cita-${c.id}" aria-label="Enlace permanente a esta cita de ${esc(fuente.corto)}">Enlace</a></span></figcaption>
 ${c.nota ? `<p class="nota">${esc(c.nota)}</p>` : ''}
 </figure>`;
 }
 
+// Enlaces de una cita al lugar del texto: el PDF local en su página y el artículo en línea con la frase resaltada.
+function fragmentoTexto(t) {
+  const limpio = (x) => x.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+  const corte = t.split(/\[|…|\.\.\.|”|“|"/)[0];
+  const w = corte.split(/\s+/).map(limpio).filter(Boolean);
+  const enc = (x) => encodeURIComponent(x).replace(/-/g, '%2D').replace(/,/g, '%2C');
+  if (w.length < 4) return null;
+  if (w.length <= 12) return enc(w.join(' '));
+  return enc(w.slice(0, 6).join(' ')) + ',' + enc(w.slice(-4).join(' '));
+}
+function enlacesCita(c, f, raiz) {
+  let h = '';
+  if (f.pdf_local && c.pdf_pagina) h += `<a class="pdf-local" href="${raiz}${encodeURI(f.pdf_local).replace(/\?/g, '%3F').replace(/#/g, '%23')}#page=${c.pdf_pagina}" title="Abre tu copia local del PDF en la página de la cita">PDF, ${esc(c.pagina || 'p. ' + c.pdf_pagina)}</a>`;
+  const frag = f.doi ? fragmentoTexto(c.texto) : null;
+  if (frag) h += `<a href="${f.doi}#:~:text=${frag}" title="Abre el artículo en línea y resalta la frase, si la revista muestra el texto completo">En línea</a>`;
+  return h;
+}
 // Atajos dentro del Markdown: [[fuente:id]], [[fuente:id|texto]], [[cita:id]], [[estado:en revisión|2026-12-02]], [[pv]]
 function atajos(html, raiz) {
   html = html.replace(/<p>\s*\[\[cita:([\w-]+)\]\]\s*<\/p>/g, (_, id) => {
@@ -222,7 +240,7 @@ function indexarSecciones(url, tituloPagina, html, resumen) {
 }
 
 // ---------- construcción ----------
-fs.rmSync(SALIDA, { recursive: true, force: true });
+for (const e of fs.existsSync(SALIDA) ? fs.readdirSync(SALIDA) : []) if (e !== 'fuentes-pdf') fs.rmSync(path.join(SALIDA, e), { recursive: true, force: true });
 fs.mkdirSync(path.join(SALIDA, 'assets'), { recursive: true });
 for (const f of ['estilos.css', 'app.js']) fs.copyFileSync(path.join(RAIZ, 'assets', f), path.join(SALIDA, 'assets', f));
 fs.writeFileSync(path.join(SALIDA, '.nojekyll'), '');
@@ -299,7 +317,8 @@ FUENTES.forEach((f, i) => {
   if (claves.length) titulos.push({ id: 'citas-clave', texto: 'Citas clave', nivel: 2 });
   if (extractos.length) titulos.push({ id: 'extractos', texto: 'Extractos seleccionados', nivel: 2 });
   const notaVerif = [];
-  if (f.verificacion.apa !== 'verificado') notaVerif.push(f.nota_apa ? esc(f.nota_apa) : 'APA por verificar.');
+  if (f.nota_apa) notaVerif.push(esc(f.nota_apa));
+  else if (f.verificacion.apa !== 'verificado') notaVerif.push('APA por verificar.');
   if (f.verificacion.doi === 'sin PDF') notaVerif.push('No hay PDF: es un sitio web.');
   const cuerpo = `<h2 id="referencia">Referencia</h2>
 <div class="apa-bloque">${f.apa.replace(/(https:\/\/doi\.org\/\S+|https:\/\/[^\s<]+)/, '<a href="$1">$1</a>')}</div>
@@ -307,8 +326,8 @@ FUENTES.forEach((f, i) => {
 <dt>Tipo</dt><dd>${esc(f.tipo[0].toUpperCase() + f.tipo.slice(1))}</dd>
 <dt>Constructos</dt><dd class="row">${roles.map(([c, r]) => `<span class="chip${r === 'núcleo' ? ' dk' : ''}">${esc(CONSTRUCTOS[c])} · ${r === 'núcleo' ? 'Núcleo' : 'Apoyo'}</span>`).join('')}</dd>
 <dt>DOI o enlace</dt><dd>${f.doi ? `<a href="${f.doi}">${esc(f.doi)}</a> <span class="meta">(${f.verificacion.doi === 'verificado' ? 'verificado contra el PDF' : esc(f.verificacion.doi)})</span>` : f.tipo === 'web' ? '<a href="https://deceptive.design/types/">https://deceptive.design/types/</a>' : '<span class="pv">por verificar</span>'}</dd>
-<dt>APA</dt><dd>${f.verificacion.apa === 'verificado' ? 'Verificada contra la primera página del PDF' : '<span class="pv">Por verificar</span>'}</dd>
-${f.pdf_local ? `<dt>PDF local</dt><dd><code>${esc(f.pdf_local)}</code><br><span class="meta">Solo en tu computador; los PDF no se suben al repositorio.</span></dd>` : ''}
+<dt>APA</dt><dd>${f.verificacion.apa === 'verificado' ? 'Verificada' : '<span class="pv">Por verificar</span>'}</dd>
+${f.pdf_local ? `<dt>PDF local</dt><dd><code>docs/${esc(f.pdf_local)}</code><br><span class="meta">Solo en tu computador: los PDF no se suben al repositorio. Con el PDF en esa carpeta, el enlace «PDF» de cada cita lo abre en su página.</span></dd>` : ''}
 <dt>Citas</dt><dd>${citas.length} en total${porVerificar ? `, ${porVerificar} con página por verificar` : ', todas con página verificada'}. <a href="${raiz}fuentes/citas/?fuente=${f.id}">Verlas en el buscador de citas</a></dd>
 </dl>
 ${notaVerif.length ? `<div class="note"><p>${notaVerif.join(' ')}</p></div>` : ''}

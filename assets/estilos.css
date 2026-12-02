@@ -130,7 +130,8 @@ svg text{font-family:var(--font-sans)}
 .cita .pie{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font:400 13px/20px var(--font-sans);color:var(--text-secondary)}
 .cita .pie a{font-weight:700}
 .cita .nota{font:400 14px/20px var(--font-sans);color:var(--text-secondary);margin:0}
-.cita .ancla{margin-left:auto;font-size:12px;color:var(--text-secondary)}
+.cita .enlaces{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}
+.cita .enlaces a{font:700 13px/20px var(--font-sans);color:var(--accent)}
 .cita.larga blockquote{max-height:9.5em;overflow:hidden;position:relative}
 .cita.larga.abierta blockquote{max-height:none}
 .cita.larga:not(.abierta) blockquote::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3em;background:linear-gradient(rgba(255,255,255,0),#fff)}
