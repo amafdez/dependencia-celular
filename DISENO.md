@@ -1,0 +1,40 @@
+# Sistema de diseño
+
+Todo el estilo vive en `assets/estilos.css`, en una sola capa. Los valores salen de los tokens de `:root`; no se escriben números sueltos.
+
+## Tipografía
+
+Dos familias, nada más:
+
+- **Interfaz y títulos:** Arial (`--font-ui`).
+- **Prosa:** Literata (`--font-lectura`), cargada desde Google Fonts.
+
+| Rol | Token | Escritorio | Móvil | Familia |
+|---|---|---|---|---|
+| Título de portada | `--t-portada` | 48 a 88 px | 48 px | UI |
+| Título de página (h1) | `--t-h1` | 44 | 32 | UI |
+| Sección (h2) | `--t-h2` | 30 | 25 | UI |
+| Subsección (h3) | `--t-h3` | 21 | 19 | UI |
+| Título de tarjeta (h4) | `--t-h4` | 17 | 17 | UI |
+| Frase destacada | `--t-frase` | 26 | 21 | Lectura |
+| Bajada bajo el título | `--t-bajada` | 21 | 19 | Lectura |
+| Prosa | `--t-cuerpo` | 18 | 17 | Lectura |
+| Prosa secundaria | `--t-cuerpo-2` | 16 | 16 | Lectura |
+| Interfaz (migas, meta, botones, rótulos) | `--t-ui` | 14 | 14 | UI |
+| Mínimo (chips, tablas, kbd) | `--t-ui-2` | 13 | 13 | UI |
+
+Pesos: 400 texto, 600 énfasis de interfaz, 700 títulos y números. Sin mayúsculas sostenidas.
+
+## Espaciado
+
+Base 4: `--s1` 4, `--s2` 8, `--s3` 12, `--s4` 16, `--s5` 24, `--s6` 32, `--s7` 48, `--s8` 64, `--s9` 96.
+
+## Radios
+
+- `--r-sm` 6 px: código, teclas, ítems de menú.
+- `--r` 12 px: todo contenedor (tarjetas, tablas, figuras, buscador).
+- `--r-pill`: todo control (botones, chips, campos, filtros).
+
+## Reglas de lectura
+
+Destacados, definiciones, citas y notas usan la misma regla a la izquierda (`--regla`, 3 px). Acento para lo importante, gris para lo secundario.
