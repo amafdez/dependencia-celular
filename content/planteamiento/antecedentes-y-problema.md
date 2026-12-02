@@ -56,8 +56,3 @@ Revisar el celular dejó de ser una decisión. Es un gesto automático que la pe
 [[cita:vanden-abeele-2021-01]]
 
 [[cita:panova-carbonell-2018-01]]
-
-## Lo que queda fuera
-
-- **La dimensión social** (phubbing, co-presencia). La lista de fuentes casi no la cubre y quedó fuera del alcance.
-- **El uso al conducir.** Es un problema de seguridad vial con otra lógica y otra normativa; no calza con desentrenar un gesto cotidiano.

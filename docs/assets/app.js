@@ -34,25 +34,23 @@ if(bm){
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&side.classList.contains('abierta'))cerrarMenu(true)});
 }
 
-/* ---------- Tabla de contenidos con scroll-spy ---------- */
-var toc=document.querySelector('.toc');
-if(toc){
-  var mq=window.matchMedia('(min-width:1200px)');
-  function ajustar(){toc.open=mq.matches}
-  ajustar();if(mq.addEventListener)mq.addEventListener('change',ajustar);
-  var links=[].slice.call(toc.querySelectorAll('a'));
+/* ---------- Migas: sección que se está leyendo ---------- */
+var menuSec=document.querySelector('.migas-seccion details');
+if(menuSec){
+  var actualEl=document.getElementById('seccion-actual');
+  var links=[].slice.call(menuSec.querySelectorAll('a'));
   var secs=links.map(function(a){return document.getElementById(decodeURIComponent(a.hash.slice(1)))}).filter(Boolean);
-  if('IntersectionObserver' in window&&secs.length){
-    var vis={};
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){vis[e.target.id]=e.isIntersecting});
-      var actual=null;
-      for(var i=0;i<secs.length;i++){if(vis[secs[i].id]){actual=secs[i].id;break}}
-      if(!actual){for(var j=secs.length-1;j>=0;j--){if(secs[j].getBoundingClientRect().top<120){actual=secs[j].id;break}}}
-      links.forEach(function(a){var on=decodeURIComponent(a.hash.slice(1))===actual;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
-    },{rootMargin:'-72px 0px -60% 0px'});
-    secs.forEach(function(s){io.observe(s)});
+  links.forEach(function(a){a.addEventListener('click',function(){menuSec.open=false})});
+  document.addEventListener('click',function(e){if(menuSec.open&&!menuSec.contains(e.target))menuSec.open=false});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menuSec.open){menuSec.open=false;menuSec.querySelector('summary').focus()}});
+  function marcar(){
+    var actual=secs[0];
+    for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<160)actual=secs[i]}
+    actualEl.textContent=actual.textContent;
+    links.forEach(function(a){var on=a.hash.slice(1)===actual.id;if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
   }
+  var pend=false;window.addEventListener('scroll',function(){if(!pend){pend=true;requestAnimationFrame(function(){pend=false;marcar()})}},{passive:true});
+  marcar();
 }
 
 /* ---------- Enlaces a PDF locales: solo tienen sentido en tu computador ---------- */

@@ -159,10 +159,13 @@ function barraLateral(url, raiz) {
   return h + '</ul>';
 }
 
-function migas(lista, raiz) {
+// Migas arriba: la ruta de la página y, al final, la sección que se está leyendo (con menú para saltar a otra)
+function migas(lista, raiz, titulos = []) {
   if (!lista || !lista.length) return '';
   const partes = [{ titulo: 'Inicio', url: '' }, ...lista];
-  return `<nav class="migas" aria-label="Ruta"><ol>${partes.map((p, i) => i === partes.length - 1 ? `<li><span aria-current="page">${esc(p.titulo)}</span></li>` : p.url !== undefined ? `<li><a href="${raiz}${p.url}">${esc(p.titulo)}</a></li>` : `<li>${esc(p.titulo)}</li>`).join('')}</ol></nav>`;
+  const secciones = titulos.filter((t) => t.nivel === 2);
+  const menu = secciones.length > 1 ? `<li class="migas-seccion"><details><summary><span class="sr">Sección actual: </span><span id="seccion-actual">${esc(secciones[0].texto)}</span></summary><ol>${secciones.map((t) => `<li><a href="#${t.id}">${esc(t.texto)}</a></li>`).join('')}</ol></details></li>` : '';
+  return `<nav class="migas" aria-label="Ruta"><ol>${partes.map((p, i) => i === partes.length - 1 ? `<li><a href="#contenido" aria-current="page">${esc(p.titulo)}</a></li>` : p.url !== undefined ? `<li><a href="${raiz}${p.url}">${esc(p.titulo)}</a></li>` : `<li>${esc(p.titulo)}</li>`).join('')}${menu}</ol></nav>`;
 }
 
 function pasos(ant, sig, raiz) {
@@ -185,7 +188,6 @@ function pagina({ url, titulo, label, resumen, estado, actualizado, cuerpo, titu
   let [ant, sig] = vecinos(url);
   if (anterior !== undefined) ant = anterior;
   if (siguiente !== undefined) sig = siguiente;
-  const toc = tablaContenidos(titulos);
   const cabecera = sinCabecera ? '' : `<header class="cabecera">${label ? `<p class="label">${esc(label)}</p>` : ''}<h1>${esc(titulo)}</h1>${resumen ? `<p class="resumen">${resumen}</p>` : ''}${estado || actualizado ? `<p class="row">${chipsEstado(estado, actualizado)}</p>` : ''}</header>`;
   return `<!DOCTYPE html>
 <html lang="es" data-raiz="${raiz}">
@@ -209,13 +211,10 @@ function pagina({ url, titulo, label, resumen, estado, actualizado, cuerpo, titu
 <div class="app">
 <nav class="side" id="menu-lateral" aria-label="Secciones del sitio">${barraLateral(url, raiz)}</nav>
 <div class="cuerpo">
-<main id="contenido" tabindex="-1" class="${toc ? 'con-toc' : ''}">
-${migas(rastro, raiz)}
+${migas(rastro, raiz, titulos)}
+<main id="contenido" tabindex="-1">
 ${cabecera}
-${toc}
 <div class="principal">${cuerpo}</div>
-${pasos(ant, sig, raiz)}
-<footer class="pie-sitio"><span>Dependencia celular · Proyecto de título de Diseño, Universidad del Desarrollo, Santiago</span><span>Versión inicial ${fecha(VERSION)}</span><a href="${raiz}registro-de-cambios/">Registro de cambios</a></footer>
 </main>
 </div>
 </div>
