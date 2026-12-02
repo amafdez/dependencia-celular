@@ -1,0 +1,222 @@
+<title>Organización del título</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: planner of a design thesis, calm and exact
+   IDEA a studio wall planner: pastel bars per area over a week grid, a red line for today
+   PICTURE the Gantt chart (or the week calendar) drawn large at the top
+   COLOUR white ground, charcoal-blue ink #2b4052, plum #7d075c for today and actions, pastel per area
+   TYPE Literata for titles and notes + Arial for the grid and controls, as in the site
+   LAYOUT title and view switch on one line, the chart full width, then task list beside the edit form; stacked on phone */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14191f);--surf:light-dark(#f3f5f7,#1c232b);--ink:light-dark(#2b4052,#e3e9ee);--soft:light-dark(#5b6b78,#9fb0bd);--line:light-dark(#dde3e8,#2c3641);--plum:light-dark(#7d075c,#e08cc4);--plum-ink:light-dark(#fff,#14191f);--hoy:light-dark(#c0265f,#ff7aa8);--sans:Arial,"Helvetica Neue",sans-serif;--serif:Literata,Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);margin:0;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-block:28px 56px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+h1{font:600 clamp(30px,4vw,40px)/1.1 var(--serif);letter-spacing:-.01em;margin:0}
+h2{font:600 20px/1.3 var(--serif);margin:0 0 12px}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.top p{margin:6px 0 0;color:var(--soft)}
+.barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select,input,textarea{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 14px;min-height:40px;cursor:pointer}
+button:hover{border-color:var(--soft)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.bar:focus-visible,.blq:focus-visible,.item:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.seg button{border:0;min-height:34px;padding:6px 12px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.prim{background:var(--plum);border-color:var(--plum);color:var(--plum-ink);font-weight:700}
+.rango{font-weight:700;min-width:12ch;text-align:center}
+.aviso{background:var(--surf);border-radius:10px;padding:12px 16px;margin:0 0 16px;color:var(--soft)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+/* Gantt */
+.gantt{min-width:760px;display:grid;grid-template-columns:220px 1fr}
+.gh{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);font-size:12px;color:var(--soft)}
+.dias{display:grid;position:relative}
+.dias span{text-align:center;padding:6px 0;border-left:1px solid var(--line)}
+.dias span.lun{color:var(--ink);font-weight:700}
+.nom{padding:9px 12px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pista{position:relative;border-bottom:1px solid var(--line);background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);min-height:38px}
+.bar{position:absolute;top:7px;height:24px;border-radius:6px;font-size:12px;font-weight:700;padding:4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;color:#22313d}
+.hoy{position:absolute;top:0;bottom:0;width:2px;background:var(--hoy);pointer-events:none;z-index:2}
+.grupo{grid-column:1/-1;padding:14px 12px 6px;font:600 14px var(--serif);border-bottom:1px solid var(--line);background:var(--surf)}
+/* Calendario */
+.cal{min-width:700px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.dia{border-left:1px solid var(--line);min-height:300px;padding:8px}
+.dia:first-child{border-left:0}
+.dia h3{margin:0 0 10px;font:400 12px var(--sans);color:var(--soft);display:flex;align-items:baseline;gap:6px}
+.dia h3 b{font:600 24px var(--serif);color:var(--ink)}
+.dia.es-hoy h3 b{background:var(--hoy);color:#fff;border-radius:50%;width:38px;height:38px;display:inline-grid;place-items:center;font-size:19px}
+.blq{display:block;width:100%;text-align:left;border:0;border-left:4px solid rgba(0,0,0,.25);border-radius:6px;padding:6px 8px;margin-bottom:6px;font-size:12px;line-height:1.3;min-height:0;color:#22313d}
+.blq small{display:block;opacity:.75}
+/* Lista y formulario */
+.bajo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;margin-top:36px;align-items:start}
+.filtros{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.filtros button{min-height:32px;padding:4px 12px;border-radius:99px;font-size:13px}
+.filtros button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.item:hover{background:var(--surf)}
+.item .pt{width:12px;height:12px;border-radius:3px;margin-top:4px}
+.item b{font-weight:700;display:block}
+.item small{color:var(--soft)}
+.item .nota{font:14px/1.5 var(--serif);color:var(--soft);margin-top:2px}
+.est{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.est.hecho{text-decoration:line-through;color:var(--soft)}
+.est.curso{border-color:var(--plum);color:var(--plum);font-weight:700}
+.form{background:var(--surf);border-radius:14px;padding:20px;position:sticky;top:12px}
+.form label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+.form input,.form select,.form textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 10px;font-size:16px}
+.form textarea{min-height:84px;resize:vertical;font-family:var(--serif)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.peligro{color:var(--hoy);border-color:var(--hoy)}
+.vacio{color:var(--soft);font-family:var(--serif);padding:16px 4px}
+.estado-guardar{font-size:13px;color:var(--soft);margin-top:10px;min-height:1.2em}
+@media(max-width:860px){.bajo{grid-template-columns:minmax(0,1fr)}.form{position:static}}
+@media(max-width:600px){.gantt{grid-template-columns:150px 1fr}.dos{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <div><h1>Organización</h1><p>Tareas del proyecto de título, en carta Gantt y en calendario semanal.</p></div>
+    <div class="barra">
+      <div class="seg" role="group" aria-label="Vista">
+        <button id="v-gantt" aria-pressed="true">Carta Gantt</button>
+        <button id="v-cal" aria-pressed="false">Semana</button>
+      </div>
+      <button id="ant" aria-label="Semana anterior">&lsaquo;</button>
+      <span class="rango" id="rango"></span>
+      <button id="sig" aria-label="Semana siguiente">&rsaquo;</button>
+      <button id="hoyb">Hoy</button>
+    </div>
+  </div>
+  <p class="aviso" id="aviso">Cargando tareas…</p>
+  <div class="scroll" id="vista"></div>
+
+  <div class="bajo">
+    <section>
+      <h2>Tareas</h2>
+      <div class="filtros" id="filtros"></div>
+      <ul class="lista" id="lista"></ul>
+    </section>
+    <section class="form" aria-labelledby="ft">
+      <h2 id="ft">Nueva tarea</h2>
+      <form id="f">
+        <label for="t-titulo">Tarea</label><input id="t-titulo" required maxlength="160">
+        <div class="dos">
+          <div><label for="t-area">Área</label><input id="t-area" list="areas" maxlength="40"><datalist id="areas"></datalist></div>
+          <div><label for="t-estado">Estado</label><select id="t-estado"><option>por hacer</option><option>en curso</option><option>en pausa</option><option>hecho</option><option>descartado</option></select></div>
+        </div>
+        <div class="dos">
+          <div><label for="t-inicio">Inicio</label><input id="t-inicio" type="date"></div>
+          <div><label for="t-fin">Entrega</label><input id="t-fin" type="date"></div>
+        </div>
+        <label for="t-nota">Nota</label><textarea id="t-nota" maxlength="1200"></textarea>
+        <div class="acc">
+          <button class="prim" type="submit" id="guardar">Guardar tarea</button>
+          <button type="button" id="nueva">Nueva tarea</button>
+          <button type="button" class="peligro" id="borrar" hidden>Eliminar</button>
+        </div>
+        <p class="estado-guardar" id="eg" aria-live="polite"></p>
+      </form>
+    </section>
+  </div>
+</div>
+
+<script>
+{
+const AREAS={"Planteamiento":"#f6c9d4","Oportunidad":"#f9dcb5","Metodología":"#c9e4f6","Sitio":"#d8d2f2","Fuentes":"#cdeccf","Marco teórico":"#f3e3a8","Cierre":"#e3d3c4"};
+const EXTRA=["#bfe6e0","#f2c6ee","#dfe9b8"];
+const DN=["lun","mar","mié","jue","vie","sáb","dom"];
+const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const parse=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const[a,m,d]=s.split("-").map(Number);return new Date(a,m-1,d)};
+const lunes=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+const mas=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const corto=d=>d.getDate()+" "+MES[d.getMonth()];
+const HOY=new Date();HOY.setHours(0,0,0,0);
+let st={vista:"gantt",ancla:lunes(HOY),tareas:[],filtro:"activas",sel:null,db:null,puede:true,borrarPaso:0};
+try{const v=localStorage.getItem("org-vista");if(v==="cal"||v==="gantt")st.vista=v}catch(e){}
+const extra={};
+function color(a){if(AREAS[a])return AREAS[a];if(!extra[a])extra[a]=EXTRA[Object.keys(extra).length%EXTRA.length];return extra[a]}
+function rangoT(t){let i=parse(t.inicio),f=parse(t.fin);if(!i&&!f)return null;if(!i)i=f;if(!f)f=i;if(f<i)[i,f]=[f,i];return[i,f]}
+function filtradas(){const t=st.tareas;if(st.filtro==="activas")return t.filter(x=>x.estado!=="hecho"&&x.estado!=="descartado");if(st.filtro==="todas")return t;return t.filter(x=>x.estado===st.filtro)}
+function orden(a,b){const ra=rangoT(a),rb=rangoT(b);if(ra&&rb)return ra[0]-rb[0];if(ra)return-1;if(rb)return 1;return(a.area||"").localeCompare(b.area||"")||(a.titulo||"").localeCompare(b.titulo||"")}
+
+function dibujarGantt(){
+  const N=42,ini=mas(st.ancla,-7),fin=mas(ini,N);
+  $("rango").textContent=corto(ini)+" – "+corto(mas(fin,-1));
+  const cols=`repeat(${N},minmax(0,1fr))`;
+  let h=`<div class="gh nom" style="border-bottom:1px solid var(--line)">Tarea</div><div class="gh dias" style="grid-template-columns:${cols}">`;
+  for(let i=0;i<N;i++){const d=mas(ini,i);h+=`<span class="${d.getDay()===1?"lun":""}">${d.getDay()===1?corto(d):d.getDate()}</span>`}
+  h+="</div>";
+  const lista=filtradas().slice().sort(orden),con=lista.filter(rangoT),sin=lista.filter(t=>!rangoT(t));
+  const hoyPos=(HOY-ini)/864e5;const lineaHoy=hoyPos>=0&&hoyPos<N?`<div class="hoy" style="left:${(hoyPos+.5)/N*100}%"></div>`:"";
+  const fila=t=>{const r=rangoT(t);let bar="";if(r){const a=Math.max(0,(r[0]-ini)/864e5),b=Math.min(N,(r[1]-ini)/864e5+1);if(b>0&&a<N)bar=`<div class="bar" tabindex="0" data-id="${esc(t.id)}" style="left:${a/N*100}%;width:${(b-a)/N*100}%;background:${color(t.area)}" title="${esc(t.titulo)}">${esc(t.titulo)}</div>`}
+    return`<div class="nom" title="${esc(t.titulo)}">${esc(t.titulo)}</div><div class="pista" style="background-size:${100/N}% 100%">${bar}${lineaHoy}</div>`};
+  h+=con.map(fila).join("");
+  if(!con.length)h+=`<div class="grupo" style="font-family:var(--sans);font-weight:400;color:var(--soft)">Ninguna tarea visible tiene fecha. Asigna inicio o entrega en el formulario para verla en la carta.</div>`;
+  if(sin.length)h+=`<div class="grupo">Sin fecha (${sin.length})</div>`+sin.map(fila).join("");
+  $("vista").innerHTML=`<div class="gantt">${h}</div>`;
+}
+function dibujarCal(){
+  const ini=st.ancla;$("rango").textContent=corto(ini)+" – "+corto(mas(ini,6));
+  const lista=filtradas().filter(rangoT);let h="";
+  for(let i=0;i<7;i++){const d=mas(ini,i);
+    const del=lista.filter(t=>{const r=rangoT(t);return r[0]<=d&&d<=r[1]}).sort(orden);
+    h+=`<div class="dia${+d===+HOY?" es-hoy":""}"><h3><b>${d.getDate()}</b>${DN[i]}</h3>`+
+      del.map(t=>{const r=rangoT(t),ent=t.fin&&+parse(t.fin)===+d;return`<button class="blq" data-id="${esc(t.id)}" style="background:${color(t.area)}"><strong>${esc(t.titulo)}</strong><small>${ent?"Entrega":(+r[0]===+d?"Empieza":"En curso")} · ${esc(t.area||"Sin área")}</small></button>`}).join("")+`</div>`}
+  $("vista").innerHTML=`<div class="cal">${h}</div>`;
+}
+function dibujarLista(){
+  const fs=[["activas","Activas"],["por hacer","Por hacer"],["en curso","En curso"],["en pausa","En pausa"],["hecho","Hechas"],["todas","Todas"]];
+  $("filtros").innerHTML=fs.map(([k,l])=>`<button data-f="${k}" aria-pressed="${st.filtro===k}">${l} (${k==="todas"?st.tareas.length:k==="activas"?st.tareas.filter(x=>x.estado!=="hecho"&&x.estado!=="descartado").length:st.tareas.filter(x=>x.estado===k).length})</button>`).join("");
+  const l=filtradas().slice().sort(orden);
+  $("lista").innerHTML=l.length?l.map(t=>{const r=rangoT(t);const fechas=r?(+r[0]===+r[1]?corto(r[0]):corto(r[0])+" – "+corto(r[1])):"Sin fecha";
+    const cls=t.estado==="hecho"?"hecho":t.estado==="en curso"?"curso":"";
+    return`<li class="item" tabindex="0" data-id="${esc(t.id)}"><span class="pt" style="background:${color(t.area)}"></span><div><b>${esc(t.titulo)}</b><small>${esc(t.area||"Sin área")} · ${fechas}</small>${t.nota?`<div class="nota">${esc(t.nota)}</div>`:""}</div><span class="est ${cls}">${esc(t.estado||"por hacer")}</span></li>`}).join(""):`<li class="vacio">${st.tareas.length?"No hay tareas con este filtro.":"Todavía no hay tareas. Escribe la primera en el formulario."}</li>`;
+  $("areas").innerHTML=[...new Set(Object.keys(AREAS).concat(st.tareas.map(t=>t.area).filter(Boolean)))].map(a=>`<option value="${esc(a)}">`).join("");
+}
+function dibujar(){$("v-gantt").setAttribute("aria-pressed",st.vista==="gantt");$("v-cal").setAttribute("aria-pressed",st.vista==="cal");st.vista==="gantt"?dibujarGantt():dibujarCal();dibujarLista()}
+
+function editar(id){const t=st.tareas.find(x=>x.id===id);if(!t)return;st.sel=id;st.borrarPaso=0;
+  $("ft").textContent="Editar tarea";$("t-titulo").value=t.titulo||"";$("t-area").value=t.area||"";$("t-estado").value=t.estado||"por hacer";$("t-inicio").value=t.inicio||"";$("t-fin").value=t.fin||"";$("t-nota").value=t.nota||"";
+  $("borrar").hidden=!st.puede;$("borrar").textContent="Eliminar";$("eg").textContent="";$("f").scrollIntoView({block:"nearest"});$("t-titulo").focus({preventScroll:true});}
+function limpiar(){st.sel=null;st.borrarPaso=0;$("f").reset();$("ft").textContent="Nueva tarea";$("borrar").hidden=true;$("eg").textContent=""}
+function slug(s){return(s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"tarea")+"-"+Date.now().toString(36)}
+
+$("f").addEventListener("submit",async e=>{e.preventDefault();if(!st.db){$("eg").textContent="Esta vista no puede guardar. Abre la página en claude.ai con tu cuenta.";return}
+  const ti=$("t-titulo").value.trim();if(!ti)return;
+  const doc={titulo:ti,area:$("t-area").value.trim(),estado:$("t-estado").value,inicio:$("t-inicio").value||null,fin:$("t-fin").value||null,nota:$("t-nota").value.trim()};
+  const id=st.sel||slug(ti);$("guardar").disabled=true;$("eg").textContent="Guardando…";
+  try{await st.db.collection("tareas").doc(id).set(doc);$("eg").textContent="Guardada.";if(!st.sel)limpiar(),$("eg").textContent="Tarea creada."}
+  catch(err){$("eg").textContent=err&&err.code==="invalid_argument"?"No tienes permiso para editar estas tareas.":err&&err.code==="quota_exceeded"?"Se llenó el espacio de la base de datos. Elimina tareas antiguas.":"No se pudo guardar. Intenta de nuevo."}
+  $("guardar").disabled=false});
+$("nueva").onclick=limpiar;
+$("borrar").onclick=async()=>{if(!st.sel||!st.db)return;if(!st.borrarPaso){st.borrarPaso=1;$("borrar").textContent="Confirmar: eliminar para siempre";return}
+  try{await st.db.collection("tareas").doc(st.sel).delete();limpiar();$("eg").textContent="Tarea eliminada."}catch(e){$("eg").textContent="No se pudo eliminar."}};
+document.addEventListener("click",e=>{const el=e.target.closest("[data-id]");if(el)editar(el.dataset.id);const f=e.target.closest("[data-f]");if(f){st.filtro=f.dataset.f;dibujar()}});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".item,.bar")){e.preventDefault();editar(e.target.dataset.id)}});
+const vista=v=>{st.vista=v;try{localStorage.setItem("org-vista",v)}catch(e){}dibujar()};
+$("v-gantt").onclick=()=>vista("gantt");$("v-cal").onclick=()=>vista("cal");
+$("ant").onclick=()=>{st.ancla=mas(st.ancla,-7);dibujar()};$("sig").onclick=()=>{st.ancla=mas(st.ancla,7);dibujar()};$("hoyb").onclick=()=>{st.ancla=lunes(HOY);dibujar()};
+dibujar();
+
+(async()=>{
+  const db=await window.claude?.use?.("db");
+  if(!db){$("aviso").textContent="Esta vista no puede leer las tareas. Ábrela en claude.ai con tu cuenta.";return}
+  st.db=db;
+  const user=await window.claude.use("user");
+  if(user){const p=await user.can("data.write");if(p===false){st.puede=false;$("guardar").disabled=true;$("aviso").textContent="Puedes ver las tareas, pero no editarlas."}}
+  const timer=setTimeout(()=>{$("aviso").hidden=false;$("aviso").textContent="Las tareas todavía no cargan. Revisa tu conexión; lo que ves puede estar desactualizado."},10000);
+  db.collection("tareas").onSnapshot(snap=>{
+    st.tareas=snap.docs.map(d=>Object.assign({id:d.id},d.data()));
+    if(!snap.metadata.fromCache){clearTimeout(timer);if(st.puede)$("aviso").hidden=true}
+    dibujar()},err=>{clearTimeout(timer);$("aviso").hidden=false;$("aviso").textContent="No se pudieron cargar las tareas. Recarga la página."});
+})();
+}
+</script>

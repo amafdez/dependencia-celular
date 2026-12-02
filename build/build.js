@@ -143,7 +143,7 @@ function barraLateral(url, raiz) {
     if (n.sep) { h += '<li aria-hidden="true"><div class="sep"></div></li>'; continue; }
     if (n.grupo) {
       const activo = (n.items || []).some((it) => it.url !== undefined && (url === it.url || (it.url !== '' && url.startsWith(it.url) && it.url !== 'fuentes/'))) || (n.url && url === n.url) || (n.id === 'fuentes' && url.startsWith('fuentes/'));
-      h += `<li><button type="button" class="grupo-btn${activo ? ' activo' : ''}" aria-expanded="false" aria-controls="g-${n.id}">${esc(n.grupo)}${n.proximamente ? '<small>En proceso</small>' : ''}${FLECHA}</button><ul id="g-${n.id}">`;
+      h += `<li><button type="button" class="grupo-btn${activo ? ' activo' : ''}" aria-expanded="false" aria-controls="g-${n.id}">${n.n ? `<span class="ncap">${n.n}</span>` : ''}${esc(n.grupo)}${FLECHA}</button><ul id="g-${n.id}">`;
       for (const it of n.items) {
         if (it.url === undefined) { h += `<li><span class="prox">${esc(it.titulo)}</span></li>`; continue; }
         const actual = url === it.url || (it.url === 'fuentes/' && /^fuentes\/(?!citas\/)[\w-]+\/$/.test(url)) || (it.url === 'marco-teorico/conceptos/' && url.startsWith(it.url));
@@ -153,16 +153,19 @@ function barraLateral(url, raiz) {
     } else if (n.proximamente) {
       h += `<li><span class="prox">${esc(n.titulo)}<small>En proceso</small></span></li>`;
     } else {
-      h += `<li><a href="${raiz}${n.url}"${url === n.url ? ' aria-current="page"' : ''}>${esc(n.titulo)}</a></li>`;
+      h += `<li${n.herramienta ? ' class="herramienta"' : ''}><a href="${raiz}${n.url}"${url === n.url ? ' aria-current="page"' : ''}>${n.n ? `<span class="ncap">${n.n}</span>` : ''}${esc(n.titulo)}</a></li>`;
     }
   }
   return h + '</ul>';
 }
 
-function migas(lista, raiz) {
+// Migas arriba: la ruta de la página y, al final, la sección que se está leyendo (con menú para saltar a otra)
+function migas(lista, raiz, titulos = []) {
   if (!lista || !lista.length) return '';
   const partes = [{ titulo: 'Inicio', url: '' }, ...lista];
-  return `<nav class="migas" aria-label="Ruta"><ol>${partes.map((p, i) => i === partes.length - 1 ? `<li><span aria-current="page">${esc(p.titulo)}</span></li>` : p.url !== undefined ? `<li><a href="${raiz}${p.url}">${esc(p.titulo)}</a></li>` : `<li>${esc(p.titulo)}</li>`).join('')}</ol></nav>`;
+  const secciones = titulos.filter((t) => t.nivel === 2);
+  const menu = secciones.length > 1 ? `<li class="migas-seccion"><details><summary><span class="sr">Sección actual: </span><span id="seccion-actual">${esc(secciones[0].texto)}</span></summary><ol>${secciones.map((t) => `<li><a href="#${t.id}">${esc(t.texto)}</a></li>`).join('')}</ol></details></li>` : '';
+  return `<nav class="migas" aria-label="Ruta"><ol>${partes.map((p, i) => i === partes.length - 1 ? `<li><a href="#contenido" aria-current="page">${esc(p.titulo)}</a></li>` : p.url !== undefined ? `<li><a href="${raiz}${p.url}">${esc(p.titulo)}</a></li>` : `<li>${esc(p.titulo)}</li>`).join('')}${menu}</ol></nav>`;
 }
 
 function pasos(ant, sig, raiz) {
@@ -185,7 +188,6 @@ function pagina({ url, titulo, label, resumen, estado, actualizado, cuerpo, titu
   let [ant, sig] = vecinos(url);
   if (anterior !== undefined) ant = anterior;
   if (siguiente !== undefined) sig = siguiente;
-  const toc = tablaContenidos(titulos);
   const cabecera = sinCabecera ? '' : `<header class="cabecera">${label ? `<p class="label">${esc(label)}</p>` : ''}<h1>${esc(titulo)}</h1>${resumen ? `<p class="resumen">${resumen}</p>` : ''}${estado || actualizado ? `<p class="row">${chipsEstado(estado, actualizado)}</p>` : ''}</header>`;
   return `<!DOCTYPE html>
 <html lang="es" data-raiz="${raiz}">
@@ -195,6 +197,7 @@ function pagina({ url, titulo, label, resumen, estado, actualizado, cuerpo, titu
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="${esc(descripcion || sinTags(resumen || '') || 'Proyecto de título Dependencia celular')}">
 <title>${esc(titulo)} · Dependencia celular</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
 <link rel="stylesheet" href="${raiz}assets/estilos.css">
 <script defer src="${raiz}assets/app.js"></script>
 </head>
@@ -209,13 +212,10 @@ function pagina({ url, titulo, label, resumen, estado, actualizado, cuerpo, titu
 <div class="app">
 <nav class="side" id="menu-lateral" aria-label="Secciones del sitio">${barraLateral(url, raiz)}</nav>
 <div class="cuerpo">
-<main id="contenido" tabindex="-1" class="${toc ? 'con-toc' : ''}">
-${migas(rastro, raiz)}
+${migas(rastro, raiz, titulos)}
+<main id="contenido" tabindex="-1">
 ${cabecera}
-${toc}
 <div class="principal">${cuerpo}</div>
-${pasos(ant, sig, raiz)}
-<footer class="pie-sitio"><span>Dependencia celular · Proyecto de título de Diseño, Universidad del Desarrollo, Santiago</span><span>Versión inicial ${fecha(VERSION)}</span><a href="${raiz}registro-de-cambios/">Registro de cambios</a></footer>
 </main>
 </div>
 </div>
@@ -253,10 +253,12 @@ function recorrer(dir) {
 }
 const grupoDe = (url) => NAV.find((n) => n.items && n.items.some((it) => it.url === url));
 const paginasContenido = [];
+let portada = null;
 for (const archivo of recorrer(path.join(RAIZ, 'content'))) {
   const rel = path.relative(path.join(RAIZ, 'content'), archivo).replace(/\\/g, '/');
   const url = rel === 'inicio.md' ? '' : rel.replace(/(index)?\.md$/, '').replace(/([^/])$/, '$1/');
   const { datos, cuerpo } = frontMatter(fs.readFileSync(archivo, 'utf8'));
+  if (url === '') { portada = { datos, cuerpo }; continue; }
   const raiz = prefijo(url);
   const { html, titulos } = markdown(cuerpo, raiz);
   const g = grupoDe(url);
@@ -392,41 +394,46 @@ ${grupos.map((g) => `<h2 id="${g.id}">${esc(g.titulo)}</h2><dl class="glosario">
   const cuerpo = `<div class="band"><p class="label">Cómo leerlo</p><p class="big">Cuatro constructos que se alimentan entre sí: el diseño fabrica el hábito, el hábito desplaza el propósito y la falta de propósito deriva en uso problemático.</p><p>El malestar que deja el uso problemático vuelve a gatillar el chequeo. La usuaria y el contexto no son parte del círculo: son quién lo vive y dónde ocurre.</p></div>
 <p><a class="boton" href="${raiz}marco-teorico/mapa-interactivo/">Abrir el mapa interactivo</a></p>
 <h2 id="constructos">Los cuatro constructos</h2>
-<ul class="indice numerado">${CONST.map((c) => filaIndice(`${raiz}${urlConstructo(c.id)}`, esc(c.id.toUpperCase() + ' ' + c.nombre), esc(c.definicion.split('. ')[0]) + '.', 'Vector ' + esc(c.vector.toLowerCase()))).join('')}</ul>
-<h2 id="mas">Conceptos y oportunidad</h2>
-<ul class="indice">${filaIndice(`${raiz}marco-teorico/conceptos/`, 'Conceptos', `${CONCEPTOS.length} conceptos con su definición, sus fuentes y los argumentos donde aparecen.`)}${filaIndice(`${raiz}marco-teorico/el-vacio/`, 'El vacío', 'Lo que la literatura no responde: con qué reemplazar el gesto.')}</ul></div>`;
-  escribir(url, pagina({ url, titulo: 'Marco teórico', resumen: 'Los cuatro constructos del proyecto, sus conceptos y cómo se conectan.', estado: 'vigente', actualizado: '2026-11-18', cuerpo, titulos: [{ id: 'constructos', texto: 'Los cuatro constructos', nivel: 2 }, { id: 'mas', texto: 'Conceptos y oportunidad', nivel: 2 }], rastro: [{ titulo: 'Marco teórico' }], anterior: null, siguiente: ORDEN.find((o) => o.url === 'marco-teorico/mapa-interactivo/') }));
+<ul class="indice">${CONST.map((c) => filaIndice(`${raiz}${urlConstructo(c.id)}`, esc(c.id.toUpperCase() + ' ' + c.nombre), esc(c.definicion.split('. ')[0]) + '.', 'Vector ' + esc(c.vector.toLowerCase()))).join('')}</ul>
+<h2 id="mas">Glosario y evidencia</h2>
+<ul class="indice">${filaIndice(`${raiz}marco-teorico/conceptos/`, 'Glosario de conceptos', `${CONCEPTOS.length} conceptos con su definición, sus fuentes y los argumentos donde aparecen.`)}${filaIndice(`${raiz}marco-teorico/descripcion-de-la-investigacion/`, 'Descripción de la investigación', 'Lo que muestran los estudios sobre el gesto de revisar el celular.')}</ul>`;
+  escribir(url, pagina({ url, titulo: 'Marco teórico', label: 'Capítulo 2', resumen: 'Los cuatro constructos del proyecto, sus conceptos y cómo se conectan.', estado: 'vigente', actualizado: '2026-11-18', cuerpo, titulos: [{ id: 'constructos', texto: 'Los cuatro constructos', nivel: 2 }, { id: 'mas', texto: 'Glosario y evidencia', nivel: 2 }], rastro: [{ titulo: 'Marco teórico' }], anterior: null, siguiente: ORDEN.find((o) => o.url === 'marco-teorico/mapa-interactivo/') }));
   paginasContenido.push({ url, datos: {} });
 }
 
 // 1c. metodología
 {
   const MET = leerJSON('metodologia.json');
-  const url = 'metodologia/';
+  const url = 'marco-metodologico/';
   const raiz = prefijo(url);
   const titulos = [
-    { id: 'contexto', texto: 'Contexto elegido', nivel: 2 },
-    { id: 'contextos', texto: 'Contextos posibles', nivel: 2 },
+    { id: 'parametros', texto: 'Parámetros de la investigación', nivel: 2 },
+    { id: 'contextos', texto: 'Contextos considerados', nivel: 2 },
     { id: 'comparacion', texto: 'Comparación', nivel: 2 },
-    { id: 'metodos', texto: 'Diez métodos de levantamiento', nivel: 2 },
+    { id: 'metodos', texto: 'Métodos de diseño', nivel: 2 },
     { id: 'plan-minimo', texto: 'Plan mínimo', nivel: 2 },
     { id: 'aspectos-eticos', texto: 'Aspectos éticos', nivel: 2 },
-    { id: 'muestra-y-diagrama', texto: 'Muestra y diagrama', nivel: 2 },
   ];
   const nivel = (v) => `<span class="nivel nivel-${slug(v)}">${esc(v)}</span>`;
-  const cuerpo = `<h2 id="contexto">Contexto elegido</h2>
-<div class="card sel decision"><p class="label">Decidido el 17 nov 2026</p><h3>Estudio individual con el teléfono a la vista</h3><p>Combina los contextos 1 y 2. Tiene el mejor respaldo en las fuentes, es propio de la usuaria y fácil de reclutar, y es observable: una sesión de estudio tiene inicio, fin y un lugar fijo. Además contiene el círculo vicioso completo: la tarea difícil genera malestar, el malestar gatilla el chequeo y el chequeo deja culpa. Deja el gesto en un espacio físico acotado, el escritorio, lo que abre la puerta a una alternativa tangible y no solo a otra aplicación.</p></div>
-<div class="note"><p>Antes de elegir: el contexto cambia cuánto dura el uso, pero no cada cuánto se toma el teléfono. El intervalo entre chequeos se mantiene casi igual en distintos lugares, actividades y compañías (${enlaceFuente('heitmayer-lahlou-2021', raiz, 'Heitmayer y Lahlou, 2021')}). El contexto no define dónde existe el hábito, sino dónde pesa más y dónde es más factible intervenirlo.</p></div>
-<h2 id="contextos">Contextos posibles</h2>
-<p class="intro">Nueve situaciones donde aparece el problema. Los siete no elegidos quedan como material para el contexto de implementación. Cada una indica si viene de la bibliografía o es una propuesta propia.</p>
+  const cuerpo = `<h2 id="parametros">Parámetros de la investigación</h2>
+<dl class="ficha">
+<div><dt>Usuaria</dt><dd>Mujeres de 20 a 24 años en la universidad. Decidido el 17 nov 2026. En la revisión de ${enlaceFuente('mostyn-sullivan-george-2023', raiz)}, la mayoría de los estudios reporta más uso problemático en mujeres, y en un estudio citado ahí el uso compensatorio fue el predictor más fuerte en ellas. <span class="pv">Falta decidir si se acota a una carrera.</span></dd></div>
+<div><dt>Contexto</dt><dd>Estudio individual con el teléfono a la vista. Decidido el 17 nov 2026. Tiene el mejor respaldo en las fuentes, es propio de la usuaria y es observable: una sesión de estudio tiene inicio, fin y un lugar fijo. Contiene el círculo vicioso completo y deja el gesto en un espacio físico acotado, el escritorio.</dd></div>
+<div><dt>Unidad de observación</dt><dd>El <a href="${raiz}marco-teorico/conceptos/desbloqueo/">desbloqueo</a>, no el <a href="${raiz}marco-teorico/conceptos/tiempo-en-pantalla/">tiempo en pantalla</a>. El desbloqueo mide la frecuencia del gesto, que es lo que el hábito repite y lo que el contexto no cambia.</dd></div>
+<div><dt>Alcance</dt><dd>El gesto de desbloquear sin propósito durante el estudio, desde que aparece el impulso hasta que la usuaria vuelve, o no, a su tarea.</dd></div>
+<div><dt>Muestra</dt><dd>Por conveniencia, calidad antes que cantidad. <span class="pv">El número de participantes está por definir con la profesora.</span></dd></div>
+</dl>
+<div class="note"><p>El contexto cambia cuánto dura el uso, pero no cada cuánto se toma el teléfono (${enlaceFuente('heitmayer-lahlou-2021', raiz, 'Heitmayer y Lahlou, 2021')}). Por eso el contexto no define dónde existe el hábito, sino dónde pesa más y dónde es más factible intervenirlo.</p></div>
+<h2 id="contextos">Contextos considerados</h2>
+<p class="intro">Nueve situaciones donde aparece el problema. El proyecto combina las dos primeras; las demás quedan como alternativas documentadas.</p>
 <div class="metodos contextos">${MET.contextos.map((c) => `<details class="metodo${c.elegido ? ' elegido' : ''}" id="contexto-${c.n}"${c.elegido ? ' open' : ''}><summary><span class="num" aria-hidden="true">${c.n}</span><span class="tit"><strong>${esc(c.titulo)}</strong><span class="meta">${esc(c.situacion)}</span></span>${c.elegido ? '<span class="chip pl">Elegido</span>' : ''}<span class="chip${c.origen === 'Bibliografía' ? '' : ' pend'}">${esc(c.origen)}</span></summary><dl><div><dt>Qué dice la bibliografía</dt><dd>${esc(c.bibliografia)}</dd></div><div><dt>Por qué sirve</dt><dd>${esc(c.sirve)}</dd></div><div><dt>Cuidado</dt><dd>${esc(c.cuidado)}</dd></div></dl></details>`).join('')}</div>
-<p style="margin-top:16px"><strong>Fuera de alcance:</strong> el uso al conducir. Aparece en Billieux et al. (2015) y Vanden Abeele (2021) como uso riesgoso, pero es un problema de seguridad vial con otra lógica y otra normativa. No calza con desentrenar un gesto cotidiano.</p>
 <h2 id="comparacion">Comparación</h2>
 <p class="intro">Valoración propia, no datos: sirve para justificar la elección.</p>
 <div class="tw"><table><caption class="sr">Comparación de los nueve contextos según cuatro criterios</caption><thead><tr><th scope="col">Contexto</th>${MET.criterios.map((x) => `<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${MET.contextos.map((c) => `<tr${c.elegido ? ' class="top"' : ''}><th scope="row">${c.n}. ${esc(c.titulo)}${c.elegido ? ' <span class="sr">(elegido)</span>' : ''}</th>${c.valores.map((v) => `<td>${nivel(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
 <div class="note"><p>Una advertencia que aplica a cualquier contexto: agregar fricción ayuda a quien chequea por hábito, pero puede aumentar el estrés de quien lo hace de forma compulsiva (${enlaceFuente('koban-2026', raiz, 'Koban, 2026')}). El levantamiento debe distinguir ambos perfiles antes de diseñar.</p></div>
-<h2 id="metodos">Diez métodos de levantamiento</h2>
-<p class="intro">De <em>Universal Methods of Design</em> (Martin y Hanington, 2012). Ninguno es encuesta. Van desde lo que mide la conducta hasta lo que explica su sentido; el número es el del método en el libro.</p>
+<h2 id="metodos">Métodos de diseño</h2>
+<p class="row">${chipsEstado('en revisión')}<span class="meta">Por conversar: falta registrar los métodos que ya estás aplicando.</span></p>
+<p class="intro">Propuesta inicial de diez métodos de <em>Universal Methods of Design</em> (Martin y Hanington, 2012). Ninguno es encuesta. Van desde lo que mide la conducta hasta lo que explica su sentido; el número es el del método en el libro.</p>
 <div class="note"><p>Dos límites que advierten las propias fuentes. El autorreporte es poco fiable para gestos tan breves y automáticos: las personas no recuerdan haber tomado el teléfono (Heitmayer y Lahlou, 2021). Y saberse observada cambia la conducta (efecto Hawthorne). Por eso conviene combinar al menos un método que registre conducta con uno que recoja significado.</p></div>
 <div class="metodos">${MET.metodos.map((m, i) => `<details class="metodo" id="metodo-${m.num}"><summary><span class="num" aria-hidden="true">${i + 1}</span><span class="tit"><strong>${esc(m.es)}</strong><span class="meta">${esc(m.en)} · método ${m.num}</span></span><span class="chip">${esc(m.foco)}</span></summary><dl><div><dt>Qué es</dt><dd>${esc(m.que)}</dd></div><div><dt>Cómo aplicarlo</dt><dd>${esc(m.como)}</dd></div><div><dt>Qué entrega</dt><dd>${esc(m.entrega)}</dd></div><div><dt>Cuidado</dt><dd>${esc(m.cuidado)}</dd></div></dl></details>`).join('')}</div>
 <p class="meta" style="margin-top:16px">Fuera de los diez: Love Letter and Breakup Letter (la usuaria le escribe una carta de amor y una de ruptura a su teléfono; número del método <span class="pv">por verificar</span>) y Entrevistas (48), que ya va dentro de varios de los anteriores.</p>
@@ -440,50 +447,9 @@ ${grupos.map((g) => `<h2 id="${g.id}">${esc(g.titulo)}</h2><dl class="glosario">
 <h2 id="aspectos-eticos">Aspectos éticos</h2>
 <p class="row">${chipsEstado('pendiente')}</p>
 <ul class="contenido-lista"><li>Consentimiento informado por escrito.</li><li>Datos anónimos.</li><li>La participante puede retirarse en cualquier momento.</li><li>Si se usan capturas de pantalla o fotos, que no aparezcan terceros ni conversaciones privadas.</li><li>En observación en espacios públicos, no registrar caras ni datos de personas identificables.</li></ul>
-<p class="meta">Falta cerrar la versión final con la profesora. <a href="${raiz}pendientes/">Ver en Pendientes</a></p>
-<h2 id="muestra-y-diagrama">Muestra y diagrama</h2>
-<div class="grid g2"><div class="card vacia"><p class="row">${chipsEstado('pendiente')}</p><h3>Tamaño de la muestra</h3><p>Muestra por conveniencia. El número de participantes se define con la profesora; un grupo chico permite profundidad.</p></div><div class="card vacia"><p class="row">${chipsEstado('pendiente')}</p><h3>Diagrama metodológico</h3><p>Diagrama de la estrategia para apoyar la narración de la metodología. Aún no existe.</p></div></div>`;
-  escribir(url, pagina({ url, titulo: 'Metodología', label: 'Estrategia', resumen: 'Dónde se observa el problema, con qué métodos y en qué orden. El contexto está decidido; el plan está en revisión.', estado: 'en revisión', actualizado: '2026-11-17', cuerpo, titulos, rastro: [{ titulo: 'Metodología' }] }));
-  indexarSecciones(url, 'Metodología', cuerpo, 'Contextos, métodos de levantamiento, plan mínimo, aspectos éticos y muestra.');
-}
-
-// 1d. pendientes (planificador)
-{
-  const PEND = leerJSON('pendientes.json');
-  const url = 'pendientes/';
-  const raiz = prefijo(url);
-  const EST = { 'por hacer': 'Por hacer', 'en curso': 'En curso', hecho: 'Hecho', 'en pausa': 'En pausa', descartado: 'Descartado' };
-  const areas = [...new Set(PEND.map((p) => p.area))];
-  const cuenta = (e) => PEND.filter((p) => p.estado === e).length;
-  const conFechas = PEND.filter((p) => p.inicio && p.fin);
-  let gantt;
-  if (conFechas.length) {
-    const t = (d) => new Date(d + 'T00:00:00Z').getTime();
-    const ini = Math.min(...conFechas.map((p) => t(p.inicio))), fin = Math.max(...conFechas.map((p) => t(p.fin)), ini + 28 * 864e5);
-    const pct = (d) => ((t(d) - ini) / (fin - ini)) * 100;
-    gantt = `<div class="gantt">${conFechas.map((p) => `<div class="g-fila"><span class="g-tit">${esc(p.titulo)}</span><span class="g-pista"><span class="g-barra est-${slug(p.estado)}" style="left:${pct(p.inicio)}%;width:${Math.max(pct(p.fin) - pct(p.inicio), 1.5)}%" title="${fecha(p.inicio)} a ${fecha(p.fin)}"></span></span></div>`).join('')}</div>`;
-  } else {
-    gantt = `<div class="card vacia"><h3>Todavía no hay tareas con fechas</h3><p>Cuando agregues <code>inicio</code> y <code>fin</code> a una tarea en <code>data/pendientes.json</code> (formato 2026-12-15) y regeneres el sitio, aparece aquí como barra en la línea de tiempo.</p></div>`;
-  }
-  const cuerpo = `<div class="resumen-pend">${['por hacer', 'en curso', 'hecho'].map((e) => `<div><strong>${cuenta(e)}</strong><span>${EST[e]}</span></div>`).join('')}</div>
-<details class="filtros-caja" open><summary>Filtros</summary><div class="filtros">
-<fieldset data-filtro="estado"><legend>Estado</legend><button type="button" class="fbtn" data-valor="">Todos</button>${Object.entries(EST).map(([k, v]) => `<button type="button" class="fbtn" data-valor="${slug(k)}">${v}</button>`).join('')}</fieldset>
-<fieldset data-filtro="area"><legend>Área</legend><button type="button" class="fbtn" data-valor="">Todas</button>${areas.map((a) => `<button type="button" class="fbtn" data-valor="${slug(a)}">${esc(a)}</button>`).join('')}</fieldset>
-<p class="row"><span id="contador" class="estado-lista" role="status" aria-live="polite"></span><button type="button" class="fbtn" id="limpiar">Quitar filtros</button></p>
-</div></details>
-<h2 id="tareas">Tareas</h2>
-<ul class="tareas" data-filtrable>${PEND.map((p) => `<li class="tarea est-${slug(p.estado)}" data-item data-estado="${slug(p.estado)}" data-area="${slug(p.area)}"><span class="chip ${p.estado === 'hecho' ? 'dk' : p.estado === 'en curso' ? 'pl' : p.estado === 'por hacer' ? '' : 'pend'}">${EST[p.estado]}</span><div><h3>${p.url ? `<a href="${raiz}${p.url}">${esc(p.titulo)}</a>` : esc(p.titulo)}</h3>${p.nota ? `<p>${esc(p.nota)}</p>` : ''}</div><span class="meta">${esc(p.area)}${p.fin ? ` · ${p.estado === 'hecho' || p.estado === 'descartado' ? '' : 'para el '}${fecha(p.fin)}` : ''}</span></li>`).join('')}</ul>
-<p class="vacio" id="sin-resultados" hidden>Ninguna tarea cumple esos filtros.</p>
-<h2 id="calendario">Línea de tiempo</h2>
-${gantt}
-<h2 id="notas">Notas rápidas</h2>
-<p class="intro">Para anotar algo mientras navegas. Se guardan solo en este navegador; lo que deba quedar, pásalo a <code>data/pendientes.json</code>.</p>
-<label class="sr" for="notas-txt">Notas rápidas</label>
-<textarea id="notas-txt" class="notas" rows="6" placeholder="Por ejemplo: preguntar a la profesora por el tamaño de la muestra"></textarea>
-<p class="meta" id="notas-estado" role="status"></p>`;
-  const titulos = [{ id: 'tareas', texto: 'Tareas', nivel: 2 }, { id: 'calendario', texto: 'Línea de tiempo', nivel: 2 }, { id: 'notas', texto: 'Notas rápidas', nivel: 2 }];
-  escribir(url, pagina({ url, titulo: 'Pendientes', label: 'Planificador', resumen: 'Lo que falta por decidir, escribir o verificar. Se edita en data/pendientes.json.', estado: 'vigente', actualizado: VERSION, cuerpo, titulos, rastro: [{ titulo: 'Pendientes' }] }));
-  PEND.forEach((p) => INDICE.push({ tipo: 'pagina', titulo: p.titulo, ctx: 'Pendientes', texto: p.nota || p.area, url }));
+<p class="meta">Falta cerrar la versión final con la profesora.</p>`;
+  escribir(url, pagina({ url, titulo: 'Marco metodológico', label: 'Capítulo 3', resumen: 'Para quién, dónde y qué se observa, con qué métodos y bajo qué resguardos éticos.', estado: 'en revisión', actualizado: '2026-12-02', cuerpo, titulos, rastro: [{ titulo: 'Marco metodológico' }] }));
+  indexarSecciones(url, 'Marco metodológico', cuerpo, 'Contextos, métodos de levantamiento, plan mínimo, aspectos éticos y muestra.');
 }
 
 // 2. índice de cada grupo (por ejemplo /planteamiento/)
@@ -590,6 +556,30 @@ ${filtros}
   const cuerpo = CAMBIOS.map((c) => `<h2 id="${c.fecha}">${fecha(c.fecha)}</h2><div class="card"><h3>${esc(c.titulo)}</h3><ul>${c.cambios.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('\n');
   escribir(url, pagina({ url, titulo: 'Registro de cambios', label: 'Historial', resumen: 'Cada cambio de contenido, con su fecha. El más reciente va primero.', actualizado: CAMBIOS[0].fecha, estado: 'vigente', cuerpo: `<div class="contenido">${cuerpo}</div>`, titulos, rastro: [{ titulo: 'Registro de cambios' }] }));
   indexarSecciones(url, 'Registro de cambios', cuerpo);
+}
+
+// 6b. portada con índice de capítulos
+{
+  const ESTADO_GEN = { 'marco-teorico/': 'vigente', 'marco-metodologico/': 'en revisión', 'fuentes/': 'vigente' };
+  const estadoDe = (u) => (paginasContenido.find((p) => p.url === u) || {}).datos?.estado || ESTADO_GEN[u] || 'pendiente';
+  const raiz = './';
+  const indice = `<ol class="indice-capitulos">${NAV.filter((n) => n.n).map((n) => {
+    const e = ESTADOS[estadoDe(n.url)] || ESTADOS.pendiente;
+    return `<li><a href="${raiz}${n.url}"><span class="ncap">${n.n}</span><span class="cap-tit">${esc(n.grupo || n.titulo)}</span><span class="cap-desc">${esc(n.desc || '')}</span><span class="chip ${e[1]}">${e[0]}</span></a></li>`;
+  }).join('')}</ol>`;
+  const { html } = markdown(portada.cuerpo, raiz);
+  const cuerpo = `<div class="contenido portada-pag">${html.replace(/<p>\s*\[\[indice\]\]\s*<\/p>/, indice)}</div>`;
+  escribir('', pagina({ url: '', titulo: portada.datos.titulo, cuerpo, sinCabecera: true, descripcion: portada.datos.descripcion }));
+  indexarSecciones('', 'Portada', html, portada.datos.descripcion);
+}
+
+// 6c. direcciones antiguas: redirigen a la nueva ubicación
+{
+  const MOV = { 'planteamiento/': 'introduccion/', 'planteamiento/antecedentes-y-problema/': 'marco-teorico/descripcion-de-la-investigacion/', 'planteamiento/pregunta-y-objetivos/': 'introduccion/', 'planteamiento/usuaria-y-contexto/': 'marco-metodologico/#parametros', 'metodologia/': 'marco-metodologico/', 'marco-teorico/el-vacio/': 'oportunidad/', 'pendientes/': 'organizacion/' };
+  for (const [de, a] of Object.entries(MOV)) {
+    const r = prefijo(de) + a;
+    escribir(de, `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${r}"><link rel="canonical" href="${r}"><title>Esta página se movió</title></head><body><p>Esta página se movió. <a href="${r}">Ir a la nueva ubicación</a>.</p></body></html>`);
+  }
 }
 
 // 7. página 404 (rutas absolutas para que funcione en cualquier profundidad en GitHub Pages)
