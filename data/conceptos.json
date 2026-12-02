@@ -1,0 +1,231 @@
+[
+ {
+  "id": "uso-problematico",
+  "nombre": "Uso problemático",
+  "constructo": "c1",
+  "definicion": "Uso excesivo e incontrolado que resulta en daño o deterioro funcional en la vida diaria. Se prefiere a adicción porque cubre también los casos que no llegan al umbral clínico pero igual afectan a la persona.",
+  "fuentes": [
+   "demetrovics-2025",
+   "mostyn-sullivan-george-2023"
+  ],
+  "fuentes_texto": "Mostyn Sullivan y George (2023); Demetrovics et al. (2025)"
+ },
+ {
+  "id": "perdida-de-control",
+  "nombre": "Pérdida de control",
+  "constructo": "c1",
+  "definicion": "Usar más de lo planeado, no poder detenerse o fallar al intentar reducir. Es uno de los dos criterios que vuelven problemático un uso, y se entiende en grado, no como presencia o ausencia.",
+  "fuentes": [
+   "vanden-abeele-2021"
+  ],
+  "fuentes_texto": "Vanden Abeele (2021)"
+ },
+ {
+  "id": "deterioro-funcional",
+  "nombre": "Deterioro funcional",
+  "constructo": "c1",
+  "definicion": "Consecuencias concretas y atribuibles al uso: tareas interrumpidas, sueño, rendimiento, relaciones. Es lo que distingue una conducta frecuente de una problemática.",
+  "fuentes": [
+   "brand-2022",
+   "vanden-abeele-2021"
+  ],
+  "fuentes_texto": "Brand et al. (2022); Vanden Abeele (2021)"
+ },
+ {
+  "id": "heterogeneidad-de-uso",
+  "nombre": "Heterogeneidad de uso",
+  "constructo": "c1",
+  "definicion": "No existe un solo uso problemático. Síntomas parecidos pueden venir de procesos distintos: búsqueda de reafirmación, impulsividad o búsqueda de estimulación.",
+  "fuentes": [
+   "billieux-2015"
+  ],
+  "fuentes_texto": "Billieux et al. (2015)"
+ },
+ {
+  "id": "aplicaciones",
+  "nombre": "Aplicaciones",
+  "constructo": "c1",
+  "definicion": "El objeto del uso problemático. La dependencia no es del aparato sino de las aplicaciones a las que da acceso: el teléfono es el medio que las vuelve disponibles en cualquier momento y lugar.",
+  "fuentes": [
+   "panova-carbonell-2018",
+   "demetrovics-2025"
+  ],
+  "fuentes_texto": "Demetrovics et al. (2025); Panova y Carbonell (2018)"
+ },
+ {
+  "id": "economia-de-la-atencion",
+  "nombre": "Economía de la atención",
+  "constructo": "c2",
+  "definicion": "Modelo en que la atención es la moneda y la persona paga un servicio con el tiempo que le dedica. Explica por qué las plataformas optimizan frecuencia y duración de uso.",
+  "fuentes": [
+   "monge-roffarello-2023",
+   "vanden-abeele-2021"
+  ],
+  "fuentes_texto": "Monge Roffarello et al. (2023); Vanden Abeele (2021)"
+ },
+ {
+  "id": "patrones-de-captura-de-atencion",
+  "nombre": "Patrones de captura de atención",
+  "constructo": "c2",
+  "definicion": "Patrones recurrentes de interfaz que un diseñador usa para explotar vulnerabilidades psicológicas y capturar la atención. Son 11 en la tipología: scroll infinito, autoplay sin fin, notificaciones de recaptura, niebla temporal y otros.",
+  "fuentes": [
+   "monge-roffarello-2023"
+  ],
+  "fuentes_texto": "Monge Roffarello et al. (2023)"
+ },
+ {
+  "id": "recompensa-variable",
+  "nombre": "Recompensa variable",
+  "constructo": "c2",
+  "definicion": "Esquema de refuerzo donde no se sabe si aparecerá algo ni si valdrá la pena. La incertidumbre sostiene la tentación de chequear constantemente y es la misma lógica de las máquinas tragamonedas.",
+  "fuentes": [
+   "flayelle-2023",
+   "monge-roffarello-2023"
+  ],
+  "fuentes_texto": "Flayelle et al. (2023); Monge Roffarello et al. (2023)"
+ },
+ {
+  "id": "senales-de-detencion",
+  "nombre": "Señales de detención",
+  "constructo": "c2",
+  "definicion": "Los puntos naturales donde una actividad termina y la persona puede parar a reflexionar. Los feeds sin fondo y el autoplay los eliminan, y esa eliminación es una de las claves del éxito de las plataformas.",
+  "fuentes": [
+   "monge-roffarello-2023",
+   "anderson-wood-2020"
+  ],
+  "fuentes_texto": "Anderson y Wood (2020); Monge Roffarello et al. (2023)"
+ },
+ {
+  "id": "fomo",
+  "nombre": "FoMO",
+  "constructo": "c2",
+  "definicion": "Miedo a perderse algo que otros están viviendo. El contenido efímero y las tendencias lo activan a propósito, y se asocia de forma alta con el uso problemático.",
+  "fuentes": [
+   "flayelle-2023",
+   "zhang-2023"
+  ],
+  "fuentes_texto": "Zhang et al. (2023); Flayelle et al. (2023)"
+ },
+ {
+  "id": "automaticidad",
+  "nombre": "Automaticidad",
+  "constructo": "c3",
+  "definicion": "La señal activa la respuesta directamente, sin pasar por la intención. Es lo que vuelve eficiente al hábito y lo que hace que siga funcionando aunque la persona quiera otra cosa.",
+  "fuentes": [
+   "anderson-wood-2020"
+  ],
+  "fuentes_texto": "Anderson y Wood (2020)"
+ },
+ {
+  "id": "inconsciente",
+  "nombre": "Inconsciente",
+  "constructo": "c3",
+  "definicion": "El gesto ocurre sin auto-observación: la persona no decide tomar el teléfono ni recuerda haberlo hecho. El hábito es una reducción aprendida de la auto-observación intencional, y los participantes no reconocían sus propios usos hasta verse en video.",
+  "fuentes": [
+   "koban-2026",
+   "heitmayer-lahlou-2021"
+  ],
+  "fuentes_texto": "Koban (2026); Heitmayer y Lahlou (2021)"
+ },
+ {
+  "id": "senales-de-contexto",
+  "nombre": "Señales de contexto",
+  "constructo": "c3",
+  "definicion": "Elementos asociados a usos pasados recompensados que al aparecer traen a la mente la conducta: el teléfono a la vista, un lugar, una actividad, y también estados internos como el aburrimiento o el estrés.",
+  "fuentes": [
+   "anderson-wood-2020"
+  ],
+  "fuentes_texto": "Anderson y Wood (2020)"
+ },
+ {
+  "id": "interrupcion-interna",
+  "nombre": "Interrupción interna",
+  "constructo": "c3",
+  "definicion": "La interrupción no viene del aparato sino de la persona, que deja lo que está haciendo para tomar el teléfono sin que nada externo la llame. Heitmayer y Lahlou la comparan con toser en medio de una conversación.",
+  "fuentes": [
+   "heitmayer-lahlou-2021"
+  ],
+  "fuentes_texto": "Heitmayer y Lahlou (2021)"
+ },
+ {
+  "id": "compulsion",
+  "nombre": "Compulsión",
+  "constructo": "c3",
+  "definicion": "Incapacidad de detener la conducta, independiente de que haya una intención detrás. Se distingue del hábito: el hábito es menos auto-observación frente a una señal, la compulsión es no poder parar.",
+  "fuentes": [
+   "koban-2026"
+  ],
+  "fuentes_texto": "Koban (2026)"
+ },
+ {
+  "id": "friccion",
+  "nombre": "Fricción",
+  "constructo": "c3",
+  "definicion": "Demoras, pasos y barreras para llegar al contenido. Las plataformas la eliminan para facilitar la repetición, y volver a introducirla devuelve conciencia e intención a la acción. Es la puerta de entrada del diseño.",
+  "fuentes": [
+   "koban-2026",
+   "anderson-wood-2020"
+  ],
+  "fuentes_texto": "Anderson y Wood (2020); Koban (2026)"
+ },
+ {
+  "id": "proposito",
+  "nombre": "Propósito",
+  "constructo": "c4",
+  "definicion": "La razón por la que se desbloquea: la necesidad o el deseo que se busca satisfacer. Se ordenan en siete categorías: social, identidad y conformidad, información, regulación del ánimo, pasar el tiempo, disfrute y seguridad.",
+  "fuentes": [
+   "mostyn-sullivan-george-2023"
+  ],
+  "fuentes_texto": "Mostyn Sullivan y George (2023)"
+ },
+ {
+  "id": "uso-no-intencional",
+  "nombre": "Uso no intencional",
+  "constructo": "c4",
+  "definicion": "Tomar el teléfono sin un objetivo específico. Se caracteriza por la falta de propósito y por conducta habitual o refleja, y es el uso más difícil de justificar después.",
+  "fuentes": [
+   "guo-2025"
+  ],
+  "fuentes_texto": "Guo et al. (2025)"
+ },
+ {
+  "id": "desviacion",
+  "nombre": "Desviación",
+  "constructo": "c4",
+  "definicion": "La distancia entre lo que se iba a hacer y lo que se terminó haciendo. Comportarse distinto de lo que se pretendía amplifica el arrepentimiento, porque evidencia un mal proceso de decisión.",
+  "fuentes": [
+   "guo-2025"
+  ],
+  "fuentes_texto": "Guo et al. (2025)"
+ },
+ {
+  "id": "arrepentimiento",
+  "nombre": "Arrepentimiento",
+  "constructo": "c4",
+  "definicion": "Emoción cognitiva de auto-reproche que aparece al comparar la situación actual con la que habría resultado de decidir distinto. Es el indicador subjetivo de que el uso no tuvo sentido.",
+  "fuentes": [
+   "guo-2025"
+  ],
+  "fuentes_texto": "Guo et al. (2025)"
+ },
+ {
+  "id": "uso-compensatorio",
+  "nombre": "Uso compensatorio",
+  "constructo": "c4",
+  "definicion": "Usar el teléfono para aliviar una emoción negativa o escapar de una circunstancia. La teoría del uso compensatorio enmarca el uso problemático como un intento de evitar emociones o situaciones desagradables.",
+  "fuentes": [
+   "mostyn-sullivan-george-2023"
+  ],
+  "fuentes_texto": "Mostyn Sullivan y George (2023), citando a Kardefelt-Winther (2014)"
+ },
+ {
+  "id": "bienestar-digital",
+  "nombre": "Bienestar digital",
+  "constructo": "c4",
+  "definicion": "Equilibrio entre los beneficios y los costos de estar conectada: máximo placer controlado y apoyo funcional, con el mínimo de pérdida de control y deterioro funcional. Depende de la persona, el dispositivo y el contexto, y cambia en el tiempo.",
+  "fuentes": [
+   "vanden-abeele-2021"
+  ],
+  "fuentes_texto": "Vanden Abeele (2021)"
+ }
+]

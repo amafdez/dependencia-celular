@@ -1,0 +1,384 @@
+[
+ {
+  "id": "anderson-wood-2020",
+  "corto": "Anderson y Wood (2020)",
+  "apa": "Anderson, I. A., & Wood, W. (2020). Habits and the electronic herd: The psychology behind social media’s successes and failures. <i>Consumer Psychology Review</i>. Publicación anticipada en línea. https://doi.org/10.1002/arcp.1063",
+  "doi": "https://doi.org/10.1002/arcp.1063",
+  "nota_apa": "El PDF del proyecto es la versión anticipada de 2020, paginada 1 a 17; verificar año, volumen y páginas de la versión final antes de citar en la memoria.",
+  "constructo": "c3",
+  "roles": {
+   "c2": "apoyo",
+   "c3": "núcleo",
+   "c4": "apoyo"
+  },
+  "resumen": "Explica cómo se forma un hábito, qué señales lo activan y por qué persiste aunque la persona quiera dejarlo.",
+  "titulo_base": "Habits and the electronic herd: The psychology behind social media’s successes and failures",
+  "pdf_local": "fuentes-pdf/C3/Habits and the electronic herd: The psychology behind social media’s successes and failures.pdf",
+  "tipo": "artículo",
+  "verificacion": {
+   "doi": "verificado",
+   "apa": "por verificar"
+  },
+  "conceptos": [
+   "senales-de-detencion",
+   "automaticidad",
+   "senales-de-contexto",
+   "friccion"
+  ]
+ },
+ {
+  "id": "billieux-2015",
+  "corto": "Billieux et al. (2015)",
+  "apa": "Billieux, J., Maurage, P., Lopez-Fernandez, O., Kuss, D. J., & Griffiths, M. D. (2015). Can disordered mobile phone use be considered a behavioral addiction? An update on current evidence and a comprehensive model for future research. <i>Current Addiction Reports, 2</i>(2), 156–162. https://doi.org/10.1007/s40429-015-0054-y",
+  "doi": "https://doi.org/10.1007/s40429-015-0054-y",
+  "nota_apa": null,
+  "constructo": "c1",
+  "roles": {
+   "c1": "núcleo",
+   "c4": "apoyo"
+  },
+  "resumen": "Muestra que faltan pruebas de pérdida de control, tolerancia y abstinencia. Propone un modelo de tres vías.",
+  "titulo_base": "Can disordered mobile phone use be considered a behavioral addiction?",
+  "pdf_local": "fuentes-pdf/C1/Can Disordered Mobile Phone Use Be Considered a Behavioral Addiction? An Update on Current Evidence and a Comprehensive Model for Future Research.pdf",
+  "tipo": "artículo",
+  "verificacion": {
+   "doi": "verificado",
+   "apa": "verificado"
+  },
+  "conceptos": [
+   "heterogeneidad-de-uso"
+  ]
+ },
+ {
+  "id": "brand-2022",
+  "corto": "Brand et al. (2022)",
+  "apa": "Brand, M., Rumpf, H.-J., Demetrovics, Z., Müller, A., Stark, R., King, D. L., Goudriaan, A. E., Mann, K., Trotzke, P., Fineberg, N. A., Chamberlain, S. R., Kraus, S. W., Wegmann, E., Billieux, J., & Potenza, M. N. (2022). Which conditions should be considered as disorders in the International Classification of Diseases (ICD-11) designation of “other specified disorders due to addictive behaviors”? <i>Journal of Behavioral Addictions, 11</i>(2), 150–159. https://doi.org/10.1556/2006.2020.00035",
+  "doi": "https://doi.org/10.1556/2006.2020.00035",
+  "nota_apa": null,
+  "constructo": "c1",
+  "roles": {
+   "c1": "núcleo"
+  },
+  "resumen": "Fija los criterios para llamar trastorno a una conducta: relevancia clínica, base teórica y evidencia empírica.",
+  "titulo_base": "Which conditions should be considered as disorders in the ICD-11 designation of \"other specified disorders due to addictive behaviors\"?",
+  "pdf_local": "fuentes-pdf/C1/Which conditions should be considered as disorders in the International Classification of Diseases (ICD-11) designation of“other specified disorders due to addictive behaviors”?.pdf",
+  "tipo": "artículo",
+  "verificacion": {
+   "doi": "verificado",
+   "apa": "verificado"
+  },
+  "conceptos": [
+   "deterioro-funcional"
+  ]
+ },
+ {
+  "id": "chen-2023",
+  "corto": "Chen et al. (2023)",
+  "apa": "Chen, X., Hedman, A., Distler, V., & Koenig, V. (2023). Do persuasive designs make smartphones more addictive? A mixed-methods study on Chinese university students. <i>Computers in Human Behavior Reports, 10</i>, Artículo 100299. https://doi.org/10.1016/j.chbr.2023.100299",
+  "doi": "https://doi.org/10.1016/j.chbr.2023.100299",
+  "nota_apa": null,
+  "constructo": "c2",
+  "roles": {
+   "c2": "núcleo"
+  },
+  "resumen": "Evidencia con universitarios de 18 a 26 años: los diseños persuasivos alargan el uso y refuerzan el hábito de chequeo.",
+  "titulo_base": "Do persuasive designs make smartphones more addictive?",
+  "pdf_local": "fuentes-pdf/C2/Do persuasive designs make smartphones more addictive? - A mixed-methods study on Chinese university students.pdf",
+  "tipo": "artículo",
+  "verificacion": {
+   "doi": "verificado",
+   "apa": "verificado"
+  },
+  "conceptos": []
+ },
+ {
+  "id": "deceptive-design",
+  "corto": "Deceptive Design (s.f.)",
+  "apa": "Deceptive Design. (s.f.). <i>Types of deceptive pattern</i>. https://deceptive.design/types/",
+  "doi": null,
+  "nota_apa": "Fuente de apoyo de C2, sin revisión por pares. El sitio lo creó Harry Brignull en 2010 según Monge Roffarello et al. (2023) y hoy lo opera Testimonium Ltd. Verificar autoría, año y fecha de consulta antes de citarlo en la memoria.",
+  "constructo": "c2",
+  "roles": {
+   "c2": "apoyo"
+  },
+  "resumen": "Catálogo público de 18 tipos de patrones engañosos, entre ellos Addictive Design y Nagging, con los casos legales asociados a cada uno. Sirve como material de apoyo y como puente con la discusión regulatoria, no como fuente académica: no tiene revisión por pares y conviene citarlo junto a Monge Roffarello et al. (2023), que documenta su origen.",
+  "titulo_base": null,
+  "pdf_local": null,
+  "tipo": "web",
+  "verificacion": {
+   "doi": "sin PDF",
+   "apa": "por verificar"
+  },
+  "conceptos": []
+ },
+ {
+  "id": "dekker-2025",
+  "corto": "Dekker et al. (2025)",
+  "apa": "Dekker, C. A., Baumgartner, S. E., Sumter, S. R., & Ohme, J. (2025). Beyond the buzz: Investigating the effects of a notification-disabling intervention on smartphone behavior and digital well-being. <i>Media Psychology, 28</i>(1), 162–188. https://doi.org/10.1080/15213269.2024.2334025",
+  "doi": "https://doi.org/10.1080/15213269.2024.2334025",
+  "nota_apa": null,
+  "constructo": "c3",
+  "roles": {
+   "c1": "apoyo",
+   "c2": "apoyo",
+   "c3": "núcleo",
+   "c4": "apoyo"
+  },
+  "resumen": "Ensayo controlado con datos objetivos: apagar notificaciones no reduce el chequeo. El hábito resiste.",
+  "titulo_base": "Beyond the buzz",
+  "pdf_local": "fuentes-pdf/C3/Beyond the Buzz  Investigating the Effects of a Notification-Disabling Intervention on Smartphone Behavior and Digital Well-Being.pdf",
+  "tipo": "artículo",
+  "verificacion": {
+   "doi": "verificado",
+   "apa": "verificado"
+  },
+  "conceptos": []
+ },
+ {
+  "id": "demetrovics-2025",
+  "corto": "Demetrovics et al. (2025)",
+  "apa": "Demetrovics, Z., Czakó, A., Potenza, M. N., Griffiths, M. D., Fineberg, N. A., Stein, D. J., Ekhtiari, H., Brand, M., Montag, C., Lin, C.-Y., Li, L., Elhai, J. D., & Király, O. (2025). Are you on the internet or using screen-based devices? Revisiting the concepts of ‘internet addiction’ and ‘smartphone addiction’. <i>Journal of Behavioral Addictions</i>. Publicación anticipada en línea. https://doi.org/10.1556/2006.2025.00105",
+  "doi": "https://doi.org/10.1556/2006.2025.00105",
+  "nota_apa": null,
+  "constructo": "c1",
+  "roles": {
+   "c1": "núcleo"
+  },
+  "resumen": "Recomienda reemplazar adicción por uso problemático y sitúa el problema en las aplicaciones, no en el aparato.",
+  "titulo_base": "Are you on the internet or using screen-based devices?",
+  "pdf_local": "fuentes-pdf/C1/Are you on the internet or using screen-based devices?.pdf",
+  "tipo": "artículo",
+  "verificacion": {
+   "doi": "verificado",
+   "apa": "verificado"
+  },
+  "conceptos": [
+   "uso-problematico",
+   "aplicaciones"
+  ]
+ },
+ {
+  "id": "flayelle-2023",
+  "corto": "Flayelle et al. (2023)",
+  "apa": "Flayelle, M., Brevers, D., King, D. L., Maurage, P., Perales, J. C., & Billieux, J. (2023). A taxonomy of technology design features that promote potentially addictive online behaviours. <i>Nature Reviews Psychology</i>. https://doi.org/10.1038/s44159-023-00153-4",
+  "doi": "https://doi.org/10.1038/s44159-023-00153-4",
+  "nota_apa": "Volumen y páginas por verificar",
+  "constructo": "c2",
+  "roles": {
+   "c2": "núcleo",
+   "c3": "apoyo",
+   "c4": "apoyo"
+  },
+  "resumen": "Clasifica las características de diseño según el mecanismo psicológico que activan. Es la base teórica del constructo.",
+  "titulo_base": "A taxonomy of technology design features that promote potentially addictive online behaviours",
+  "pdf_local": "fuentes-pdf/C2/A taxonomy of technology design features that promote potentially addictive online behaviours  .pdf",
+  "tipo": "artículo",
+  "verificacion": {
+   "doi": "verificado",
+   "apa": "por verificar"
+  },
+  "conceptos": [
+   "recompensa-variable",
+   "fomo"
+  ]
+ },
+ {
+  "id": "guo-2025",
+  "corto": "Guo et al. (2025)",
+  "apa": "Guo, L., Fu, Y., Lin, X., Xu, X., Chang, Y.-J., & Hiniker, A. (2025). What social media use do people regret? An analysis of 34K smartphone screenshots with multimodal LLM. En <i>Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems</i>. ACM. https://doi.org/10.1145/3706598.3713724",
+  "doi": "https://doi.org/10.1145/3706598.3713724",
+  "nota_apa": null,
+  "constructo": "c4",
+  "roles": {
+   "c2": "apoyo",
+   "c3": "apoyo",
+   "c4": "núcleo"
+  },
+  "resumen": "Mide el propósito al abrir cada app y el arrepentimiento posterior. El uso no intencional es el que más se lamenta.",
+  "titulo_base": "What social media use do people regret? An analysis of 34K smartphone screenshots with multimodal LLM",
+  "pdf_local": "fuentes-pdf/C4/What Social Media Use Do People Regret? An Analysis of 34K Smartphone Screenshots with Multimodal LLM.pdf",
+  "tipo": "conferencia",
+  "verificacion": {
+   "doi": "verificado",
+   "apa": "verificado"
+  },
+  "conceptos": [
+   "uso-no-intencional",
+   "desviacion",
+   "arrepentimiento"
+  ]
+ },
+ {
+  "id": "heitmayer-lahlou-2021",
+  "corto": "Heitmayer y Lahlou (2021)",
+  "apa": "Heitmayer, M., & Lahlou, S. (2021). Why are smartphones disruptive? An empirical study of smartphone use in real-life contexts. <i>Computers in Human Behavior, 116</i>, Artículo 106637. https://doi.org/10.1016/j.chb.2020.106637",
+  "doi": "https://doi.org/10.1016/j.chb.2020.106637",
+  "nota_apa": null,
+  "constructo": "c3",
+  "roles": {
+   "c1": "apoyo",
+   "c2": "apoyo",
+   "c3": "núcleo"
+  },
+  "resumen": "Observación en video en primera persona: el 89% de las interacciones las inicia el usuario. La interrupción es interna.",
+  "titulo_base": "Why are smartphones disruptive? An empirical study of smartphone use in real-life contexts",
+  "pdf_local": "fuentes-pdf/C3/Why are smartphones disruptive? An empirical study of smartphone use in real-life contexts.pdf",
+  "tipo": "artículo",
+  "verificacion": {
+   "doi": "verificado",
+   "apa": "verificado"
+  },
+  "conceptos": [
+   "inconsciente",
+   "interrupcion-interna"
+  ]
+ },
+ {
+  "id": "koban-2026",
+  "corto": "Koban (2026)",
+  "apa": "Koban, K. (2026). When digital connectivity drivers meet digital disconnection: A cross-country study on smartphone checking, digital disconnection strategies, and digital stress. <i>Mobile Media & Communication, 14</i>(2), 346–367. https://doi.org/10.1177/20501579251378561",
+  "doi": "https://doi.org/10.1177/20501579251378561",
+  "nota_apa": null,
+  "constructo": "c3",
+  "roles": {
+   "c1": "apoyo",
+   "c3": "núcleo"
+  },
+  "resumen": "Distingue chequeo habitual de chequeo compulsivo y muestra que las estrategias de desconexión funcionan distinto en cada caso.",
+  "titulo_base": "When digital connectivity drivers meet digital disconnection",
+  "pdf_local": "fuentes-pdf/C3/When Digital Connectivity Drivers Meet Digital Disconnection.pdf",
+  "tipo": "artículo",
+  "verificacion": {
+   "doi": "verificado",
+   "apa": "verificado"
+  },
+  "conceptos": [
+   "inconsciente",
+   "compulsion",
+   "friccion"
+  ]
+ },
+ {
+  "id": "monge-roffarello-2023",
+  "corto": "Monge Roffarello et al. (2023)",
+  "apa": "Monge Roffarello, A., Lukoff, K., & De Russis, L. (2023). Defining and identifying attention capture deceptive designs in digital interfaces. En <i>Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems (CHI ’23)</i>. ACM. https://doi.org/10.1145/3544548.3580729",
+  "doi": "https://doi.org/10.1145/3544548.3580729",
+  "nota_apa": null,
+  "constructo": "c2",
+  "roles": {
+   "c2": "núcleo",
+   "c4": "apoyo"
+  },
+  "resumen": "Define los patrones dañinos de captura de atención y entrega una tipología de 11 patrones.",
+  "titulo_base": "Defining and identifying attention capture deceptive designs in digital interfaces",
+  "pdf_local": "fuentes-pdf/C2/Defining and Identifying Atention Capture Deceptive Designs in Digital Interfaces.pdf",
+  "tipo": "conferencia",
+  "verificacion": {
+   "doi": "verificado",
+   "apa": "verificado"
+  },
+  "conceptos": [
+   "economia-de-la-atencion",
+   "patrones-de-captura-de-atencion",
+   "recompensa-variable",
+   "senales-de-detencion"
+  ]
+ },
+ {
+  "id": "mostyn-sullivan-george-2023",
+  "corto": "Mostyn Sullivan y George (2023)",
+  "apa": "Mostyn Sullivan, B., & George, A. M. (2023). The association of motives with problematic smartphone use: A systematic review. <i>Cyberpsychology: Journal of Psychosocial Research on Cyberspace, 17</i>(1), Artículo 2. https://doi.org/10.5817/CP2023-1-2",
+  "doi": "https://doi.org/10.5817/CP2023-1-2",
+  "nota_apa": null,
+  "constructo": "c4",
+  "roles": {
+   "c1": "apoyo",
+   "c3": "apoyo",
+   "c4": "núcleo"
+  },
+  "resumen": "Revisa 44 estudios y ordena los propósitos de uso en siete categorías. Identifica cuáles se asocian al uso problemático.",
+  "titulo_base": "The association of motives with problematic smartphone use: A systematic review",
+  "pdf_local": "fuentes-pdf/C4/The Association of Motives with Problematic Smartphone Use: A Systematic Review.pdf",
+  "tipo": "artículo",
+  "verificacion": {
+   "doi": "verificado",
+   "apa": "verificado"
+  },
+  "conceptos": [
+   "uso-problematico",
+   "proposito",
+   "uso-compensatorio"
+  ]
+ },
+ {
+  "id": "panova-carbonell-2018",
+  "corto": "Panova y Carbonell (2018)",
+  "apa": "Panova, T., & Carbonell, X. (2018). Is smartphone addiction really an addiction? <i>Journal of Behavioral Addictions, 7</i>(2), 252–259. https://doi.org/10.1556/2006.7.2018.49",
+  "doi": "https://doi.org/10.1556/2006.7.2018.49",
+  "nota_apa": null,
+  "constructo": "c1",
+  "roles": {
+   "c1": "núcleo"
+  },
+  "resumen": "Revisa la evidencia y concluye que no alcanza para hablar de adicción. Propone el término uso problemático.",
+  "titulo_base": "Is smartphone addiction really an addiction?",
+  "pdf_local": "fuentes-pdf/C1/Is smartphone addiction really an addiction?.pdf",
+  "tipo": "artículo",
+  "verificacion": {
+   "doi": "verificado",
+   "apa": "verificado"
+  },
+  "conceptos": [
+   "aplicaciones"
+  ]
+ },
+ {
+  "id": "vanden-abeele-2021",
+  "corto": "Vanden Abeele (2021)",
+  "apa": "Vanden Abeele, M. M. P. (2021). Digital wellbeing as a dynamic construct. <i>Communication Theory, 31</i>(4), 932–955. https://doi.org/10.1093/ct/qtaa024",
+  "doi": "https://doi.org/10.1093/ct/qtaa024",
+  "nota_apa": null,
+  "constructo": "c4",
+  "roles": {
+   "c1": "apoyo",
+   "c2": "apoyo",
+   "c4": "núcleo"
+  },
+  "resumen": "Define el bienestar digital como equilibrio entre conexión y desconexión, dependiente de persona, dispositivo y contexto.",
+  "titulo_base": "Digital wellbeing as a dynamic construct",
+  "pdf_local": "fuentes-pdf/C4/Digital Wellbeing as a Dynamic Construct.pdf",
+  "tipo": "artículo",
+  "verificacion": {
+   "doi": "verificado",
+   "apa": "verificado"
+  },
+  "conceptos": [
+   "perdida-de-control",
+   "deterioro-funcional",
+   "economia-de-la-atencion",
+   "bienestar-digital"
+  ]
+ },
+ {
+  "id": "zhang-2023",
+  "corto": "Zhang et al. (2023)",
+  "apa": "Zhang, Y., Shang, S., Tian, L., Zhu, L., & Zhang, W. (2023). The association between fear of missing out and mobile phone addiction: A meta-analysis. <i>BMC Psychology, 11</i>, Artículo 338. https://doi.org/10.1186/s40359-023-01376-z",
+  "doi": "https://doi.org/10.1186/s40359-023-01376-z",
+  "nota_apa": null,
+  "constructo": "c2",
+  "roles": {
+   "c2": "núcleo"
+  },
+  "resumen": "Cuantifica la relación entre FoMO y uso problemático. En el proyecto, el FoMO se trata como efecto dentro de este constructo.",
+  "titulo_base": "The association between fear of missing out and mobile phone addiction: A meta-analysis",
+  "pdf_local": "fuentes-pdf/C2/The association between fear of missing out and mobile phone addiction: a meta‑analysis.pdf",
+  "tipo": "artículo",
+  "verificacion": {
+   "doi": "verificado",
+   "apa": "verificado"
+  },
+  "conceptos": [
+   "fomo"
+  ]
+ }
+]

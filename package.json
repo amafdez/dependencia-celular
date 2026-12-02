@@ -1,0 +1,12 @@
+{
+  "name": "dependencia-celular",
+  "private": true,
+  "description": "Sitio navegable del proyecto de título Dependencia celular",
+  "scripts": {
+    "build": "node build/build.js",
+    "serve": "python3 -m http.server 8000 --directory docs"
+  },
+  "devDependencies": {
+    "marked": "15.0.12"
+  }
+}
