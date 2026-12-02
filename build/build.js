@@ -59,10 +59,12 @@ function enlaceFuente(id, raiz, texto) {
   if (!f) throw new Error('Fuente desconocida: ' + id);
   return `<a href="${raiz}fuentes/${id}/">${esc(texto || f.corto)}</a>`;
 }
-function chipConstructo(c) { return `<span class="chip">${esc(CONSTRUCTOS[c])}</span>`; }
+const SLUG_C = { c1: 'c1-uso-problematico', c2: 'c2-mecanismos-adictivos', c3: 'c3-habito-de-chequeo', c4: 'c4-intencionalidad-de-uso' };
+function chipConstructo(c, raiz) { return raiz === undefined ? `<span class="chip">${esc(CONSTRUCTOS[c])}</span>` : `<a class="chip" href="${raiz}marco-teorico/${SLUG_C[c]}/">${esc(CONSTRUCTOS[c])}</a>`; }
 function paginaCita(c) {
   if (!c.pagina) return '<span class="pv">Página por verificar</span>';
-  return c.pagina_estado === 'verificada' ? esc(c.pagina) : `${esc(c.pagina)} <span class="pv">(por verificar)</span>`;
+  if (c.pagina_estado !== 'verificada') return `${esc(c.pagina)} <span class="pv">(por verificar)</span>`;
+  return c.pagina_metodo === 'contada' ? `<span title="Página calculada contando desde la primera página del PDF">${esc(c.pagina)}</span>` : esc(c.pagina);
 }
 function bloqueCita(c, raiz, opciones = {}) {
   const larga = c.texto.length > 520;
@@ -71,12 +73,29 @@ function bloqueCita(c, raiz, opciones = {}) {
   return `<figure class="cita${c.tipo === 'clave' ? ' clave' : ''}${larga ? ' larga' : ''}" id="cita-${c.id}" data-item data-fuente="${c.fuente}" data-constructo="${c.constructos.join(' ')}" data-tipo="${c.tipo}" data-estado="${c.pagina_estado === 'verificada' ? 'verificada' : 'por-verificar'}">
 <blockquote lang="en"><p>${esc(c.texto)}</p></blockquote>
 <figcaption class="pie">${opciones.sinFuente ? '' : enlaceFuente(c.fuente, raiz) + ' · '}<span>${paginaCita(c)}</span>${voz}
-<span class="row">${c.tipo === 'clave' ? '<span class="chip pl">Cita clave</span>' : ''}${c.constructos.map(chipConstructo).join('')}</span>
-<a class="ancla" href="${raiz}fuentes/${c.fuente}/#cita-${c.id}" aria-label="Enlace permanente a esta cita de ${esc(fuente.corto)}">Enlace</a></figcaption>
+<span class="row">${c.tipo === 'clave' ? '<span class="chip pl">Cita clave</span>' : ''}${c.constructos.map((x) => chipConstructo(x, raiz)).join('')}</span>
+<span class="enlaces">${enlacesCita(c, fuente, raiz)}<a href="${raiz}fuentes/${c.fuente}/#cita-${c.id}" aria-label="Enlace permanente a esta cita de ${esc(fuente.corto)}">Enlace</a></span></figcaption>
 ${c.nota ? `<p class="nota">${esc(c.nota)}</p>` : ''}
 </figure>`;
 }
 
+// Enlaces de una cita al lugar del texto: el PDF local en su página y el artículo en línea con la frase resaltada.
+function fragmentoTexto(t) {
+  const limpio = (x) => x.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+  const corte = t.split(/\[|…|\.\.\.|”|“|"/)[0];
+  const w = corte.split(/\s+/).map(limpio).filter(Boolean);
+  const enc = (x) => encodeURIComponent(x).replace(/-/g, '%2D').replace(/,/g, '%2C');
+  if (w.length < 4) return null;
+  if (w.length <= 12) return enc(w.join(' '));
+  return enc(w.slice(0, 6).join(' ')) + ',' + enc(w.slice(-4).join(' '));
+}
+function enlacesCita(c, f, raiz) {
+  let h = '';
+  if (f.pdf_local && c.pdf_pagina) h += `<a class="pdf-local" href="${raiz}${encodeURI(f.pdf_local).replace(/\?/g, '%3F').replace(/#/g, '%23')}#page=${c.pdf_pagina}" title="Abre tu copia local del PDF en la página de la cita">PDF, ${esc(c.pagina || 'p. ' + c.pdf_pagina)}</a>`;
+  const frag = f.doi ? fragmentoTexto(c.texto) : null;
+  if (frag) h += `<a href="${f.doi}#:~:text=${frag}" title="Abre el artículo en línea y resalta la frase, si la revista muestra el texto completo">En línea</a>`;
+  return h;
+}
 // Atajos dentro del Markdown: [[fuente:id]], [[fuente:id|texto]], [[cita:id]], [[estado:en revisión|2026-12-02]], [[pv]]
 function atajos(html, raiz) {
   html = html.replace(/<p>\s*\[\[cita:([\w-]+)\]\]\s*<\/p>/g, (_, id) => {
@@ -124,15 +143,15 @@ function barraLateral(url, raiz) {
     if (n.sep) { h += '<li aria-hidden="true"><div class="sep"></div></li>'; continue; }
     if (n.grupo) {
       const activo = (n.items || []).some((it) => it.url !== undefined && (url === it.url || (it.url !== '' && url.startsWith(it.url) && it.url !== 'fuentes/'))) || (n.url && url === n.url) || (n.id === 'fuentes' && url.startsWith('fuentes/'));
-      h += `<li><button type="button" class="grupo-btn${activo ? ' activo' : ''}" aria-expanded="false" aria-controls="g-${n.id}">${esc(n.grupo)}${n.proximamente ? '<small>Etapa 3</small>' : ''}${FLECHA}</button><ul id="g-${n.id}">`;
+      h += `<li><button type="button" class="grupo-btn${activo ? ' activo' : ''}" aria-expanded="false" aria-controls="g-${n.id}">${esc(n.grupo)}${n.proximamente ? '<small>En proceso</small>' : ''}${FLECHA}</button><ul id="g-${n.id}">`;
       for (const it of n.items) {
         if (it.url === undefined) { h += `<li><span class="prox">${esc(it.titulo)}</span></li>`; continue; }
-        const actual = url === it.url || (it.url === 'fuentes/' && /^fuentes\/(?!citas\/)[\w-]+\/$/.test(url));
+        const actual = url === it.url || (it.url === 'fuentes/' && /^fuentes\/(?!citas\/)[\w-]+\/$/.test(url)) || (it.url === 'marco-teorico/conceptos/' && url.startsWith(it.url));
         h += `<li><a href="${raiz}${it.url}"${actual ? ' aria-current="page"' : ''}>${esc(it.titulo)}</a></li>`;
       }
       h += '</ul></li>';
     } else if (n.proximamente) {
-      h += `<li><span class="prox">${esc(n.titulo)}<small>Etapa 3</small></span></li>`;
+      h += `<li><span class="prox">${esc(n.titulo)}<small>En proceso</small></span></li>`;
     } else {
       h += `<li><a href="${raiz}${n.url}"${url === n.url ? ' aria-current="page"' : ''}>${esc(n.titulo)}</a></li>`;
     }
@@ -222,14 +241,11 @@ function indexarSecciones(url, tituloPagina, html, resumen) {
 }
 
 // ---------- construcción ----------
-fs.rmSync(SALIDA, { recursive: true, force: true });
+for (const e of fs.existsSync(SALIDA) ? fs.readdirSync(SALIDA) : []) if (e !== 'fuentes-pdf') fs.rmSync(path.join(SALIDA, e), { recursive: true, force: true });
 fs.mkdirSync(path.join(SALIDA, 'assets'), { recursive: true });
-for (const f of ['estilos.css', 'app.js']) fs.copyFileSync(path.join(RAIZ, 'assets', f), path.join(SALIDA, 'assets', f));
+for (const f of ['estilos.css', 'app.js', 'mapa.js']) fs.copyFileSync(path.join(RAIZ, 'assets', f), path.join(SALIDA, 'assets', f));
 fs.writeFileSync(path.join(SALIDA, '.nojekyll'), '');
 fs.writeFileSync(path.join(SALIDA, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
-// página BASE anterior, mientras se migra
-fs.mkdirSync(path.join(SALIDA, 'base'), { recursive: true });
-fs.copyFileSync(path.join(RAIZ, 'legacy', 'base.html'), path.join(SALIDA, 'base', 'index.html'));
 
 // 1. páginas de contenido (Markdown)
 function recorrer(dir) {
@@ -250,6 +266,226 @@ for (const archivo of recorrer(path.join(RAIZ, 'content'))) {
   indexarSecciones(url, datos.titulo, html, datos.resumen);
 }
 
+// 1b. marco teórico: constructos, conceptos, mapa interactivo
+const CONST = leerJSON('constructos.json');
+const MAPA = leerJSON('mapa.json');
+const K = Object.fromEntries(CONCEPTOS.map((k) => [k.id, k]));
+const urlConstructo = (c) => `marco-teorico/${CONST.find((x) => x.id === c).slug}/`;
+const urlConcepto = (id) => `marco-teorico/conceptos/${id}/`;
+const nodoMapa = (href) => (MAPA.N.find((n) => n.href === href) || {}).id;
+const ALIAS = { tep: 'tiempo-en-pantalla', desbloqueos: 'desbloqueo' };
+for (const k of CONCEPTOS) ALIAS[slug(k.nombre)] = k.id;
+// términos marcados en los argumentos (<span class="t">) pasan a ser enlaces a su concepto
+function enlazarTerminos(html, raiz) {
+  return html.replace(/<span class="t">([^<]+)<\/span>/g, (m, t) => {
+    const id = ALIAS[slug(t)];
+    if (!id) { console.warn('Término sin concepto: ' + t); return m; }
+    return `<a class="t" href="${raiz}${urlConcepto(id)}" title="${esc(K[id].nombre)}: ver el concepto">${t}</a>`;
+  });
+}
+const filaIndice = (href, titulo, texto, meta = '') => `<li><a href="${href}">${titulo}</a>${texto ? `<p>${texto}</p>` : ''}${meta ? `<span class="meta">${meta}</span>` : ''}</li>`;
+const enlaceMapa = (raiz, nodo, texto = 'Ver en el mapa interactivo') => nodo ? `<a class="enlace-mapa" href="${raiz}marco-teorico/mapa-interactivo/?nodo=${nodo}">${texto}</a>` : '';
+
+// páginas de cada constructo
+CONST.forEach((c, i) => {
+  const url = urlConstructo(c.id);
+  const raiz = prefijo(url);
+  const conceptos = c.conceptos.map((id) => K[id]).filter(Boolean);
+  const citas = c.citas.map((id) => CITAS.find((x) => x.id === id)).filter(Boolean);
+  const titulos = [
+    { id: 'lectura', texto: 'Lectura del constructo', nivel: 2 },
+    { id: 'argumentos', texto: 'Argumentos', nivel: 2 },
+    { id: 'conceptos', texto: 'Conceptos', nivel: 2 },
+    { id: 'relaciones', texto: 'En el círculo vicioso', nivel: 2 },
+    { id: 'citas-clave', texto: 'Citas clave', nivel: 2 },
+    { id: 'fuentes', texto: 'Fuentes pilares', nivel: 2 },
+  ];
+  const otros = Object.fromEntries(CONST.map((x) => [x.id, x]));
+  const cuerpo = `<div class="definicion"><p class="label">Definición</p><p class="def">${esc(c.definicion)}</p><p class="meta">${esc(c.definicion_fuente)}</p><p>${enlaceMapa(raiz, c.id, 'Ver este constructo en el mapa interactivo')}</p></div>
+<h2 id="lectura">Lectura del constructo</h2>
+<div class="contenido">${c.analisis.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+<h2 id="argumentos">Argumentos</h2>
+<p class="intro">Tres argumentos sostienen el constructo. Los términos subrayados llevan a su concepto.</p>
+<ol class="args">${c.argumentos.map((a, j) => `<li id="argumento-${j + 1}"><h3>${esc(a.titulo)}</h3><p>${enlazarTerminos(a.texto, raiz)}</p><p class="src">${esc(a.fuentes)}</p>${a.aporte ? `<p class="own"><strong>Aporte propio por formalizar.</strong> ${esc(a.aporte)}</p>` : ''}</li>`).join('')}</ol>
+<h2 id="conceptos">Conceptos</h2>
+<dl class="glosario">${conceptos.map((k) => `<div><dt><a href="${raiz}${urlConcepto(k.id)}">${esc(k.nombre)}</a></dt><dd>${esc(k.definicion)}<span class="meta">${esc(k.fuentes_texto)}</span></dd></div>`).join('')}</dl>
+<h2 id="relaciones">En el círculo vicioso</h2>
+<p class="intro">Cómo se conecta con los otros tres constructos.</p>
+<div class="grid g3">${Object.entries(c.relaciones).map(([o, r]) => `<a class="card enlace" href="${raiz}${urlConstructo(o)}"><p class="label">${esc(c.id.toUpperCase())} ${esc(r.verbo)} ${esc(o.toUpperCase())}</p><h3>${esc(otros[o].nombre)}</h3><p>${esc(r.texto)}</p></a>`).join('')}</div>
+<h2 id="citas-clave">Citas clave</h2>
+${citas.map((x) => bloqueCita(x, raiz)).join('\n')}
+<h2 id="fuentes">Fuentes pilares</h2>
+<ul class="indice">${c.pilares.map((id) => F[id]).map((f) => filaIndice(`${raiz}fuentes/${f.id}/`, esc(f.corto), esc(f.titulo_base || ''))).join('')}${c.apoyo_web ? filaIndice(`${raiz}fuentes/${c.apoyo_web}/`, esc(F[c.apoyo_web].corto), esc(F[c.apoyo_web].titulo_base || ''), 'Apoyo web') : ''}</ul>
+<p class="meta" style="margin-top:16px"><a href="${raiz}fuentes/?constructo=${c.id}">Ver todas las fuentes de ${esc(c.id.toUpperCase())}, también las de apoyo</a></p>`;
+  const ant = i === 0 ? { titulo: 'Mapa interactivo', url: 'marco-teorico/mapa-interactivo/' } : { titulo: `${CONST[i - 1].id.toUpperCase()} ${CONST[i - 1].nombre}`, url: urlConstructo(CONST[i - 1].id) };
+  const sig = CONST[i + 1] ? { titulo: `${CONST[i + 1].id.toUpperCase()} ${CONST[i + 1].nombre}`, url: urlConstructo(CONST[i + 1].id) } : { titulo: 'Conceptos', url: 'marco-teorico/conceptos/' };
+  const titulo = `${c.id.toUpperCase()} ${c.nombre}`;
+  escribir(url, pagina({ url, titulo, label: `Constructo ${i + 1} · Vector ${c.vector.toLowerCase()}`, estado: c.estado, actualizado: c.actualizado, cuerpo, titulos, rastro: [{ titulo: 'Marco teórico', url: 'marco-teorico/' }, { titulo }], anterior: ant, siguiente: sig }));
+  INDICE.push({ tipo: 'pagina', titulo, ctx: 'Constructo', texto: c.definicion + ' ' + c.analisis.join(' '), url });
+  c.argumentos.forEach((a, j) => INDICE.push({ tipo: 'pagina', titulo: a.titulo, ctx: titulo, texto: sinTags(a.texto), url: `${url}#argumento-${j + 1}` }));
+});
+
+// páginas de cada concepto
+const ordenConceptos = [...CONCEPTOS].sort((a, b) => (a.constructo || 'z').localeCompare(b.constructo || 'z') || 0);
+ordenConceptos.forEach((k, i) => {
+  const url = urlConcepto(k.id);
+  const raiz = prefijo(url);
+  const c = k.constructo ? CONST.find((x) => x.id === k.constructo) : null;
+  const usos = [];
+  CONST.forEach((x) => x.argumentos.forEach((a, j) => {
+    if ([...a.texto.matchAll(/<span class="t">([^<]+)<\/span>/g)].some((m) => ALIAS[slug(m[1])] === k.id)) usos.push({ x, a, j });
+  }));
+  const citas = CITAS.filter((x) => x.tipo === 'clave' && k.fuentes.includes(x.fuente) && (!c || x.constructos.includes(c.id)));
+  const titulos = [{ id: 'definicion', texto: 'Definición', nivel: 2 }];
+  if (usos.length) titulos.push({ id: 'argumentos', texto: 'Dónde aparece', nivel: 2 });
+  titulos.push({ id: 'fuentes', texto: 'Fuentes', nivel: 2 });
+  if (citas.length) titulos.push({ id: 'citas', texto: 'Citas clave de sus fuentes', nivel: 2 });
+  const cuerpo = `<h2 id="definicion">Definición</h2>
+<div class="contenido"><p class="destacado">${esc(k.definicion)}</p>${k.nota ? `<p>${esc(k.nota)}</p>` : ''}</div>
+<p class="row">${c ? `<a class="chip dk" href="${raiz}${urlConstructo(c.id)}">${esc(c.id.toUpperCase() + ' ' + c.nombre)}</a>` : '<span class="chip claro">Concepto general</span>'}${enlaceMapa(raiz, nodoMapa(url))}</p>
+${usos.length ? `<h2 id="argumentos">Dónde aparece</h2><ul class="lista-enlaces">${usos.map(({ x, a, j }) => `<li><a href="${raiz}${urlConstructo(x.id)}#argumento-${j + 1}">${esc(a.titulo)}</a><span class="meta">${esc(x.id.toUpperCase() + ' ' + x.nombre)}, argumento ${j + 1}</span></li>`).join('')}</ul>` : ''}
+<h2 id="fuentes">Fuentes</h2>
+<ul class="indice">${k.fuentes.map((id) => F[id]).map((f) => filaIndice(`${raiz}fuentes/${f.id}/`, esc(f.corto), esc(f.titulo_base || ''))).join('')}</ul>
+${citas.length ? `<h2 id="citas">Citas clave de sus fuentes</h2>${citas.map((x) => bloqueCita(x, raiz)).join('\n')}` : ''}`;
+  const vec = (j) => ordenConceptos[j] ? { titulo: ordenConceptos[j].nombre, url: urlConcepto(ordenConceptos[j].id) } : { titulo: 'Conceptos', url: 'marco-teorico/conceptos/' };
+  escribir(url, pagina({ url, titulo: k.nombre, label: c ? `Concepto · ${c.id.toUpperCase()} ${c.nombre}` : 'Concepto general', resumen: esc(k.fuentes_texto), cuerpo, titulos, rastro: [{ titulo: 'Marco teórico', url: 'marco-teorico/' }, { titulo: 'Conceptos', url: 'marco-teorico/conceptos/' }, { titulo: k.nombre }], anterior: vec(i - 1), siguiente: vec(i + 1) }));
+  INDICE.push({ tipo: 'concepto', titulo: k.nombre, ctx: c ? c.id.toUpperCase() + ' ' + c.nombre : 'Concepto general', texto: k.definicion + ' ' + (k.nota || ''), url });
+});
+
+// índice de conceptos
+{
+  const url = 'marco-teorico/conceptos/';
+  const raiz = prefijo(url);
+  const grupos = [...CONST.map((c) => ({ id: c.id, titulo: `${c.id.toUpperCase()} ${c.nombre}`, items: CONCEPTOS.filter((k) => k.constructo === c.id) })), { id: 'generales', titulo: 'Conceptos generales', items: CONCEPTOS.filter((k) => !k.constructo) }];
+  const cuerpo = `<p class="intro">Cada concepto tiene su página con definición, fuentes y los argumentos donde aparece. Los generales no pertenecen a un constructo: cruzan varios.</p>
+${grupos.map((g) => `<h2 id="${g.id}">${esc(g.titulo)}</h2><dl class="glosario">${g.items.map((k) => `<div><dt><a href="${raiz}${urlConcepto(k.id)}">${esc(k.nombre)}</a></dt><dd>${esc(k.definicion.split('. ')[0])}.</dd></div>`).join('')}</dl>`).join('\n')}`;
+  escribir(url, pagina({ url, titulo: 'Conceptos', label: 'Marco teórico', resumen: `${CONCEPTOS.length} conceptos: ${CONCEPTOS.filter((k) => k.constructo).length} de los constructos y ${CONCEPTOS.filter((k) => !k.constructo).length} generales.`, estado: 'vigente', actualizado: '2026-11-18', cuerpo, titulos: grupos.map((g) => ({ id: g.id, texto: g.titulo, nivel: 2 })), rastro: [{ titulo: 'Marco teórico', url: 'marco-teorico/' }, { titulo: 'Conceptos' }] }));
+}
+
+// mapa interactivo
+{
+  const url = 'marco-teorico/mapa-interactivo/';
+  const raiz = prefijo(url);
+  const datos = JSON.stringify(MAPA).replace(/</g, '\\u003c');
+  const cuerpo = `<div class="filtros-mapa" id="filters" role="group" aria-label="Mostrar u ocultar en el mapa">
+<button type="button" class="fbtn" data-t="k" aria-pressed="true">Conceptos</button>
+<button type="button" class="fbtn" data-t="a" aria-pressed="true">Fuentes</button>
+<button type="button" class="fbtn" data-t="u" aria-pressed="true">Usuaria y contexto</button>
+<button type="button" class="fbtn" id="reset">Limpiar selección</button>
+</div>
+<div class="mapwrap"><svg id="gmap" viewBox="0 0 1500 1040" role="group" aria-label="Mapa de constructos, conceptos, fuentes, usuaria y contexto"></svg></div>
+<p class="meta solo-movil">En pantallas chicas el mapa se desplaza hacia el lado.</p>
+<div class="card" id="detail" tabindex="-1" aria-live="polite"></div>
+<div class="leyenda" aria-label="Leyenda">
+<span class="chip dk">Constructo</span><span class="chip">Concepto</span><span class="chip ley-a">Fuente</span><span class="chip ley-g">Concepto general</span><span class="chip ley-u">Usuaria y contexto</span><span class="chip pl">El vacío</span>
+</div>
+<script>window.MAPA=${datos};window.RAIZ_MAPA=${JSON.stringify(raiz)};</script>
+<script defer src="${raiz}assets/mapa.js"></script>`;
+  escribir(url, pagina({ url, titulo: 'Mapa interactivo', label: 'Marco teórico', resumen: 'Los cuatro constructos forman un círculo vicioso. Selecciona un nodo para ver qué es, con qué se conecta y abrir su página.', estado: 'vigente', actualizado: '2026-11-18', cuerpo, rastro: [{ titulo: 'Marco teórico', url: 'marco-teorico/' }, { titulo: 'Mapa interactivo' }] }));
+  INDICE.push({ tipo: 'pagina', titulo: 'Mapa interactivo', ctx: 'Marco teórico', texto: 'Círculo vicioso: constructos, conceptos, fuentes, usuaria y contexto conectados.', url });
+}
+
+// portada del marco teórico
+{
+  const url = 'marco-teorico/';
+  const raiz = prefijo(url);
+  const cuerpo = `<div class="band"><p class="label">Cómo leerlo</p><p class="big">Cuatro constructos que se alimentan entre sí: el diseño fabrica el hábito, el hábito desplaza el propósito y la falta de propósito deriva en uso problemático.</p><p>El malestar que deja el uso problemático vuelve a gatillar el chequeo. La usuaria y el contexto no son parte del círculo: son quién lo vive y dónde ocurre.</p></div>
+<p><a class="boton" href="${raiz}marco-teorico/mapa-interactivo/">Abrir el mapa interactivo</a></p>
+<h2 id="constructos">Los cuatro constructos</h2>
+<ul class="indice numerado">${CONST.map((c) => filaIndice(`${raiz}${urlConstructo(c.id)}`, esc(c.id.toUpperCase() + ' ' + c.nombre), esc(c.definicion.split('. ')[0]) + '.', 'Vector ' + esc(c.vector.toLowerCase()))).join('')}</ul>
+<h2 id="mas">Conceptos y oportunidad</h2>
+<ul class="indice">${filaIndice(`${raiz}marco-teorico/conceptos/`, 'Conceptos', `${CONCEPTOS.length} conceptos con su definición, sus fuentes y los argumentos donde aparecen.`)}${filaIndice(`${raiz}marco-teorico/el-vacio/`, 'El vacío', 'Lo que la literatura no responde: con qué reemplazar el gesto.')}</ul></div>`;
+  escribir(url, pagina({ url, titulo: 'Marco teórico', resumen: 'Los cuatro constructos del proyecto, sus conceptos y cómo se conectan.', estado: 'vigente', actualizado: '2026-11-18', cuerpo, titulos: [{ id: 'constructos', texto: 'Los cuatro constructos', nivel: 2 }, { id: 'mas', texto: 'Conceptos y oportunidad', nivel: 2 }], rastro: [{ titulo: 'Marco teórico' }], anterior: null, siguiente: ORDEN.find((o) => o.url === 'marco-teorico/mapa-interactivo/') }));
+  paginasContenido.push({ url, datos: {} });
+}
+
+// 1c. metodología
+{
+  const MET = leerJSON('metodologia.json');
+  const url = 'metodologia/';
+  const raiz = prefijo(url);
+  const titulos = [
+    { id: 'contexto', texto: 'Contexto elegido', nivel: 2 },
+    { id: 'contextos', texto: 'Contextos posibles', nivel: 2 },
+    { id: 'comparacion', texto: 'Comparación', nivel: 2 },
+    { id: 'metodos', texto: 'Diez métodos de levantamiento', nivel: 2 },
+    { id: 'plan-minimo', texto: 'Plan mínimo', nivel: 2 },
+    { id: 'aspectos-eticos', texto: 'Aspectos éticos', nivel: 2 },
+    { id: 'muestra-y-diagrama', texto: 'Muestra y diagrama', nivel: 2 },
+  ];
+  const nivel = (v) => `<span class="nivel nivel-${slug(v)}">${esc(v)}</span>`;
+  const cuerpo = `<h2 id="contexto">Contexto elegido</h2>
+<div class="card sel decision"><p class="label">Decidido el 17 nov 2026</p><h3>Estudio individual con el teléfono a la vista</h3><p>Combina los contextos 1 y 2. Tiene el mejor respaldo en las fuentes, es propio de la usuaria y fácil de reclutar, y es observable: una sesión de estudio tiene inicio, fin y un lugar fijo. Además contiene el círculo vicioso completo: la tarea difícil genera malestar, el malestar gatilla el chequeo y el chequeo deja culpa. Deja el gesto en un espacio físico acotado, el escritorio, lo que abre la puerta a una alternativa tangible y no solo a otra aplicación.</p></div>
+<div class="note"><p>Antes de elegir: el contexto cambia cuánto dura el uso, pero no cada cuánto se toma el teléfono. El intervalo entre chequeos se mantiene casi igual en distintos lugares, actividades y compañías (${enlaceFuente('heitmayer-lahlou-2021', raiz, 'Heitmayer y Lahlou, 2021')}). El contexto no define dónde existe el hábito, sino dónde pesa más y dónde es más factible intervenirlo.</p></div>
+<h2 id="contextos">Contextos posibles</h2>
+<p class="intro">Nueve situaciones donde aparece el problema. Los siete no elegidos quedan como material para el contexto de implementación. Cada una indica si viene de la bibliografía o es una propuesta propia.</p>
+<div class="metodos contextos">${MET.contextos.map((c) => `<details class="metodo${c.elegido ? ' elegido' : ''}" id="contexto-${c.n}"${c.elegido ? ' open' : ''}><summary><span class="num" aria-hidden="true">${c.n}</span><span class="tit"><strong>${esc(c.titulo)}</strong><span class="meta">${esc(c.situacion)}</span></span>${c.elegido ? '<span class="chip pl">Elegido</span>' : ''}<span class="chip${c.origen === 'Bibliografía' ? '' : ' pend'}">${esc(c.origen)}</span></summary><dl><div><dt>Qué dice la bibliografía</dt><dd>${esc(c.bibliografia)}</dd></div><div><dt>Por qué sirve</dt><dd>${esc(c.sirve)}</dd></div><div><dt>Cuidado</dt><dd>${esc(c.cuidado)}</dd></div></dl></details>`).join('')}</div>
+<p style="margin-top:16px"><strong>Fuera de alcance:</strong> el uso al conducir. Aparece en Billieux et al. (2015) y Vanden Abeele (2021) como uso riesgoso, pero es un problema de seguridad vial con otra lógica y otra normativa. No calza con desentrenar un gesto cotidiano.</p>
+<h2 id="comparacion">Comparación</h2>
+<p class="intro">Valoración propia, no datos: sirve para justificar la elección.</p>
+<div class="tw"><table><caption class="sr">Comparación de los nueve contextos según cuatro criterios</caption><thead><tr><th scope="col">Contexto</th>${MET.criterios.map((x) => `<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${MET.contextos.map((c) => `<tr${c.elegido ? ' class="top"' : ''}><th scope="row">${c.n}. ${esc(c.titulo)}${c.elegido ? ' <span class="sr">(elegido)</span>' : ''}</th>${c.valores.map((v) => `<td>${nivel(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+<div class="note"><p>Una advertencia que aplica a cualquier contexto: agregar fricción ayuda a quien chequea por hábito, pero puede aumentar el estrés de quien lo hace de forma compulsiva (${enlaceFuente('koban-2026', raiz, 'Koban, 2026')}). El levantamiento debe distinguir ambos perfiles antes de diseñar.</p></div>
+<h2 id="metodos">Diez métodos de levantamiento</h2>
+<p class="intro">De <em>Universal Methods of Design</em> (Martin y Hanington, 2012). Ninguno es encuesta. Van desde lo que mide la conducta hasta lo que explica su sentido; el número es el del método en el libro.</p>
+<div class="note"><p>Dos límites que advierten las propias fuentes. El autorreporte es poco fiable para gestos tan breves y automáticos: las personas no recuerdan haber tomado el teléfono (Heitmayer y Lahlou, 2021). Y saberse observada cambia la conducta (efecto Hawthorne). Por eso conviene combinar al menos un método que registre conducta con uno que recoja significado.</p></div>
+<div class="metodos">${MET.metodos.map((m, i) => `<details class="metodo" id="metodo-${m.num}"><summary><span class="num" aria-hidden="true">${i + 1}</span><span class="tit"><strong>${esc(m.es)}</strong><span class="meta">${esc(m.en)} · método ${m.num}</span></span><span class="chip">${esc(m.foco)}</span></summary><dl><div><dt>Qué es</dt><dd>${esc(m.que)}</dd></div><div><dt>Cómo aplicarlo</dt><dd>${esc(m.como)}</dd></div><div><dt>Qué entrega</dt><dd>${esc(m.entrega)}</dd></div><div><dt>Cuidado</dt><dd>${esc(m.cuidado)}</dd></div></dl></details>`).join('')}</div>
+<p class="meta" style="margin-top:16px">Fuera de los diez: Love Letter and Breakup Letter (la usuaria le escribe una carta de amor y una de ruptura a su teléfono; número del método <span class="pv">por verificar</span>) y Entrevistas (48), que ya va dentro de varios de los anteriores.</p>
+<p class="meta">Martin, B., y Hanington, B. (2012). <i>Universal methods of design: 100 ways to research complex problems, develop innovative ideas, and design effective solutions</i>. Rockport Publishers.</p>
+<h2 id="plan-minimo">Plan mínimo</h2>
+<p class="row">${chipsEstado('en revisión')}<span class="meta">Propuesta para discutir con la profesora</span></p>
+<p class="intro">Cuatro métodos bien hechos con pocas participantes entregan más que diez superficiales. Calza con la indicación de la profesora Manns: muestra por conveniencia, calidad antes que cantidad.</p>
+<ol class="pasos-plan">${MET.plan.map((p) => `<li><h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p></li>`).join('')}</ol>
+<h3 style="margin-top:32px">Qué responde cada paso</h3>
+<div class="tw"><table><thead><tr><th scope="col">Pregunta</th><th scope="col">Método</th><th scope="col">Constructo que alimenta</th></tr></thead><tbody>${MET.preguntas.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>
+<h2 id="aspectos-eticos">Aspectos éticos</h2>
+<p class="row">${chipsEstado('pendiente')}</p>
+<ul class="contenido-lista"><li>Consentimiento informado por escrito.</li><li>Datos anónimos.</li><li>La participante puede retirarse en cualquier momento.</li><li>Si se usan capturas de pantalla o fotos, que no aparezcan terceros ni conversaciones privadas.</li><li>En observación en espacios públicos, no registrar caras ni datos de personas identificables.</li></ul>
+<p class="meta">Falta cerrar la versión final con la profesora. <a href="${raiz}pendientes/">Ver en Pendientes</a></p>
+<h2 id="muestra-y-diagrama">Muestra y diagrama</h2>
+<div class="grid g2"><div class="card vacia"><p class="row">${chipsEstado('pendiente')}</p><h3>Tamaño de la muestra</h3><p>Muestra por conveniencia. El número de participantes se define con la profesora; un grupo chico permite profundidad.</p></div><div class="card vacia"><p class="row">${chipsEstado('pendiente')}</p><h3>Diagrama metodológico</h3><p>Diagrama de la estrategia para apoyar la narración de la metodología. Aún no existe.</p></div></div>`;
+  escribir(url, pagina({ url, titulo: 'Metodología', label: 'Estrategia', resumen: 'Dónde se observa el problema, con qué métodos y en qué orden. El contexto está decidido; el plan está en revisión.', estado: 'en revisión', actualizado: '2026-11-17', cuerpo, titulos, rastro: [{ titulo: 'Metodología' }] }));
+  indexarSecciones(url, 'Metodología', cuerpo, 'Contextos, métodos de levantamiento, plan mínimo, aspectos éticos y muestra.');
+}
+
+// 1d. pendientes (planificador)
+{
+  const PEND = leerJSON('pendientes.json');
+  const url = 'pendientes/';
+  const raiz = prefijo(url);
+  const EST = { 'por hacer': 'Por hacer', 'en curso': 'En curso', hecho: 'Hecho', 'en pausa': 'En pausa', descartado: 'Descartado' };
+  const areas = [...new Set(PEND.map((p) => p.area))];
+  const cuenta = (e) => PEND.filter((p) => p.estado === e).length;
+  const conFechas = PEND.filter((p) => p.inicio && p.fin);
+  let gantt;
+  if (conFechas.length) {
+    const t = (d) => new Date(d + 'T00:00:00Z').getTime();
+    const ini = Math.min(...conFechas.map((p) => t(p.inicio))), fin = Math.max(...conFechas.map((p) => t(p.fin)), ini + 28 * 864e5);
+    const pct = (d) => ((t(d) - ini) / (fin - ini)) * 100;
+    gantt = `<div class="gantt">${conFechas.map((p) => `<div class="g-fila"><span class="g-tit">${esc(p.titulo)}</span><span class="g-pista"><span class="g-barra est-${slug(p.estado)}" style="left:${pct(p.inicio)}%;width:${Math.max(pct(p.fin) - pct(p.inicio), 1.5)}%" title="${fecha(p.inicio)} a ${fecha(p.fin)}"></span></span></div>`).join('')}</div>`;
+  } else {
+    gantt = `<div class="card vacia"><h3>Todavía no hay tareas con fechas</h3><p>Cuando agregues <code>inicio</code> y <code>fin</code> a una tarea en <code>data/pendientes.json</code> (formato 2026-12-15) y regeneres el sitio, aparece aquí como barra en la línea de tiempo.</p></div>`;
+  }
+  const cuerpo = `<div class="resumen-pend">${['por hacer', 'en curso', 'hecho'].map((e) => `<div><strong>${cuenta(e)}</strong><span>${EST[e]}</span></div>`).join('')}</div>
+<details class="filtros-caja" open><summary>Filtros</summary><div class="filtros">
+<fieldset data-filtro="estado"><legend>Estado</legend><button type="button" class="fbtn" data-valor="">Todos</button>${Object.entries(EST).map(([k, v]) => `<button type="button" class="fbtn" data-valor="${slug(k)}">${v}</button>`).join('')}</fieldset>
+<fieldset data-filtro="area"><legend>Área</legend><button type="button" class="fbtn" data-valor="">Todas</button>${areas.map((a) => `<button type="button" class="fbtn" data-valor="${slug(a)}">${esc(a)}</button>`).join('')}</fieldset>
+<p class="row"><span id="contador" class="estado-lista" role="status" aria-live="polite"></span><button type="button" class="fbtn" id="limpiar">Quitar filtros</button></p>
+</div></details>
+<h2 id="tareas">Tareas</h2>
+<ul class="tareas" data-filtrable>${PEND.map((p) => `<li class="tarea est-${slug(p.estado)}" data-item data-estado="${slug(p.estado)}" data-area="${slug(p.area)}"><span class="chip ${p.estado === 'hecho' ? 'dk' : p.estado === 'en curso' ? 'pl' : p.estado === 'por hacer' ? '' : 'pend'}">${EST[p.estado]}</span><div><h3>${p.url ? `<a href="${raiz}${p.url}">${esc(p.titulo)}</a>` : esc(p.titulo)}</h3>${p.nota ? `<p>${esc(p.nota)}</p>` : ''}</div><span class="meta">${esc(p.area)}${p.fin ? ` · ${p.estado === 'hecho' || p.estado === 'descartado' ? '' : 'para el '}${fecha(p.fin)}` : ''}</span></li>`).join('')}</ul>
+<p class="vacio" id="sin-resultados" hidden>Ninguna tarea cumple esos filtros.</p>
+<h2 id="calendario">Línea de tiempo</h2>
+${gantt}
+<h2 id="notas">Notas rápidas</h2>
+<p class="intro">Para anotar algo mientras navegas. Se guardan solo en este navegador; lo que deba quedar, pásalo a <code>data/pendientes.json</code>.</p>
+<label class="sr" for="notas-txt">Notas rápidas</label>
+<textarea id="notas-txt" class="notas" rows="6" placeholder="Por ejemplo: preguntar a la profesora por el tamaño de la muestra"></textarea>
+<p class="meta" id="notas-estado" role="status"></p>`;
+  const titulos = [{ id: 'tareas', texto: 'Tareas', nivel: 2 }, { id: 'calendario', texto: 'Línea de tiempo', nivel: 2 }, { id: 'notas', texto: 'Notas rápidas', nivel: 2 }];
+  escribir(url, pagina({ url, titulo: 'Pendientes', label: 'Planificador', resumen: 'Lo que falta por decidir, escribir o verificar. Se edita en data/pendientes.json.', estado: 'vigente', actualizado: VERSION, cuerpo, titulos, rastro: [{ titulo: 'Pendientes' }] }));
+  PEND.forEach((p) => INDICE.push({ tipo: 'pagina', titulo: p.titulo, ctx: 'Pendientes', texto: p.nota || p.area, url }));
+}
+
 // 2. índice de cada grupo (por ejemplo /planteamiento/)
 for (const n of NAV.filter((x) => x.grupo && x.url && !x.proximamente)) {
   if (paginasContenido.some((p) => p.url === n.url)) continue;
@@ -258,7 +494,7 @@ for (const n of NAV.filter((x) => x.grupo && x.url && !x.proximamente)) {
     const p = paginasContenido.find((x) => x.url === it.url);
     return `<a class="card" href="${raiz}${it.url}"><h3>${esc(it.titulo)}</h3>${p && p.datos.resumen ? `<p>${p.datos.resumen}</p>` : ''}${p ? `<p class="row">${chipsEstado(p.datos.estado, p.datos.actualizado)}</p>` : ''}</a>`;
   }).join('');
-  escribir(n.url, pagina({ url: n.url, titulo: n.grupo, label: 'Sección', cuerpo: `<div class="grid g3">${tarjetas}</div>`, rastro: [{ titulo: n.grupo }], anterior: null, siguiente: ORDEN.find((o) => o.url === n.items[0].url) }));
+  escribir(n.url, pagina({ url: n.url, titulo: n.grupo, cuerpo: `<div class="grid g3">${tarjetas}</div>`, rastro: [{ titulo: n.grupo }], anterior: null, siguiente: ORDEN.find((o) => o.url === n.items[0].url) }));
 }
 
 // 3. biblioteca de fuentes
@@ -278,7 +514,7 @@ for (const n of NAV.filter((x) => x.grupo && x.url && !x.proximamente)) {
 </article>`;
   }).join('\n');
   const cuerpo = `<div class="note"><p>Las 16 fuentes formales del proyecto. Cada una es núcleo (pilar) de un constructo y puede servir de apoyo en otros. El constructo núcleo sale de la carpeta Bibliografía/C1 a C4; los apoyos, de las referencias cruzadas de la página BASE.</p></div>
-<div class="filtros">${filtroC}${filtroR}<p class="row"><span id="contador" class="estado-lista" role="status" aria-live="polite"></span><button type="button" class="fbtn" id="limpiar">Quitar filtros</button></p></div>
+<details class="filtros-caja" open><summary>Filtros</summary><div class="filtros">${filtroC}${filtroR}<p class="row"><span id="contador" class="estado-lista" role="status" aria-live="polite"></span><button type="button" class="fbtn" id="limpiar">Quitar filtros</button></p></div></details>
 <div class="grid g2" data-filtrable>${tarjetas}</div>
 <p class="vacio" id="sin-resultados" hidden>Ninguna fuente cumple esos filtros. Prueba con otro constructo o quita el filtro de rol.</p>`;
   escribir(url, pagina({ url, titulo: 'Biblioteca de fuentes', label: 'Fuentes', resumen: 'Filtra por constructo y por rol. Cada fuente tiene su ficha con APA, DOI y todas sus citas.', estado: 'vigente', actualizado: VERSION, cuerpo, rastro: [{ titulo: 'Fuentes' }, { titulo: 'Biblioteca' }] }));
@@ -299,24 +535,25 @@ FUENTES.forEach((f, i) => {
   if (claves.length) titulos.push({ id: 'citas-clave', texto: 'Citas clave', nivel: 2 });
   if (extractos.length) titulos.push({ id: 'extractos', texto: 'Extractos seleccionados', nivel: 2 });
   const notaVerif = [];
-  if (f.verificacion.apa !== 'verificado') notaVerif.push(f.nota_apa ? esc(f.nota_apa) : 'APA por verificar.');
+  if (f.nota_apa) notaVerif.push(esc(f.nota_apa));
+  else if (f.verificacion.apa !== 'verificado') notaVerif.push('APA por verificar.');
   if (f.verificacion.doi === 'sin PDF') notaVerif.push('No hay PDF: es un sitio web.');
   const cuerpo = `<h2 id="referencia">Referencia</h2>
 <div class="apa-bloque">${f.apa.replace(/(https:\/\/doi\.org\/\S+|https:\/\/[^\s<]+)/, '<a href="$1">$1</a>')}</div>
 <dl class="datos">
 <dt>Tipo</dt><dd>${esc(f.tipo[0].toUpperCase() + f.tipo.slice(1))}</dd>
-<dt>Constructos</dt><dd class="row">${roles.map(([c, r]) => `<span class="chip${r === 'núcleo' ? ' dk' : ''}">${esc(CONSTRUCTOS[c])} · ${r === 'núcleo' ? 'Núcleo' : 'Apoyo'}</span>`).join('')}</dd>
+<dt>Constructos</dt><dd class="row">${roles.map(([c, r]) => `<a class="chip${r === 'núcleo' ? ' dk' : ''}" href="${raiz}marco-teorico/${SLUG_C[c]}/">${esc(CONSTRUCTOS[c])} · ${r === 'núcleo' ? 'Núcleo' : 'Apoyo'}</a>`).join('')}</dd>
 <dt>DOI o enlace</dt><dd>${f.doi ? `<a href="${f.doi}">${esc(f.doi)}</a> <span class="meta">(${f.verificacion.doi === 'verificado' ? 'verificado contra el PDF' : esc(f.verificacion.doi)})</span>` : f.tipo === 'web' ? '<a href="https://deceptive.design/types/">https://deceptive.design/types/</a>' : '<span class="pv">por verificar</span>'}</dd>
-<dt>APA</dt><dd>${f.verificacion.apa === 'verificado' ? 'Verificada contra la primera página del PDF' : '<span class="pv">Por verificar</span>'}</dd>
-${f.pdf_local ? `<dt>PDF local</dt><dd><code>${esc(f.pdf_local)}</code><br><span class="meta">Solo en tu computador; los PDF no se suben al repositorio.</span></dd>` : ''}
+<dt>APA</dt><dd>${f.verificacion.apa === 'verificado' ? 'Verificada' : '<span class="pv">Por verificar</span>'}</dd>
+${f.pdf_local ? `<dt>PDF local</dt><dd><code>docs/${esc(f.pdf_local)}</code><br><span class="meta">Solo en tu computador: los PDF no se suben al repositorio. Con el PDF en esa carpeta, el enlace «PDF» de cada cita lo abre en su página.</span></dd>` : ''}
 <dt>Citas</dt><dd>${citas.length} en total${porVerificar ? `, ${porVerificar} con página por verificar` : ', todas con página verificada'}. <a href="${raiz}fuentes/citas/?fuente=${f.id}">Verlas en el buscador de citas</a></dd>
 </dl>
 ${notaVerif.length ? `<div class="note"><p>${notaVerif.join(' ')}</p></div>` : ''}
 <h2 id="resumen">Resumen</h2>
 <p>${esc(f.resumen || '')}</p>
-${conceptos.length ? `<h2 id="conceptos">Conceptos que sustenta</h2><div class="grid g2">${conceptos.map((k) => `<div class="card"><p class="label">${esc(CONSTRUCTOS[k.constructo])}</p><h3>${esc(k.nombre)}</h3><p>${esc(k.definicion)}</p><p class="meta">${esc(k.fuentes_texto)}</p></div>`).join('')}</div>` : ''}
+${conceptos.length ? `<h2 id="conceptos">Conceptos que sustenta</h2><div class="grid g2">${conceptos.map((k) => `<a class="card enlace" href="${raiz}marco-teorico/conceptos/${k.id}/"><p class="label">${esc(k.constructo ? CONSTRUCTOS[k.constructo] : 'Concepto general')}</p><h3>${esc(k.nombre)}</h3><p>${esc(k.definicion)}</p><p class="meta">${esc(k.fuentes_texto)}</p></a>`).join('')}</div>` : ''}
 ${claves.length ? `<h2 id="citas-clave">Citas clave</h2><p>Las que usa la página BASE para sostener cada constructo, con la razón de por qué importan.</p>${claves.map((c) => bloqueCita(c, raiz, { sinFuente: true })).join('\n')}` : ''}
-${extractos.length ? `<h2 id="extractos">Extractos seleccionados</h2><p>Los pasajes que guardaste en el archivo de citas de esta fuente, en el orden del archivo.</p>${extractos.map((c) => bloqueCita(c, raiz, { sinFuente: true })).join('\n')}` : ''}
+${extractos.length ? `<h2 id="extractos">Extractos seleccionados</h2><p>Los pasajes guardados en el archivo de citas de esta fuente, en el orden del archivo.</p>${extractos.map((c) => bloqueCita(c, raiz, { sinFuente: true })).join('\n')}` : ''}
 ${!claves.length && !extractos.length ? '<p class="vacio">Todavía no hay citas guardadas para esta fuente.</p>' : ''}`;
   const ant = FUENTES[i - 1] ? { titulo: FUENTES[i - 1].corto, url: `fuentes/${FUENTES[i - 1].id}/` } : { titulo: 'Biblioteca de fuentes', url: 'fuentes/' };
   const sig = FUENTES[i + 1] ? { titulo: FUENTES[i + 1].corto, url: `fuentes/${FUENTES[i + 1].id}/` } : { titulo: 'Citas', url: 'fuentes/citas/' };
@@ -330,16 +567,16 @@ ${!claves.length && !extractos.length ? '<p class="vacio">Todavía no hay citas 
   const url = 'fuentes/citas/';
   const raiz = prefijo(url);
   const opciones = FUENTES.map((f) => `<option value="${f.id}">${esc(f.corto)}</option>`).join('');
-  const filtros = `<div class="filtros">
+  const filtros = `<details class="filtros-caja" open><summary>Buscar y filtrar</summary><div class="filtros">
 <div class="campos"><div class="campo"><label for="q-citas">Buscar en el texto</label><input type="search" id="q-citas" placeholder="Por ejemplo: habit, control, regret"></div>
 <div class="campo"><label for="f-fuente">Fuente</label><select id="f-fuente" data-filtro-sel="fuente"><option value="">Todas las fuentes</option>${opciones}</select></div></div>
 <fieldset data-filtro="constructo"><legend>Constructo</legend><button type="button" class="fbtn" data-valor="">Todos</button>${Object.entries(CONSTRUCTOS).map(([k, v]) => `<button type="button" class="fbtn" data-valor="${k}">${esc(v.split(' ')[0])}<span class="sr"> ${esc(v.slice(3))}</span></button>`).join('')}</fieldset>
 <fieldset data-filtro="tipo"><legend>Tipo</legend><button type="button" class="fbtn" data-valor="">Todas</button><button type="button" class="fbtn" data-valor="clave">Citas clave</button><button type="button" class="fbtn" data-valor="extracto">Extractos</button></fieldset>
 <fieldset data-filtro="estado"><legend>Página</legend><button type="button" class="fbtn" data-valor="">Todas</button><button type="button" class="fbtn" data-valor="verificada">Verificada</button><button type="button" class="fbtn" data-valor="por-verificar">Por verificar</button></fieldset>
 <p class="row"><span id="contador" class="estado-lista" role="status" aria-live="polite"></span><button type="button" class="fbtn" id="limpiar">Quitar filtros</button></p>
-</div>`;
+</div></details>`;
   const orden = [...CITAS].sort((a, b) => (a.tipo === b.tipo ? 0 : a.tipo === 'clave' ? -1 : 1) || F[a.fuente].corto.localeCompare(F[b.fuente].corto, 'es'));
-  const cuerpo = `<div class="note"><p>Las citas van en inglés, tal como están en la fuente. Las <strong>citas clave</strong> vienen de la página BASE; los <strong>extractos</strong>, de tus archivos Citas-*. El número de página se comprobó buscando el texto en el PDF; si no calzó, dice «por verificar».</p></div>
+  const cuerpo = `<div class="note"><p>Las citas van en inglés, tal como están en la fuente. Las <strong>citas clave</strong> vienen de la página BASE; los <strong>extractos</strong>, de los archivos Citas-* de cada fuente. Cada página se comprobó buscando el texto en el PDF. En Anderson y Wood, Flayelle et al. y Mostyn Sullivan y George se calculó contando desde la primera página del artículo, porque el PDF no trae la paginación impresa.</p></div>
 ${filtros}
 <div data-filtrable>${orden.map((c) => bloqueCita(c, raiz)).join('\n')}</div>
 <p class="vacio" id="sin-resultados" hidden>Ninguna cita cumple esos filtros. Prueba con otra palabra o quita algún filtro.</p>`;

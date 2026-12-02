@@ -1,0 +1,751 @@
+{
+ "N": [
+  {
+   "id": "c1",
+   "t": "c",
+   "l": "C1 Uso problemático",
+   "d": "Pérdida de control y deterioro funcional en la vida diaria, sin alcanzar la severidad de una adicción. Es el marco del proyecto.",
+   "href": "marco-teorico/c1-uso-problematico/"
+  },
+  {
+   "id": "c2",
+   "t": "c",
+   "l": "C2 Mecanismos adictivos",
+   "d": "Características de diseño que explotan vulnerabilidades psicológicas para maximizar frecuencia y duración de uso.",
+   "href": "marco-teorico/c2-mecanismos-adictivos/"
+  },
+  {
+   "id": "c3",
+   "t": "c",
+   "l": "C3 Hábito de chequeo",
+   "d": "Gesto aprendido y automático de iniciar una sesión en el teléfono ante señales del contexto.",
+   "href": "marco-teorico/c3-habito-de-chequeo/"
+  },
+  {
+   "id": "c4",
+   "t": "c",
+   "l": "C4 Intencionalidad de uso",
+   "d": "Propósito con que se desbloquea y grado en que lo que se hace coincide con ese propósito.",
+   "href": "marco-teorico/c4-intencionalidad-de-uso/"
+  },
+  {
+   "id": "k11",
+   "t": "k",
+   "g": "c1",
+   "l": "Uso problemático",
+   "d": "Uso excesivo e incontrolado que resulta en daño o deterioro funcional. Cubre los casos que no llegan al umbral clínico.",
+   "href": "marco-teorico/conceptos/uso-problematico/"
+  },
+  {
+   "id": "k12",
+   "t": "k",
+   "g": "c1",
+   "l": "Pérdida de control",
+   "d": "Usar más de lo planeado o no poder parar. Uno de los dos criterios, medido en grado.",
+   "href": "marco-teorico/conceptos/perdida-de-control/"
+  },
+  {
+   "id": "k13",
+   "t": "k",
+   "g": "c1",
+   "l": "Deterioro funcional",
+   "d": "Consecuencias concretas y atribuibles al uso: tareas, sueño, rendimiento, relaciones.",
+   "href": "marco-teorico/conceptos/deterioro-funcional/"
+  },
+  {
+   "id": "k15",
+   "t": "k",
+   "g": "c1",
+   "l": "Heterogeneidad de uso",
+   "d": "Síntomas parecidos vienen de procesos distintos: reafirmación, impulsividad, búsqueda de estimulación.",
+   "href": "marco-teorico/conceptos/heterogeneidad-de-uso/"
+  },
+  {
+   "id": "k16",
+   "t": "k",
+   "g": "c1",
+   "l": "Aplicaciones",
+   "d": "El objeto real del uso problemático. La dependencia es de las aplicaciones, no del aparato que da acceso a ellas.",
+   "href": "marco-teorico/conceptos/aplicaciones/"
+  },
+  {
+   "id": "k21",
+   "t": "k",
+   "g": "c2",
+   "l": "Economía de la atención",
+   "d": "La atención es la moneda: la persona paga el servicio con su tiempo.",
+   "href": "marco-teorico/conceptos/economia-de-la-atencion/"
+  },
+  {
+   "id": "k22",
+   "t": "k",
+   "g": "c2",
+   "l": "Patrones de captura",
+   "d": "Los 11 patrones de Monge Roffarello et al.: scroll infinito, autoplay sin fin, notificaciones de recaptura, niebla temporal.",
+   "href": "marco-teorico/conceptos/patrones-de-captura-de-atencion/"
+  },
+  {
+   "id": "k23",
+   "t": "k",
+   "g": "c2",
+   "l": "Recompensa variable",
+   "d": "No saber si aparecerá algo ni si valdrá la pena. La misma lógica de las tragamonedas.",
+   "href": "marco-teorico/conceptos/recompensa-variable/"
+  },
+  {
+   "id": "k24",
+   "t": "k",
+   "g": "c2",
+   "l": "Señales de detención",
+   "d": "Los puntos naturales para parar. Los feeds sin fondo y el autoplay los eliminan.",
+   "href": "marco-teorico/conceptos/senales-de-detencion/"
+  },
+  {
+   "id": "k25",
+   "t": "k",
+   "g": "c2",
+   "l": "FoMO",
+   "d": "Miedo a perderse algo, activado a propósito por el contenido efímero. Correlación alta con uso problemático (r = 0,47).",
+   "href": "marco-teorico/conceptos/fomo/"
+  },
+  {
+   "id": "k32",
+   "t": "k",
+   "g": "c3",
+   "l": "Automaticidad",
+   "d": "La señal activa la respuesta directamente, sin pasar por la intención.",
+   "href": "marco-teorico/conceptos/automaticidad/"
+  },
+  {
+   "id": "k37",
+   "t": "k",
+   "g": "c3",
+   "l": "Inconsciente",
+   "d": "El gesto ocurre sin auto-observación: no se decide ni se recuerda. Los participantes no reconocían sus usos hasta verse en video.",
+   "href": "marco-teorico/conceptos/inconsciente/"
+  },
+  {
+   "id": "k33",
+   "t": "k",
+   "g": "c3",
+   "l": "Señales de contexto",
+   "d": "Teléfono a la vista, lugares, actividades y estados internos como aburrimiento o estrés.",
+   "href": "marco-teorico/conceptos/senales-de-contexto/"
+  },
+  {
+   "id": "k34",
+   "t": "k",
+   "g": "c3",
+   "l": "Interrupción interna",
+   "d": "La persona deja lo que hace para tomar el teléfono sin que nada externo la llame.",
+   "href": "marco-teorico/conceptos/interrupcion-interna/"
+  },
+  {
+   "id": "k35",
+   "t": "k",
+   "g": "c3",
+   "l": "Compulsión",
+   "d": "No poder detener la conducta. Se distingue del hábito y requiere otra respuesta.",
+   "href": "marco-teorico/conceptos/compulsion/"
+  },
+  {
+   "id": "k36",
+   "t": "k",
+   "g": "c3",
+   "l": "Fricción",
+   "d": "Demoras y barreras. Quitarlas facilita el hábito; agregarlas devuelve conciencia e intención.",
+   "href": "marco-teorico/conceptos/friccion/"
+  },
+  {
+   "id": "k41",
+   "t": "k",
+   "g": "c4",
+   "l": "Propósito",
+   "d": "La necesidad o deseo que se busca satisfacer al desbloquear. Siete categorías.",
+   "href": "marco-teorico/conceptos/proposito/"
+  },
+  {
+   "id": "k42",
+   "t": "k",
+   "g": "c4",
+   "l": "Uso no intencional",
+   "d": "Tomar el teléfono sin objetivo específico. El más lamentado y el más habitual.",
+   "href": "marco-teorico/conceptos/uso-no-intencional/"
+  },
+  {
+   "id": "k43",
+   "t": "k",
+   "g": "c4",
+   "l": "Desviación",
+   "d": "La distancia entre lo que se iba a hacer y lo que se terminó haciendo.",
+   "href": "marco-teorico/conceptos/desviacion/"
+  },
+  {
+   "id": "k44",
+   "t": "k",
+   "g": "c4",
+   "l": "Arrepentimiento",
+   "d": "Auto-reproche al comparar lo que se hizo con lo que se pudo hacer. Indicador subjetivo.",
+   "href": "marco-teorico/conceptos/arrepentimiento/"
+  },
+  {
+   "id": "k45",
+   "t": "k",
+   "g": "c4",
+   "l": "Uso compensatorio",
+   "d": "Usar el teléfono para aliviar una emoción negativa o escapar de una circunstancia.",
+   "href": "marco-teorico/conceptos/uso-compensatorio/"
+  },
+  {
+   "id": "k46",
+   "t": "k",
+   "g": "c4",
+   "l": "Bienestar digital",
+   "d": "Equilibrio entre beneficios y costos de estar conectada. La meta no es usar menos, es usar cuando se quiere.",
+   "href": "marco-teorico/conceptos/bienestar-digital/"
+  },
+  {
+   "id": "a1",
+   "t": "a",
+   "g": "c1",
+   "l": "Panova & Carbonell (2018)",
+   "d": "No hay sustento suficiente para hablar de adicción. Proponen uso problemático y estudiar motivos y gratificaciones.",
+   "href": "fuentes/panova-carbonell-2018/"
+  },
+  {
+   "id": "a2",
+   "t": "a",
+   "g": "c1",
+   "l": "Billieux et al. (2015)",
+   "d": "Evidencia escasa para el modelo de adicción. Modelo de tres vías.",
+   "href": "fuentes/billieux-2015/"
+  },
+  {
+   "id": "a3",
+   "t": "a",
+   "g": "c1",
+   "l": "Brand et al. (2022)",
+   "d": "Criterios para considerar trastorno una conducta: relevancia clínica, teoría y evidencia.",
+   "href": "fuentes/brand-2022/"
+  },
+  {
+   "id": "a4",
+   "t": "a",
+   "g": "c1",
+   "l": "Demetrovics et al. (2025)",
+   "d": "Uso problemático en vez de adicción. El problema se relaciona con las aplicaciones, no con el hardware.",
+   "href": "fuentes/demetrovics-2025/"
+  },
+  {
+   "id": "a5",
+   "t": "a",
+   "g": "c2",
+   "l": "Flayelle et al. (2023)",
+   "d": "Taxonomía de características de diseño según el mecanismo psicológico que activan.",
+   "href": "fuentes/flayelle-2023/"
+  },
+  {
+   "id": "a6",
+   "t": "a",
+   "g": "c2",
+   "l": "Monge Roffarello et al. (2023)",
+   "d": "Definición y tipología de 11 patrones dañinos de captura de atención.",
+   "href": "fuentes/monge-roffarello-2023/"
+  },
+  {
+   "id": "a7",
+   "t": "a",
+   "g": "c2",
+   "l": "Chen et al. (2023)",
+   "d": "Con universitarios: los diseños persuasivos alargan el uso y refuerzan el chequeo.",
+   "href": "fuentes/chen-2023/"
+  },
+  {
+   "id": "a8",
+   "t": "a",
+   "g": "c2",
+   "l": "Zhang et al. (2023)",
+   "d": "Metaanálisis de 85 estudios sobre FoMO y uso problemático del teléfono.",
+   "href": "fuentes/zhang-2023/"
+  },
+  {
+   "id": "a16",
+   "t": "a",
+   "g": "c2",
+   "l": "Deceptive Patterns (s.f.)",
+   "d": "Catálogo público de 18 tipos de patrones engañosos, con Addictive Design y Nagging entre ellos. Fuente de apoyo, sin revisión por pares.",
+   "href": "fuentes/deceptive-design/"
+  },
+  {
+   "id": "a9",
+   "t": "a",
+   "g": "c3",
+   "l": "Anderson & Wood (2021)",
+   "d": "Psicología del hábito aplicada a redes sociales: recompensas, señales, fricción y persistencia.",
+   "href": "fuentes/anderson-wood-2020/"
+  },
+  {
+   "id": "a10",
+   "t": "a",
+   "g": "c3",
+   "l": "Heitmayer & Lahlou (2021)",
+   "d": "Video en primera persona: la interrupción es interna y habitual.",
+   "href": "fuentes/heitmayer-lahlou-2021/"
+  },
+  {
+   "id": "a11",
+   "t": "a",
+   "g": "c3",
+   "l": "Koban (2026)",
+   "d": "Chequeo habitual frente a compulsivo y efecto de las estrategias de desconexión.",
+   "href": "fuentes/koban-2026/"
+  },
+  {
+   "id": "a12",
+   "t": "a",
+   "g": "c3",
+   "l": "Dekker et al. (2025)",
+   "d": "Apagar notificaciones no cambia el chequeo ni el tiempo en pantalla.",
+   "href": "fuentes/dekker-2025/"
+  },
+  {
+   "id": "a13",
+   "t": "a",
+   "g": "c4",
+   "l": "Guo et al. (2025)",
+   "d": "Propósito al abrir cada app y arrepentimiento posterior, con 34 mil capturas.",
+   "href": "fuentes/guo-2025/"
+  },
+  {
+   "id": "a14",
+   "t": "a",
+   "g": "c4",
+   "l": "Mostyn Sullivan & George (2023)",
+   "d": "Revisión sistemática de propósitos de uso y su asociación con uso problemático.",
+   "href": "fuentes/mostyn-sullivan-george-2023/"
+  },
+  {
+   "id": "a15",
+   "t": "a",
+   "g": "c4",
+   "l": "Vanden Abeele (2021)",
+   "d": "Bienestar digital como equilibrio dinámico entre persona, dispositivo y contexto.",
+   "href": "fuentes/vanden-abeele-2021/"
+  },
+  {
+   "id": "g1",
+   "t": "g",
+   "l": "Tiempo en pantalla (TeP)",
+   "d": "Concepto general. Minutos de pantalla al día: mide la duración, no la frecuencia ni el sentido. Es lo que las plataformas optimizan y lo que no define el uso problemático.",
+   "href": "marco-teorico/conceptos/tiempo-en-pantalla/"
+  },
+  {
+   "id": "g2",
+   "t": "g",
+   "l": "Desbloqueo",
+   "d": "Concepto general y unidad de observación del proyecto. Iniciar una sesión: desbloquear, usar, bloquear. Mide la frecuencia del gesto, que el contexto no cambia.",
+   "href": "marco-teorico/conceptos/desbloqueo/"
+  },
+  {
+   "id": "u",
+   "t": "u",
+   "l": "Usuaria: mujeres de 20 a 24, universitarias",
+   "d": "Quien vive el círculo vicioso. La mayoría de los estudios reporta más uso problemático en mujeres, y en un estudio citado por Mostyn Sullivan y George (2023) el uso compensatorio fue el predictor más fuerte en ellas.",
+   "href": "planteamiento/usuaria-y-contexto/"
+  },
+  {
+   "id": "x",
+   "t": "u",
+   "l": "Contexto: estudio individual con el teléfono a la vista",
+   "d": "Donde ocurre. Contiene el círculo completo: la tarea difícil genera malestar, el malestar gatilla el chequeo y el chequeo deja culpa y trabajo atrasado. La sola visibilidad del teléfono basta para activar un estado de vigilancia (Vanden Abeele, 2021).",
+   "href": "planteamiento/usuaria-y-contexto/"
+  },
+  {
+   "id": "v",
+   "t": "v",
+   "l": "El vacío",
+   "d": "La literatura sabe qué no funciona y hacia dónde apuntar, pero no dice con qué reemplazar el gesto. Es la oportunidad de diseño del proyecto.",
+   "href": "marco-teorico/el-vacio/"
+  }
+ ],
+ "MAIN": [
+  [
+   "c2",
+   "c3",
+   "fabrica y gatilla"
+  ],
+  [
+   "c3",
+   "c4",
+   "desplaza"
+  ],
+  [
+   "c4",
+   "c1",
+   "deriva en"
+  ],
+  [
+   "c1",
+   "c3",
+   "deja malestar que gatilla"
+  ],
+  [
+   "c2",
+   "c1",
+   "amplifica"
+  ],
+  [
+   "c2",
+   "c4",
+   "desvía"
+  ]
+ ],
+ "E": [
+  [
+   "k11",
+   "a1"
+  ],
+  [
+   "k11",
+   "a4"
+  ],
+  [
+   "k11",
+   "a14"
+  ],
+  [
+   "k12",
+   "a15"
+  ],
+  [
+   "k12",
+   "a2"
+  ],
+  [
+   "k13",
+   "a3"
+  ],
+  [
+   "k13",
+   "a15"
+  ],
+  [
+   "k15",
+   "a2"
+  ],
+  [
+   "k15",
+   "a11"
+  ],
+  [
+   "k16",
+   "a4"
+  ],
+  [
+   "k16",
+   "a1"
+  ],
+  [
+   "k21",
+   "a6"
+  ],
+  [
+   "k21",
+   "a15"
+  ],
+  [
+   "k22",
+   "a6"
+  ],
+  [
+   "k22",
+   "a16"
+  ],
+  [
+   "k23",
+   "a5"
+  ],
+  [
+   "k23",
+   "a6"
+  ],
+  [
+   "k24",
+   "a9"
+  ],
+  [
+   "k24",
+   "a6"
+  ],
+  [
+   "k25",
+   "a8"
+  ],
+  [
+   "k25",
+   "a5"
+  ],
+  [
+   "k25",
+   "a12"
+  ],
+  [
+   "k32",
+   "a9"
+  ],
+  [
+   "k32",
+   "a10"
+  ],
+  [
+   "k37",
+   "a11"
+  ],
+  [
+   "k37",
+   "a10"
+  ],
+  [
+   "k33",
+   "a9"
+  ],
+  [
+   "k33",
+   "a15"
+  ],
+  [
+   "k34",
+   "a10"
+  ],
+  [
+   "k35",
+   "a11"
+  ],
+  [
+   "k36",
+   "a11"
+  ],
+  [
+   "k36",
+   "a9"
+  ],
+  [
+   "k41",
+   "a14"
+  ],
+  [
+   "k41",
+   "a1"
+  ],
+  [
+   "k42",
+   "a13"
+  ],
+  [
+   "k42",
+   "a9"
+  ],
+  [
+   "k43",
+   "a13"
+  ],
+  [
+   "k43",
+   "a6"
+  ],
+  [
+   "k44",
+   "a13"
+  ],
+  [
+   "k44",
+   "a6"
+  ],
+  [
+   "k45",
+   "a14"
+  ],
+  [
+   "k45",
+   "a2"
+  ],
+  [
+   "k46",
+   "a15"
+  ],
+  [
+   "a7",
+   "c3"
+  ],
+  [
+   "a7",
+   "c2"
+  ],
+  [
+   "a5",
+   "c3"
+  ],
+  [
+   "a13",
+   "c3"
+  ],
+  [
+   "a12",
+   "c4"
+  ],
+  [
+   "a14",
+   "c1"
+  ],
+  [
+   "a11",
+   "c1"
+  ],
+  [
+   "a9",
+   "c2"
+  ],
+  [
+   "a16",
+   "c2"
+  ],
+  [
+   "g1",
+   "c1"
+  ],
+  [
+   "g1",
+   "c2"
+  ],
+  [
+   "g1",
+   "a12"
+  ],
+  [
+   "g1",
+   "a15"
+  ],
+  [
+   "g2",
+   "c3"
+  ],
+  [
+   "g2",
+   "c4"
+  ],
+  [
+   "g2",
+   "a12"
+  ],
+  [
+   "g2",
+   "a10"
+  ],
+  [
+   "u",
+   "x",
+   "estudia sola en"
+  ],
+  [
+   "u",
+   "k45"
+  ],
+  [
+   "u",
+   "k41"
+  ],
+  [
+   "u",
+   "k25"
+  ],
+  [
+   "u",
+   "k15"
+  ],
+  [
+   "u",
+   "a14"
+  ],
+  [
+   "u",
+   "a7"
+  ],
+  [
+   "x",
+   "k33"
+  ],
+  [
+   "x",
+   "k36"
+  ],
+  [
+   "x",
+   "k34"
+  ],
+  [
+   "x",
+   "g2"
+  ],
+  [
+   "x",
+   "a10"
+  ],
+  [
+   "x",
+   "a9"
+  ],
+  [
+   "x",
+   "a15"
+  ],
+  [
+   "v",
+   "k36"
+  ],
+  [
+   "v",
+   "k41"
+  ],
+  [
+   "v",
+   "k45"
+  ],
+  [
+   "v",
+   "k42"
+  ],
+  [
+   "v",
+   "g2"
+  ],
+  [
+   "v",
+   "a12"
+  ],
+  [
+   "v",
+   "a11"
+  ],
+  [
+   "v",
+   "a5"
+  ],
+  [
+   "v",
+   "a14"
+  ],
+  [
+   "v",
+   "u"
+  ],
+  [
+   "v",
+   "x"
+  ]
+ ],
+ "GEN": [
+  "g1",
+  "g2",
+  "tiempo frente a gesto"
+ ]
+}

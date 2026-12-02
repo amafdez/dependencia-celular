@@ -1,27 +1,97 @@
 [
-  {"titulo": "Inicio", "url": ""},
-  {"grupo": "Planteamiento", "id": "planteamiento", "url": "planteamiento/", "items": [
-    {"titulo": "Antecedentes y problema", "url": "planteamiento/antecedentes-y-problema/"},
-    {"titulo": "Pregunta y objetivos", "url": "planteamiento/pregunta-y-objetivos/"},
-    {"titulo": "Usuaria y contexto", "url": "planteamiento/usuaria-y-contexto/"}
-  ]},
-  {"grupo": "Marco teórico", "id": "marco", "proximamente": true, "items": [
-    {"titulo": "Mapa interactivo"},
-    {"titulo": "C1 Uso problemático"},
-    {"titulo": "C2 Mecanismos adictivos"},
-    {"titulo": "C3 Hábito de chequeo"},
-    {"titulo": "C4 Intencionalidad de uso"},
-    {"titulo": "Conceptos"},
-    {"titulo": "Mientras tanto: página BASE", "url": "base/"}
-  ]},
-  {"titulo": "Estado del arte", "proximamente": true},
-  {"titulo": "Metodología", "proximamente": true},
-  {"titulo": "Oportunidad", "proximamente": true},
-  {"sep": true},
-  {"grupo": "Fuentes", "id": "fuentes", "items": [
-    {"titulo": "Biblioteca", "url": "fuentes/"},
-    {"titulo": "Citas", "url": "fuentes/citas/"}
-  ]},
-  {"titulo": "Pendientes", "proximamente": true},
-  {"titulo": "Registro de cambios", "url": "registro-de-cambios/"}
+ {
+  "titulo": "Inicio",
+  "url": ""
+ },
+ {
+  "grupo": "Planteamiento",
+  "id": "planteamiento",
+  "url": "planteamiento/",
+  "items": [
+   {
+    "titulo": "Antecedentes y problema",
+    "url": "planteamiento/antecedentes-y-problema/"
+   },
+   {
+    "titulo": "Pregunta y objetivos",
+    "url": "planteamiento/pregunta-y-objetivos/"
+   },
+   {
+    "titulo": "Usuaria y contexto",
+    "url": "planteamiento/usuaria-y-contexto/"
+   }
+  ]
+ },
+ {
+  "grupo": "Marco teórico",
+  "id": "marco",
+  "url": "marco-teorico/",
+  "items": [
+   {
+    "titulo": "Mapa interactivo",
+    "url": "marco-teorico/mapa-interactivo/"
+   },
+   {
+    "titulo": "C1 Uso problemático",
+    "url": "marco-teorico/c1-uso-problematico/"
+   },
+   {
+    "titulo": "C2 Mecanismos adictivos",
+    "url": "marco-teorico/c2-mecanismos-adictivos/"
+   },
+   {
+    "titulo": "C3 Hábito de chequeo",
+    "url": "marco-teorico/c3-habito-de-chequeo/"
+   },
+   {
+    "titulo": "C4 Intencionalidad de uso",
+    "url": "marco-teorico/c4-intencionalidad-de-uso/"
+   },
+   {
+    "titulo": "Conceptos",
+    "url": "marco-teorico/conceptos/"
+   },
+   {
+    "titulo": "El vacío",
+    "url": "marco-teorico/el-vacio/"
+   }
+  ]
+ },
+ {
+  "titulo": "Estado del arte",
+  "proximamente": true
+ },
+ {
+  "titulo": "Metodología",
+  "url": "metodologia/"
+ },
+ {
+  "titulo": "Oportunidad",
+  "proximamente": true
+ },
+ {
+  "sep": true
+ },
+ {
+  "grupo": "Fuentes",
+  "id": "fuentes",
+  "items": [
+   {
+    "titulo": "Biblioteca",
+    "url": "fuentes/"
+   },
+   {
+    "titulo": "Citas",
+    "url": "fuentes/citas/"
+   }
+  ]
+ },
+ {
+  "titulo": "Pendientes",
+  "url": "pendientes/"
+ },
+ {
+  "titulo": "Registro de cambios",
+  "url": "registro-de-cambios/"
+ }
 ]

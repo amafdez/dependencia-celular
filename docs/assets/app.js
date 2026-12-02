@@ -55,6 +55,9 @@ if(toc){
   }
 }
 
+/* ---------- Enlaces a PDF locales: solo tienen sentido en tu computador ---------- */
+if(/github\.io$/.test(location.hostname)){document.querySelectorAll('a.pdf-local').forEach(function(a){a.remove()})}
+
 /* ---------- Citas largas: ver completa ---------- */
 document.querySelectorAll('.cita.larga').forEach(function(c){
   var b=document.createElement('button');b.type='button';b.className='btn-mas';b.textContent='Ver cita completa';
@@ -65,6 +68,9 @@ document.querySelectorAll('.cita.larga').forEach(function(c){
 });
 
 /* ---------- Filtros de listados (fuentes y citas) ---------- */
+/* En pantallas chicas los filtros parten plegados, salvo que la URL ya traiga alguno */
+var caja=document.querySelector('.filtros-caja');
+if(caja&&window.matchMedia('(max-width:899px)').matches&&!location.search)caja.open=false;
 var lista=document.querySelector('[data-filtrable]');
 if(lista){
   var items=[].slice.call(lista.querySelectorAll('[data-item]'));
@@ -170,4 +176,12 @@ if(dlg){
   document.getElementById('buscar-cerrar').addEventListener('click',cerrar);
   res.addEventListener('click',function(e){if(e.target.closest('a'))cerrar()});
 }
+
+/* ---------- Notas rápidas de Pendientes (solo en este navegador) ---------- */
+(function(){
+  var ta=document.getElementById('notas-txt');if(!ta)return;
+  var est=document.getElementById('notas-estado'),K='dc-notas',t;
+  try{ta.value=localStorage.getItem(K)||''}catch(e){if(est)est.textContent='Este navegador no permite guardar notas.'}
+  ta.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){try{localStorage.setItem(K,ta.value);if(est)est.textContent='Guardado en este navegador.'}catch(e){if(est)est.textContent='No se pudo guardar.'}},400)});
+})();
 })();
