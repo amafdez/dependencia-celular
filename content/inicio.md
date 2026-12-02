@@ -20,10 +20,10 @@ actualizado: 2026-12-02
 <tr><td><a href="/planteamiento/usuaria-y-contexto/">Usuaria y contexto</a></td><td><span class="chip est-vigente">Vigente</span></td><td>Decidir si se acota a una carrera.</td></tr>
 <tr><td><a href="/planteamiento/pregunta-y-objetivos/">Pregunta y objetivos</a></td><td><span class="chip est-revision">En revisión</span></td><td>Reescribirlos y alinear la pregunta con la usuaria vigente.</td></tr>
 <tr><td><a href="/planteamiento/antecedentes-y-problema/">Antecedentes y problema</a></td><td><span class="chip est-revision">En revisión</span></td><td>Antecedentes con análisis propio.</td></tr>
-<tr><td>Marco teórico: C1 a C4</td><td><span class="chip est-vigente">Vigente</span></td><td>Se migra al sitio en la etapa 3. Mientras tanto está en la <a href="/base/">página BASE</a>.</td></tr>
-<tr><td><a href="/fuentes/">Fuentes</a> y <a href="/fuentes/citas/">citas</a></td><td><span class="chip est-vigente">Vigente</span></td><td>Algunas páginas de citas y datos APA por verificar.</td></tr>
-<tr><td>Metodología</td><td><span class="chip est-pendiente">Pendiente</span></td><td>Muestra, diagrama metodológico y aspectos éticos finales.</td></tr>
-<tr><td>Oportunidad</td><td><span class="chip est-borrador">Borrador</span></td><td>Elegir el proyecto de la exploración.</td></tr>
+<tr><td><a href="/marco-teorico/">Marco teórico: C1 a C4</a></td><td><span class="chip est-vigente">Vigente</span></td><td>Formalizar la observación propia como antecedente de C3.</td></tr>
+<tr><td><a href="/fuentes/">Fuentes</a> y <a href="/fuentes/citas/">citas</a></td><td><span class="chip est-vigente">Vigente</span></td><td>Volumen y páginas finales de Demetrovics et al. (2025).</td></tr>
+<tr><td><a href="/metodologia/">Metodología</a></td><td><span class="chip est-revision">En revisión</span></td><td>Muestra, diagrama metodológico y aspectos éticos finales.</td></tr>
+<tr><td>Oportunidad</td><td><span class="chip est-borrador">Borrador</span></td><td>Elegir el proyecto de la exploración. <a href="/pendientes/">Ver pendientes</a></td></tr>
 </tbody></table></div>
 
 ## El círculo vicioso
@@ -58,14 +58,17 @@ Los cuatro constructos no están en fila: forman un círculo que se sostiene sol
 </svg>
 </div>
 
-<div class="note"><p>El mapa interactivo completo, con conceptos y autores, llega en la etapa 3. Mientras tanto puedes verlo en la <a href="/base/#mapa">página BASE</a>.</p></div>
+<p><a class="enlace-mapa" href="/marco-teorico/mapa-interactivo/">Abrir el mapa interactivo completo, con conceptos y fuentes</a></p>
 
 ## Accesos rápidos
 
 <div class="grid g3">
 <a class="card" href="/planteamiento/"><p class="label">Planteamiento</p><h3>El problema</h3><p>Antecedentes, pregunta, objetivos, usuaria y contexto.</p></a>
 <a class="card" href="/fuentes/"><p class="label">Fuentes</p><h3>Biblioteca</h3><p>Las 16 fuentes formales, filtrables por constructo y rol.</p></a>
+<a class="card" href="/marco-teorico/"><p class="label">Marco teórico</p><h3>Los cuatro constructos</h3><p>Argumentos, conceptos y cómo forman el círculo vicioso.</p></a>
 <a class="card" href="/fuentes/citas/"><p class="label">Fuentes</p><h3>Citas</h3><p>Todas las citas con su página, buscables por palabra.</p></a>
+<a class="card" href="/metodologia/"><p class="label">Metodología</p><h3>Cómo se investiga</h3><p>Contexto elegido, métodos y plan mínimo.</p></a>
+<a class="card" href="/pendientes/"><p class="label">Planificador</p><h3>Pendientes</h3><p>Lo que falta decidir, escribir o verificar.</p></a>
 </div>
 
 <p class="meta" style="margin-top:16px">Para buscar cualquier cosa desde cualquier página: <kbd>Ctrl K</kbd> o <kbd>Cmd K</kbd>.</p>

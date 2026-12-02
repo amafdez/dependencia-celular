@@ -173,4 +173,12 @@ if(dlg){
   document.getElementById('buscar-cerrar').addEventListener('click',cerrar);
   res.addEventListener('click',function(e){if(e.target.closest('a'))cerrar()});
 }
+
+/* ---------- Notas rápidas de Pendientes (solo en este navegador) ---------- */
+(function(){
+  var ta=document.getElementById('notas-txt');if(!ta)return;
+  var est=document.getElementById('notas-estado'),K='dc-notas',t;
+  try{ta.value=localStorage.getItem(K)||''}catch(e){if(est)est.textContent='Este navegador no permite guardar notas.'}
+  ta.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){try{localStorage.setItem(K,ta.value);if(est)est.textContent='Guardado en este navegador.'}catch(e){if(est)est.textContent='No se pudo guardar.'}},400)});
+})();
 })();

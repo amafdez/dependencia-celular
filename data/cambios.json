@@ -1,6 +1,17 @@
 [
   {
     "fecha": "2026-12-02",
+    "titulo": "Marco teórico, metodología y pendientes",
+    "cambios": [
+      "Marco teórico migrado desde la página BASE: una página por constructo con definición, lectura, argumentos, conceptos, relaciones, citas clave y fuentes pilares.",
+      "24 páginas de concepto con sus fuentes y los argumentos donde aparecen. Los términos de los argumentos enlazan a su concepto.",
+      "Mapa interactivo con enlaces a cada constructo, concepto y fuente, y la página El vacío.",
+      "Metodología: contexto elegido, nueve contextos posibles con su comparación, diez métodos, plan mínimo, aspectos éticos y lo pendiente.",
+      "Pendientes como planificador: tareas filtrables por estado y área, línea de tiempo y notas rápidas."
+    ]
+  },
+  {
+    "fecha": "2026-12-02",
     "titulo": "Fuentes y citas verificadas",
     "cambios": [
       "Todas las citas tienen página. Flayelle et al. (2023), Mostyn Sullivan y George (2023) y Anderson y Wood (2021) se paginaron contando desde la primera página del PDF.",

@@ -8,7 +8,8 @@
    "demetrovics-2025",
    "mostyn-sullivan-george-2023"
   ],
-  "fuentes_texto": "Mostyn Sullivan y George (2023); Demetrovics et al. (2025)"
+  "fuentes_texto": "Mostyn Sullivan y George (2023); Demetrovics et al. (2025)",
+  "tipo": "constructo"
  },
  {
   "id": "perdida-de-control",
@@ -18,7 +19,8 @@
   "fuentes": [
    "vanden-abeele-2021"
   ],
-  "fuentes_texto": "Vanden Abeele (2021)"
+  "fuentes_texto": "Vanden Abeele (2021)",
+  "tipo": "constructo"
  },
  {
   "id": "deterioro-funcional",
@@ -29,7 +31,8 @@
    "brand-2022",
    "vanden-abeele-2021"
   ],
-  "fuentes_texto": "Brand et al. (2022); Vanden Abeele (2021)"
+  "fuentes_texto": "Brand et al. (2022); Vanden Abeele (2021)",
+  "tipo": "constructo"
  },
  {
   "id": "heterogeneidad-de-uso",
@@ -39,7 +42,8 @@
   "fuentes": [
    "billieux-2015"
   ],
-  "fuentes_texto": "Billieux et al. (2015)"
+  "fuentes_texto": "Billieux et al. (2015)",
+  "tipo": "constructo"
  },
  {
   "id": "aplicaciones",
@@ -50,7 +54,8 @@
    "panova-carbonell-2018",
    "demetrovics-2025"
   ],
-  "fuentes_texto": "Demetrovics et al. (2025); Panova y Carbonell (2018)"
+  "fuentes_texto": "Demetrovics et al. (2025); Panova y Carbonell (2018)",
+  "tipo": "constructo"
  },
  {
   "id": "economia-de-la-atencion",
@@ -61,7 +66,8 @@
    "monge-roffarello-2023",
    "vanden-abeele-2021"
   ],
-  "fuentes_texto": "Monge Roffarello et al. (2023); Vanden Abeele (2021)"
+  "fuentes_texto": "Monge Roffarello et al. (2023); Vanden Abeele (2021)",
+  "tipo": "constructo"
  },
  {
   "id": "patrones-de-captura-de-atencion",
@@ -71,7 +77,8 @@
   "fuentes": [
    "monge-roffarello-2023"
   ],
-  "fuentes_texto": "Monge Roffarello et al. (2023)"
+  "fuentes_texto": "Monge Roffarello et al. (2023)",
+  "tipo": "constructo"
  },
  {
   "id": "recompensa-variable",
@@ -82,7 +89,8 @@
    "flayelle-2023",
    "monge-roffarello-2023"
   ],
-  "fuentes_texto": "Flayelle et al. (2023); Monge Roffarello et al. (2023)"
+  "fuentes_texto": "Flayelle et al. (2023); Monge Roffarello et al. (2023)",
+  "tipo": "constructo"
  },
  {
   "id": "senales-de-detencion",
@@ -93,7 +101,8 @@
    "monge-roffarello-2023",
    "anderson-wood-2020"
   ],
-  "fuentes_texto": "Anderson y Wood (2021); Monge Roffarello et al. (2023)"
+  "fuentes_texto": "Anderson y Wood (2021); Monge Roffarello et al. (2023)",
+  "tipo": "constructo"
  },
  {
   "id": "fomo",
@@ -104,7 +113,8 @@
    "flayelle-2023",
    "zhang-2023"
   ],
-  "fuentes_texto": "Zhang et al. (2023); Flayelle et al. (2023)"
+  "fuentes_texto": "Zhang et al. (2023); Flayelle et al. (2023)",
+  "tipo": "constructo"
  },
  {
   "id": "automaticidad",
@@ -114,7 +124,8 @@
   "fuentes": [
    "anderson-wood-2020"
   ],
-  "fuentes_texto": "Anderson y Wood (2021)"
+  "fuentes_texto": "Anderson y Wood (2021)",
+  "tipo": "constructo"
  },
  {
   "id": "inconsciente",
@@ -125,7 +136,8 @@
    "koban-2026",
    "heitmayer-lahlou-2021"
   ],
-  "fuentes_texto": "Koban (2026); Heitmayer y Lahlou (2021)"
+  "fuentes_texto": "Koban (2026); Heitmayer y Lahlou (2021)",
+  "tipo": "constructo"
  },
  {
   "id": "senales-de-contexto",
@@ -135,7 +147,8 @@
   "fuentes": [
    "anderson-wood-2020"
   ],
-  "fuentes_texto": "Anderson y Wood (2021)"
+  "fuentes_texto": "Anderson y Wood (2021)",
+  "tipo": "constructo"
  },
  {
   "id": "interrupcion-interna",
@@ -145,7 +158,8 @@
   "fuentes": [
    "heitmayer-lahlou-2021"
   ],
-  "fuentes_texto": "Heitmayer y Lahlou (2021)"
+  "fuentes_texto": "Heitmayer y Lahlou (2021)",
+  "tipo": "constructo"
  },
  {
   "id": "compulsion",
@@ -155,7 +169,8 @@
   "fuentes": [
    "koban-2026"
   ],
-  "fuentes_texto": "Koban (2026)"
+  "fuentes_texto": "Koban (2026)",
+  "tipo": "constructo"
  },
  {
   "id": "friccion",
@@ -166,7 +181,8 @@
    "koban-2026",
    "anderson-wood-2020"
   ],
-  "fuentes_texto": "Anderson y Wood (2021); Koban (2026)"
+  "fuentes_texto": "Anderson y Wood (2021); Koban (2026)",
+  "tipo": "constructo"
  },
  {
   "id": "proposito",
@@ -176,7 +192,8 @@
   "fuentes": [
    "mostyn-sullivan-george-2023"
   ],
-  "fuentes_texto": "Mostyn Sullivan y George (2023)"
+  "fuentes_texto": "Mostyn Sullivan y George (2023)",
+  "tipo": "constructo"
  },
  {
   "id": "uso-no-intencional",
@@ -186,7 +203,8 @@
   "fuentes": [
    "guo-2025"
   ],
-  "fuentes_texto": "Guo et al. (2025)"
+  "fuentes_texto": "Guo et al. (2025)",
+  "tipo": "constructo"
  },
  {
   "id": "desviacion",
@@ -196,7 +214,8 @@
   "fuentes": [
    "guo-2025"
   ],
-  "fuentes_texto": "Guo et al. (2025)"
+  "fuentes_texto": "Guo et al. (2025)",
+  "tipo": "constructo"
  },
  {
   "id": "arrepentimiento",
@@ -206,7 +225,8 @@
   "fuentes": [
    "guo-2025"
   ],
-  "fuentes_texto": "Guo et al. (2025)"
+  "fuentes_texto": "Guo et al. (2025)",
+  "tipo": "constructo"
  },
  {
   "id": "uso-compensatorio",
@@ -216,7 +236,8 @@
   "fuentes": [
    "mostyn-sullivan-george-2023"
   ],
-  "fuentes_texto": "Mostyn Sullivan y George (2023), citando a Kardefelt-Winther (2014)"
+  "fuentes_texto": "Mostyn Sullivan y George (2023), citando a Kardefelt-Winther (2014)",
+  "tipo": "constructo"
  },
  {
   "id": "bienestar-digital",
@@ -226,6 +247,33 @@
   "fuentes": [
    "vanden-abeele-2021"
   ],
-  "fuentes_texto": "Vanden Abeele (2021)"
+  "fuentes_texto": "Vanden Abeele (2021)",
+  "tipo": "constructo"
+ },
+ {
+  "id": "tiempo-en-pantalla",
+  "nombre": "Tiempo en pantalla",
+  "constructo": null,
+  "tipo": "general",
+  "definicion": "Minutos de pantalla al día. Es la medida más usada y la que menos dice: no distingue cuántas veces se toma el teléfono ni con qué propósito. En Dekker et al. (2025), participantes con más de cinco horas diarias no reportaban problemas sustanciales, y recortar el tiempo en pantalla sacrifica también lo que el uso tiene de valioso (Vanden Abeele, 2021).",
+  "fuentes": [
+   "dekker-2025",
+   "vanden-abeele-2021"
+  ],
+  "fuentes_texto": "Dekker et al. (2025); Vanden Abeele (2021)",
+  "nota": "Se cruza con C1 y C2: es lo que las plataformas optimizan y lo que no define el uso problemático."
+ },
+ {
+  "id": "desbloqueo",
+  "nombre": "Desbloqueo",
+  "constructo": null,
+  "tipo": "general",
+  "definicion": "Iniciar una sesión: desbloquear, hacer una serie de actividades y volver a bloquear (Dekker et al., 2025). Mide la frecuencia del gesto, que es lo que el hábito repite y lo que el contexto no cambia: cerca de un desbloqueo cada cinco minutos, en cualquier lugar (Heitmayer y Lahlou, 2021). Es la unidad de observación del proyecto.",
+  "fuentes": [
+   "dekker-2025",
+   "heitmayer-lahlou-2021"
+  ],
+  "fuentes_texto": "Dekker et al. (2025); Heitmayer y Lahlou (2021)",
+  "nota": "Se cruza con C3 y C4: es donde aparece el hábito y donde se decide, o no, el propósito."
  }
 ]

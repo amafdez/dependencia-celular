@@ -1,0 +1,287 @@
+[
+ {
+  "id": "c1",
+  "slug": "c1-uso-problematico",
+  "nombre": "Uso problemático",
+  "vector": "Sistémico",
+  "estado": "vigente",
+  "actualizado": "2026-11-18",
+  "definicion": "Patrón de uso del smartphone marcado por pérdida de control y deterioro funcional en la vida diaria, que no alcanza la severidad de una adicción. Se entiende como un continuo, no como un diagnóstico, y depende de qué aplicaciones se usan, con qué propósito y en qué contexto.",
+  "definicion_fuente": "Definición del proyecto, construida desde Panova y Carbonell (2018), Billieux et al. (2015), Demetrovics et al. (2025) y Vanden Abeele (2021).",
+  "pilares": [
+   "panova-carbonell-2018",
+   "billieux-2015",
+   "brand-2022",
+   "demetrovics-2025"
+  ],
+  "apoyo_web": null,
+  "analisis": [
+   "Este constructo es el marco del proyecto: le pone nombre al fenómeno y fija el límite de lo que se puede afirmar. La lectura conjunta de las cuatro fuentes pilares es clara. Las conductas existen y dejan consecuencias, pero no tienen ni la severidad ni el respaldo que exige la categoría clínica.",
+   "Eso no le quita peso al problema, lo reubica. Deja de ser una enfermedad de algunas personas y pasa a ser una experiencia frecuente de pérdida de control y deterioro funcional, que se mueve en un continuo. Para el diseño es una ventaja: no se interviene a pacientes, se interviene una relación cotidiana con un objeto.",
+   "La segunda consecuencia es metodológica. Si el problema depende de la aplicación, del propósito y del contexto, el tiempo en pantalla no sirve como medida. Una persona puede desbloquear mucho sin que eso sea un problema, y otra puede sentir que perdió el control con menos uso."
+  ],
+  "conceptos": [
+   "uso-problematico",
+   "perdida-de-control",
+   "deterioro-funcional",
+   "heterogeneidad-de-uso",
+   "aplicaciones"
+  ],
+  "argumentos": [
+   {
+    "titulo": "El término es uso problemático, no adicción",
+    "texto": "Las fuentes pilares de este constructo se hacen la misma pregunta, si el uso del teléfono es una adicción, y llegan a la misma respuesta: la evidencia no alcanza. Se apoya casi solo en autorreporte, y faltan pruebas conductuales y neurobiológicas de <span class=\"t\">pérdida de control</span>, tolerancia y abstinencia. Brand et al. fijan qué se necesita para llamar trastorno a una conducta (relevancia clínica, base teórica y evidencia empírica), y Demetrovics et al. recomiendan reemplazar adicción por <span class=\"t\">uso problemático</span>. Lo que define ese uso no es la cantidad sino la <span class=\"t\">pérdida de control</span> y el <span class=\"t\">deterioro funcional</span>, los dos medidos en grado. Por eso el <span class=\"t\">TeP</span> no sirve para distinguirlo: en Dekker et al., participantes con más de cinco horas diarias de pantalla y 86 desbloqueos al día no reportaban problemas sustanciales.",
+    "fuentes": "Panova & Carbonell (2018); Billieux et al. (2015); Brand et al. (2022); Demetrovics et al. (2025). Complementarias: Dekker et al. (2025); Vanden Abeele (2021)",
+    "aporte": null
+   },
+   {
+    "titulo": "No hay un solo uso problemático, y está en las aplicaciones",
+    "texto": "La dependencia no es del aparato sino de las <span class=\"t\">aplicaciones</span> a las que da acceso y de lo que la persona busca en ellas: actividades, propósitos y gratificaciones. Por eso la <span class=\"t\">heterogeneidad de uso</span> es la regla: síntomas parecidos pueden venir de procesos distintos, como la búsqueda de reafirmación, la impulsividad o la búsqueda de estimulación. Una misma estrategia no sirve para todas: la desvinculación reflexiva ayuda a quien chequea por hábito y aumenta el estrés de quien lo hace por <span class=\"t\">compulsión</span>. Diseñar para el teléfono en general supone una usuaria que no existe, y por eso el proyecto acota usuaria, contexto y propósito.",
+    "fuentes": "Demetrovics et al. (2025); Panova & Carbonell (2018); Billieux et al. (2015). Complementarias: Koban (2026); Mostyn Sullivan & George (2023)",
+    "aporte": null
+   },
+   {
+    "titulo": "Es inconsciente: quien lo vive no lo reconoce como problema",
+    "texto": "Los participantes de Heitmayer y Lahlou no recordaban haber tomado el teléfono y se sorprendían al verse en video: el gesto es <span class=\"t\">inconsciente</span>. En Dekker et al., pese a la frecuencia alta de <span class=\"t\">desbloqueos</span>, el bienestar digital reportado no era bajo, porque la integración del teléfono a la vida diaria cambió lo que se percibe como normal. Hay dos consecuencias para el proyecto: la usuaria no va a pedir una solución para algo que no percibe como problema, y preguntarle directamente por su uso no basta para conocerlo.",
+    "fuentes": "Heitmayer & Lahlou (2021); Dekker et al. (2025). Complementarias: Koban (2026); Vanden Abeele (2021)",
+    "aporte": null
+   }
+  ],
+  "citas": [
+   "panova-carbonell-2018-01",
+   "panova-carbonell-2018-02",
+   "billieux-2015-01",
+   "brand-2022-01",
+   "demetrovics-2025-01",
+   "vanden-abeele-2021-01"
+  ],
+  "relaciones": {
+   "c2": {
+    "verbo": "es amplificado por",
+    "texto": "El diseño es el factor externo que empuja el uso hacia lo problemático. Flayelle et al. (2023) plantean que las características de diseño influyen en la capacidad de las personas para controlar cómo usan las aplicaciones. Chen et al. (2023) encuentran que los diseños persuasivos contribuyen al uso problemático."
+   },
+   "c3": {
+    "verbo": "vuelve a gatillar",
+    "texto": "Aquí se cierra el círculo vicioso. El arrepentimiento que deja el uso sin propósito (Guo et al., 2025) y el malestar del que se intentaba escapar son estados que funcionan como señales del hábito (Anderson & Wood, 2021), y el uso compensatorio es el propósito más ligado al uso problemático (Mostyn Sullivan & George, 2023). En la otra dirección, el hábito es la puerta de entrada: Koban (2026) aclara que no es disfuncional en sí, se vuelve problema cuando persiste aunque sus costos superen los beneficios."
+   },
+   "c4": {
+    "verbo": "se explica por",
+    "texto": "El propósito es lo que distingue un uso problemático de uno que no lo es. Panova y Carbonell (2018) piden analizar motivaciones y gratificaciones, y Mostyn Sullivan y George (2023) muestran que el uso compensatorio es el más asociado al uso problemático."
+   }
+  }
+ },
+ {
+  "id": "c2",
+  "slug": "c2-mecanismos-adictivos",
+  "nombre": "Mecanismos adictivos",
+  "vector": "Tecnológico",
+  "estado": "vigente",
+  "actualizado": "2026-11-18",
+  "definicion": "Características de diseño de aplicaciones y plataformas que explotan vulnerabilidades psicológicas para maximizar la frecuencia y la duración del uso, debilitando el control de la persona sobre cómo y cuánto usa.",
+  "definicion_fuente": "Definición del proyecto, construida desde Monge Roffarello et al. (2023) y Flayelle et al. (2023).",
+  "pilares": [
+   "flayelle-2023",
+   "monge-roffarello-2023",
+   "chen-2023",
+   "zhang-2023"
+  ],
+  "apoyo_web": "deceptive-design",
+  "analisis": [
+   "Este constructo sostiene la mitad externa del problema. La captura de atención no es un accidente ni una debilidad personal: es el resultado esperado de un modelo de negocio que convierte la atención en moneda. Tres fuentes de áreas distintas coinciden en eso, y el catálogo de patrones engañosos muestra que ya es materia de regulación.",
+   "Lo más útil para el proyecto es entender cómo operan, no solo listarlos. Flayelle et al. muestran que trabajan sobre el aprendizaje: recompensas impredecibles, señales personalizadas y metas que se mueven. Monge Roffarello et al. agregan que automatizan la experiencia para que la persona no tenga que decidir. El resultado es que el mecanismo deja de estar solo en la pantalla y queda instalado como hábito.",
+   "Hay un matiz importante. Un mismo patrón puede ser útil o dañino según el contexto y el estado de la persona, y por eso los propios autores proponen pasar del nunca hagas X al ten cuidado con X. Para el proyecto esto abre una puerta: lo que vuelve pegajoso al teléfono es lo mismo que una alternativa necesita para competir con él."
+  ],
+  "conceptos": [
+   "economia-de-la-atencion",
+   "patrones-de-captura-de-atencion",
+   "recompensa-variable",
+   "senales-de-detencion",
+   "fomo"
+  ],
+  "argumentos": [
+   {
+    "titulo": "La captura de atención es por diseño, y en universitarios contribuye al uso problemático",
+    "texto": "En la <span class=\"t\">economía de la atención</span>, las plataformas se diseñan para retener a la persona el mayor tiempo posible y para fabricar hábitos de chequeo que la hagan volver. No es un efecto secundario: los <span class=\"t\">patrones de captura de atención</span> son recurrentes, están catalogados y algunos ya tienen regulación asociada. Con universitarios de 18 a 26 años, Chen et al. encontraron que el 25% reportaba múltiples conductas de uso problemático, con 5,6 horas diarias de pantalla en promedio, y que los propios entrevistados reconocían los diseños persuasivos en sus aplicaciones como causa de más <span class=\"t\">TeP</span>, más chequeo y más distracción.",
+    "fuentes": "Monge Roffarello et al. (2023); Flayelle et al. (2023); Chen et al. (2023). Apoyo: Deceptive Patterns (s.f.). Complementarias: Vanden Abeele (2021); Guo et al. (2025)",
+    "aporte": null
+   },
+   {
+    "titulo": "Opera sobre el aprendizaje, elimina las decisiones y fabrica el FoMO",
+    "texto": "La <span class=\"t\">recompensa variable</span> de likes y notificaciones y las señales personalizadas activan procesos conocidos de refuerzo, que el diseño ajusta por ensayo y error a gran escala. Al mismo tiempo, quitar las <span class=\"t\">señales de detención</span> automatiza la experiencia: nunca hay un momento para parar, y la persona deja de tener que decidir si sigue. El contenido que desaparece y las tendencias agregan un motivo para volver: el metaanálisis de 85 estudios encuentra una correlación alta entre <span class=\"t\">FoMO</span> y uso problemático, sin diferencias significativas por edad, género ni cultura.",
+    "fuentes": "Flayelle et al. (2023); Monge Roffarello et al. (2023); Zhang et al. (2023). Complementaria: Anderson & Wood (2021)",
+    "aporte": null
+   },
+   {
+    "titulo": "El mecanismo ya no necesita la señal externa",
+    "texto": "Las notificaciones gatillaron solo el 11% de las interacciones observadas, y apagarlas durante una semana no cambió ni la frecuencia de chequeo ni el <span class=\"t\">TeP</span>. El diseño ya hizo su trabajo: el mecanismo quedó internalizado como hábito y sigue funcionando aunque la plataforma se calle.",
+    "fuentes": "Complementarias: Heitmayer & Lahlou (2021); Dekker et al. (2025)",
+    "aporte": null
+   }
+  ],
+  "citas": [
+   "monge-roffarello-2023-01",
+   "flayelle-2023-01",
+   "chen-2023-01",
+   "zhang-2023-01",
+   "vanden-abeele-2021-02",
+   "guo-2025-01"
+  ],
+  "relaciones": {
+   "c1": {
+    "verbo": "amplifica",
+    "texto": "Los mecanismos empujan hacia la pérdida de control, que es el criterio central del uso problemático. Flayelle et al. (2023) hablan de uso descontrolado y quizás adictivo, con el cuidado de no afirmar más de lo que la evidencia permite."
+   },
+   "c3": {
+    "verbo": "fabrica y gatilla",
+    "texto": "El diseño entrega las recompensas que forman el hábito y las señales que lo activan. Anderson y Wood (2021) explican que el éxito financiero de las plataformas depende de los hábitos diarios que crean. Guo et al. (2025) lo dicen de forma directa: las plataformas buscan fabricar hábitos rutinarios de chequeo."
+   },
+   "c4": {
+    "verbo": "desvía y explota",
+    "texto": "Uno de los criterios de los patrones de captura es que la persona pierde de vista sus objetivos (Monge Roffarello et al., 2023). Guo et al. (2025) lo miden: más del 60% de las veces en que el propósito era comunicarse, la actividad terminó siendo otra. Flayelle et al. (2023) advierten que si los propósitos son vulnerabilidades, el diseño puede volverse explotador."
+   }
+  }
+ },
+ {
+  "id": "c3",
+  "slug": "c3-habito-de-chequeo",
+  "nombre": "Hábito de chequeo",
+  "vector": "Humano",
+  "estado": "vigente",
+  "actualizado": "2026-11-18",
+  "definicion": "Conducta aprendida de iniciar una sesión en el teléfono, que se activa de forma automática ante señales del contexto, con poca conciencia y con poca participación de la intención. La unidad observable es el desbloqueo.",
+  "definicion_fuente": "Definición del proyecto, construida desde Anderson y Wood (2021), Koban (2026) y Dekker et al. (2025).",
+  "pilares": [
+   "anderson-wood-2020",
+   "heitmayer-lahlou-2021",
+   "koban-2026",
+   "dekker-2025"
+  ],
+  "apoyo_web": null,
+  "analisis": [
+   "Este constructo es el centro del proyecto, porque es donde se quiere intervenir. Las fuentes cambian la pregunta habitual. El problema no es que el teléfono interrumpa a la persona: es que la persona se interrumpe sola, cada pocos minutos, sin notarlo y sin estar contenta cuando lo descubre.",
+   "El hábito no es un defecto. Es un mecanismo eficiente de la mente que ahorra esfuerzo. Por eso mismo no responde a la intención ni a la información: una vez formado, se dispara con la señal y sigue aunque la recompensa baje. Eso explica por qué fallan las soluciones que apelan a la voluntad o que quitan un estímulo externo.",
+   "Lo que sí funciona según la literatura es actuar sobre el contexto: agregar fricción, cambiar las señales y construir un hábito que reemplace al anterior. Esa es la base teórica de desentrenar. La advertencia de Koban es que esto aplica al chequeo habitual; para la compulsión, cortar el acceso puede aumentar el estrés y provocar una recaída compensatoria."
+  ],
+  "conceptos": [
+   "automaticidad",
+   "inconsciente",
+   "senales-de-contexto",
+   "interrupcion-interna",
+   "compulsion",
+   "friccion"
+  ],
+  "argumentos": [
+   {
+    "titulo": "La interrupción es interna y no responde a la intención",
+    "texto": "Solo cerca del 11% de las interacciones observadas partió de una notificación percibida, y uno de cada seis usos fue una mirada de unos cinco segundos a la pantalla bloqueada. La <span class=\"t\">interrupción interna</span> es la regla: las personas creen que el teléfono las interrumpe, pero se interrumpen solas, con el aparato en silencio. Es la otra cara de que el mecanismo ya no necesite la señal externa (C2): una vez formado el hábito, la <span class=\"t\">automaticidad</span> reemplaza a la intención, y a mayor fuerza del hábito menos predice la intención lo que la persona hace. Por eso aparece la dependencia como experiencia cotidiana: la usuaria sigue desbloqueando aunque quiera reducir su uso.",
+    "fuentes": "Heitmayer & Lahlou (2021); Anderson & Wood (2021); Koban (2026). Complementaria: Dekker et al. (2025)",
+    "aporte": null
+   },
+   {
+    "titulo": "Los estados emocionales funcionan como señales",
+    "texto": "El aburrimiento fue el mayor predictor de uso del teléfono en un estudio citado por Anderson y Wood, y el estrés, la ansiedad y no saber cómo resolver una tarea también operan como <span class=\"t\">señales de contexto</span>, sobre todo en las personas más habituales. Aquí el hábito se engancha con el círculo vicioso: el malestar no solo empuja a buscar alivio en el teléfono (<span class=\"t\">uso compensatorio</span>, C4), también activa el gesto sin que medie una decisión.",
+    "fuentes": "Anderson & Wood (2021). Complementarias: Mostyn Sullivan & George (2023); Guo et al. (2025)",
+    "aporte": null
+   },
+   {
+    "titulo": "El contexto no cambia la frecuencia, y el cambio no pasa por la voluntad",
+    "texto": "El lugar, la actividad y estar acompañada cambian cuánto dura cada uso, pero no cada cuánto se toma el teléfono: los intervalos se mantienen estables, con un <span class=\"t\">desbloqueo</span> cada cinco minutos aproximadamente. El gesto viaja con la persona, y por eso tampoco basta con quitar un estímulo: una semana sin notificaciones no cambió la frecuencia de desbloqueo ni el <span class=\"t\">TeP</span>, y apoyarse en la fuerza de voluntad es exigente y poco sostenible. Lo que tiene respaldo es actuar dentro del gesto: introducir <span class=\"t\">fricción</span>, romper la continuidad del contexto y construir un hábito que reemplace al anterior. Es la base de desentrenar, con la advertencia de que ayuda al chequeo habitual y puede perjudicar a la <span class=\"t\">compulsión</span>.",
+    "fuentes": "Heitmayer & Lahlou (2021); Dekker et al. (2025); Koban (2026). Complementaria: Flayelle et al. (2023)",
+    "aporte": "Tienes observación documentada propia en cine, teatro y reuniones familiares y sociales: contextos donde revisar el teléfono no está bien visto y donde igual ocurre. Formalizada como antecedente, sería evidencia local de que el contexto no detiene la frecuencia."
+   }
+  ],
+  "citas": [
+   "anderson-wood-2020-01",
+   "dekker-2025-01",
+   "heitmayer-lahlou-2021-01",
+   "koban-2026-01",
+   "dekker-2025-02",
+   "koban-2026-02"
+  ],
+  "relaciones": {
+   "c1": {
+    "verbo": "puede derivar en",
+    "texto": "El hábito no es el problema por sí mismo. Anderson y Wood (2021) aclaran que el uso habitual no es necesariamente problemático, y Koban (2026) que no es inherentemente disfuncional. Es la puerta de entrada: se vuelve problema cuando interrumpe tareas, cuando va contra las metas de la persona o cuando pasa a ser compulsivo."
+   },
+   "c2": {
+    "verbo": "es fabricado por",
+    "texto": "El hábito se forma con las recompensas inmediatas e impredecibles del diseño y se activa con sus señales. Chen et al. (2023) muestran que las propias usuarias perciben que los diseños persuasivos refuerzan su hábito de chequeo."
+   },
+   "c4": {
+    "verbo": "desplaza a",
+    "texto": "A mayor fuerza del hábito, menos predice la intención lo que la persona hace (Anderson & Wood, 2021). Por eso el uso auto-iniciado tiende a buscar distracción, mientras que el que responde a una notificación tiene un propósito más claro y dura menos (Heitmayer & Lahlou, 2021)."
+   }
+  }
+ },
+ {
+  "id": "c4",
+  "slug": "c4-intencionalidad-de-uso",
+  "nombre": "Intencionalidad de uso",
+  "vector": "Humano",
+  "estado": "vigente",
+  "actualizado": "2026-11-18",
+  "definicion": "El propósito con que se desbloquea y se usa el teléfono, y el grado en que lo que efectivamente se hace coincide con ese propósito. Un uso es intencional cuando parte de un objetivo y se mantiene en él.",
+  "definicion_fuente": "Definición del proyecto, construida desde Mostyn Sullivan y George (2023), Guo et al. (2025) y Vanden Abeele (2021).",
+  "pilares": [
+   "guo-2025",
+   "mostyn-sullivan-george-2023",
+   "vanden-abeele-2021"
+  ],
+  "apoyo_web": null,
+  "analisis": [
+   "Este constructo es el criterio de evaluación del proyecto. Permite decir cuándo un uso está bien y cuándo no sin contar minutos. El mismo acto de abrir Instagram deja una sensación distinta si se hizo para hablar con alguien o si se hizo sin saber por qué.",
+   "Las fuentes muestran dos formas de falla. La primera es entrar sin propósito, por hábito o para evitar algo. La segunda es entrar con propósito y perderlo en el camino, porque la interfaz mezcla lo que se buscaba con contenido recomendado. Las dos terminan en arrepentimiento, que es la señal subjetiva de que el uso no tuvo sentido.",
+   "Aquí aparece la pista más concreta para el diseño. Si detrás del desbloqueo sin propósito hay una necesidad real, como aliviar una emoción o pasar el rato, la alternativa no puede solo bloquear el gesto: tiene que ofrecer otra forma de responder a esa necesidad."
+  ],
+  "conceptos": [
+   "proposito",
+   "uso-no-intencional",
+   "desviacion",
+   "arrepentimiento",
+   "uso-compensatorio",
+   "bienestar-digital"
+  ],
+  "argumentos": [
+   {
+    "titulo": "Sin propósito o con el propósito perdido: las dos formas del arrepentimiento",
+    "texto": "El <span class=\"t\">arrepentimiento</span> fue significativamente mayor cuando la persona abrió una app sin objetivo que con cualquier otro propósito, y menor al comunicarse o al hacer algo productivo. Ese <span class=\"t\">uso no intencional</span> se caracteriza por conducta habitual o refleja: las participantes lo describen como abrir por costumbre, sin saber por qué. La segunda forma es entrar con propósito y perderlo: en las sesiones que partieron para comunicarse, solo el 37,3% de las capturas correspondió a comunicación. La <span class=\"t\">desviación</span> no es un descuido de la usuaria, es el resultado de interfaces que mezclan lo que se buscaba con lo que retiene.",
+    "fuentes": "Guo et al. (2025). Complementarias: Anderson & Wood (2021); Monge Roffarello et al. (2023)",
+    "aporte": null
+   },
+   {
+    "titulo": "La meta es el equilibrio, y pasa por ofrecer otra vía",
+    "texto": "Restringir el <span class=\"t\">TeP</span> sacrifica también lo positivo, y las intervenciones de abstinencia suelen ser inefectivas. El <span class=\"t\">bienestar digital</span> es un equilibrio, no una reducción: el proyecto no busca que la usuaria use menos el teléfono, busca que lo use cuando quiere usarlo. Para eso hay que mirar el <span class=\"t\">propósito</span>: si se sabe qué necesidad busca satisfacer la usuaria, se puede diseñar otro medio para satisfacerla. Es la respuesta directa al primer argumento y el puente entre la investigación y el objeto.",
+    "fuentes": "Vanden Abeele (2021); Mostyn Sullivan & George (2023). Complementarias: Guo et al. (2025); Dekker et al. (2025)",
+    "aporte": null
+   },
+   {
+    "titulo": "El uso compensatorio es el propósito más ligado al uso problemático",
+    "texto": "Los 16 estudios que midieron regulación del ánimo encontraron asociación positiva con uso problemático, y 10 de 11 en el caso de pasar el tiempo; buscar información casi no se asocia. El <span class=\"t\">uso compensatorio</span> es la bisagra del círculo vicioso: se usa el teléfono para escapar del malestar y el uso sin sentido deja más malestar. En una usuaria que estudia sola, la frustración con la tarea es exactamente ese malestar, y la revisión de Mostyn Sullivan y George reporta que la mayoría de los estudios encuentra más uso problemático en mujeres.",
+    "fuentes": "Mostyn Sullivan & George (2023). Complementarias: Billieux et al. (2015); Flayelle et al. (2023); Anderson & Wood (2021)",
+    "aporte": null
+   }
+  ],
+  "citas": [
+   "guo-2025-02",
+   "guo-2025-03",
+   "mostyn-sullivan-george-2023-01",
+   "mostyn-sullivan-george-2023-02",
+   "vanden-abeele-2021-03",
+   "mostyn-sullivan-george-2023-03"
+  ],
+  "relaciones": {
+   "c1": {
+    "verbo": "explica a",
+    "texto": "El propósito es la vía final hacia la conducta. Explica por qué dos personas con el mismo nivel de uso tienen experiencias distintas, que es lo que Panova y Carbonell (2018) pedían estudiar. La pérdida de control y el arrepentimiento son la cara subjetiva del uso problemático."
+   },
+   "c2": {
+    "verbo": "es desviada por",
+    "texto": "El diseño mezcla funciones para que la persona derive desde lo que buscaba hacia contenido recomendado (Guo et al., 2025). Los patrones de captura se definen justamente por hacer perder de vista los objetivos y dejar arrepentimiento (Monge Roffarello et al., 2023)."
+   },
+   "c3": {
+    "verbo": "es desplazada por",
+    "texto": "Cuando el hábito es fuerte, la intención deja de guiar la conducta (Anderson & Wood, 2021). A la inversa, cuando se interrumpe la automaticidad el uso se percibe más intencional: es lo que ocurrió al apagar las notificaciones en Dekker et al. (2025)."
+   }
+  }
+ }
+]
