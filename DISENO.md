@@ -48,3 +48,4 @@ Destacados, definiciones, citas y notas usan la misma regla a la izquierda (`--r
 - **Ver más:** enlace pequeño al final de la sección, en vez de botones "Abrir...".
 - **Palabras clave:** etiquetas desplegables (`[[clave:id|texto]]`) que muestran la definición.
 - **Imagen pendiente** (`[[imagen:concepto]]`): caja 3:2 que describe la imagen que va ahí.
+- **Gráficos de datos** (`[[grafico:id]]`, generados en `GRAFICOS` de build/build.js): la cifra destacada en acento, el contexto en gris con etiqueta directa, y la fuente en el pie. En pantallas anchas se van a la columna derecha, junto al texto que los explica. Solo se grafican cifras que ya están verificadas en el texto.
