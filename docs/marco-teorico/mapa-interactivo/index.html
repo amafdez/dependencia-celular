@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Los cuatro constructos forman un círculo vicioso. Selecciona un nodo para ver qué es, con qué se conecta y abrir su página.">
+<meta name="description" content="Los cuatro constructos forman un círculo vicioso. Selecciona un nodo para ver qué es y con qué se conecta.">
 <title>Mapa interactivo · Dependencia celular</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
 <link rel="stylesheet" href="../../assets/estilos.css">
@@ -23,16 +23,16 @@
 <div class="cuerpo">
 <nav class="migas" aria-label="Ruta"><ol><li><a href="../../">Inicio</a></li><li><a href="../../marco-teorico/">Marco teórico</a></li><li><a href="#contenido" aria-current="page">Mapa interactivo</a></li></ol></nav>
 <main id="contenido" tabindex="-1">
-<header class="cabecera"><p class="sello"><span class="estado"><time datetime="2026-11-18"><span class="sr">Actualizado el </span>18 nov 2026</time></span></p><p class="label">Marco teórico</p><h1>Mapa interactivo</h1><p class="resumen">Los cuatro constructos forman un círculo vicioso. Selecciona un nodo para ver qué es, con qué se conecta y abrir su página.</p></header>
+<header class="cabecera"><p class="sello"><span class="estado"><time datetime="2026-11-18"><span class="sr">Actualizado el </span>18 nov 2026</time></span></p><p class="label">Marco teórico</p><h1>Mapa interactivo</h1><p class="resumen">Los cuatro constructos forman un círculo vicioso. Selecciona un nodo para ver qué es y con qué se conecta.</p></header>
 <div class="principal"><div class="filtros-mapa" id="filters" role="group" aria-label="Mostrar u ocultar en el mapa">
 <button type="button" class="fbtn" data-t="k" aria-pressed="true">Conceptos</button>
 <button type="button" class="fbtn" data-t="a" aria-pressed="true">Fuentes</button>
 <button type="button" class="fbtn" data-t="u" aria-pressed="true">Usuaria y contexto</button>
 <button type="button" class="fbtn" id="reset">Limpiar selección</button>
 </div>
-<div class="mapwrap"><svg id="gmap" viewBox="0 0 1500 1040" role="group" aria-label="Mapa de constructos, conceptos, fuentes, usuaria y contexto"></svg></div>
+<div class="mapa-lienzo"><div class="mapwrap"><svg id="gmap" viewBox="0 0 1500 1040" role="group" aria-label="Mapa de constructos, conceptos, fuentes, usuaria y contexto"></svg></div>
+<div class="mapa-preview" id="detail" tabindex="-1" aria-live="polite"></div></div>
 <p class="meta solo-movil">En pantallas chicas el mapa se desplaza hacia el lado.</p>
-<div class="card" id="detail" tabindex="-1" aria-live="polite"></div>
 <div class="leyenda" aria-label="Leyenda">
 <span class="chip dk">Constructo</span><span class="chip">Concepto</span><span class="chip ley-a">Fuente</span><span class="chip ley-g">Concepto general</span><span class="chip ley-u">Usuaria y contexto</span><span class="chip pl">El vacío</span>
 </div>

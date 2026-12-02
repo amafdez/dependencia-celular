@@ -456,15 +456,15 @@ ${grupos.map((g) => `<h2 id="${g.id}">${esc(g.titulo)}</h2><dl class="glosario">
 <button type="button" class="fbtn" data-t="u" aria-pressed="true">Usuaria y contexto</button>
 <button type="button" class="fbtn" id="reset">Limpiar selección</button>
 </div>
-<div class="mapwrap"><svg id="gmap" viewBox="0 0 1500 1040" role="group" aria-label="Mapa de constructos, conceptos, fuentes, usuaria y contexto"></svg></div>
+<div class="mapa-lienzo"><div class="mapwrap"><svg id="gmap" viewBox="0 0 1500 1040" role="group" aria-label="Mapa de constructos, conceptos, fuentes, usuaria y contexto"></svg></div>
+<div class="mapa-preview" id="detail" tabindex="-1" aria-live="polite"></div></div>
 <p class="meta solo-movil">En pantallas chicas el mapa se desplaza hacia el lado.</p>
-<div class="card" id="detail" tabindex="-1" aria-live="polite"></div>
 <div class="leyenda" aria-label="Leyenda">
 <span class="chip dk">Constructo</span><span class="chip">Concepto</span><span class="chip ley-a">Fuente</span><span class="chip ley-g">Concepto general</span><span class="chip ley-u">Usuaria y contexto</span><span class="chip pl">El vacío</span>
 </div>
 <script>window.MAPA=${datos};window.RAIZ_MAPA=${JSON.stringify(raiz)};</script>
 <script defer src="${raiz}assets/mapa.js"></script>`;
-  escribir(url, pagina({ url, titulo: 'Mapa interactivo', label: 'Marco teórico', resumen: 'Los cuatro constructos forman un círculo vicioso. Selecciona un nodo para ver qué es, con qué se conecta y abrir su página.', estado: 'vigente', actualizado: '2026-11-18', cuerpo, rastro: [{ titulo: 'Marco teórico', url: 'marco-teorico/' }, { titulo: 'Mapa interactivo' }] }));
+  escribir(url, pagina({ url, titulo: 'Mapa interactivo', label: 'Marco teórico', resumen: 'Los cuatro constructos forman un círculo vicioso. Selecciona un nodo para ver qué es y con qué se conecta.', estado: 'vigente', actualizado: '2026-11-18', cuerpo, rastro: [{ titulo: 'Marco teórico', url: 'marco-teorico/' }, { titulo: 'Mapa interactivo' }] }));
   INDICE.push({ tipo: 'pagina', titulo: 'Mapa interactivo', ctx: 'Marco teórico', texto: 'Círculo vicioso: constructos, conceptos, fuentes, usuaria y contexto conectados.', url });
 }
 
