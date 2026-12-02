@@ -194,12 +194,19 @@ const GRAFICOS = {
       datos: `<p class="g-cifra"><strong>1 de 4</strong> universitarios con múltiples conductas de uso problemático, y <strong>5,6 h</strong> de pantalla al día</p>`,
       fuente: 'chen-2023', pie: 'Universitarios de 18 a 26 años.' };
   },
+  'notificaciones-apagadas': () => {
+    const fila = (y, et, v, max, on) => `<text x="0" y="${y - 6}" font-size="11" fill="${GT2}">${et}</text><rect x="0" y="${y}" width="${Math.max(4, 230 * v / max).toFixed(1)}" height="14" rx="4" fill="${on ? GA : GG}"/><text x="${Math.max(4, 230 * v / max) + 6}" y="${y + 11}" font-size="12" font-weight="700" fill="${GT}">${String(v).replace('.', ',')}</text>`;
+    const panel = (y0, tit, base, sin) => `<text x="0" y="${y0}" font-size="12" font-weight="700" fill="${GT}">${tit}</text>${fila(y0 + 22, 'Semana normal', base, Math.max(base, sin), false)}${fila(y0 + 56, 'Semana sin notificaciones', sin, Math.max(base, sin), true)}`;
+    return { svg: `<svg viewBox="0 -4 300 182" role="img" aria-label="Al apagar las notificaciones bajaron de 154 a 8,17 por día, pero los chequeos solo pasaron de 85,51 a 83,78 por día.">${panel(10, 'Notificaciones por día', 154, 8.17)}${panel(100, 'Chequeos por día', 85.51, 83.78)}</svg>`,
+      datos: `<p class="g-cifra"><strong>−95 %</strong> notificaciones, y los chequeos casi no cambian</p>`,
+      fuente: 'dekker-2025', pie: 'Grupo que apagó las notificaciones una semana. N = 205 adultos, Países Bajos, edad media 24,5; uso registrado en el teléfono. Cada panel tiene su propia escala.', enLinea: true };
+  },
 };
 function grafico(id, raiz) {
   const g = GRAFICOS[id];
   if (!g) throw new Error('Gráfico desconocido: ' + id);
   const x = g();
-  return `<figure class="grafico">${x.svg}${x.datos}<figcaption>${esc(x.pie)} Fuente: ${enlaceFuente(x.fuente, raiz, autorAnio(F[x.fuente]))}.</figcaption></figure>`;
+  return `<figure class="grafico${x.enLinea ? ' en-linea' : ''}">${x.svg}${x.datos}<figcaption>${esc(x.pie)} Fuente: ${enlaceFuente(x.fuente, raiz, autorAnio(F[x.fuente]))}.</figcaption></figure>`;
 }
 // ---------- navegación ----------
 function enlacesPlanos() {

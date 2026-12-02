@@ -22,6 +22,8 @@ En una observación en video en primera persona, el 89% de las interacciones con
 
 El lugar, la actividad y estar acompañada cambian cuánto dura cada uso, pero no cada cuánto se toma el teléfono: cerca de un desbloqueo cada cinco minutos, en cualquier lugar ([[fuente:heitmayer-lahlou-2021]]). Y apagar las notificaciones durante una semana no cambió ni la frecuencia de chequeo ni el tiempo en pantalla ([[fuente:dekker-2025]]).
 
+[[grafico:notificaciones-apagadas]]
+
 [[cita:dekker-2025-02]]
 
 ### En universitarios, el diseño empuja al uso problemático

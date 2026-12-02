@@ -473,6 +473,7 @@ a.autor:hover{color:var(--texto)}
 
 /* ---------- Gráficos de datos ---------- */
 .grafico{margin:var(--s5) 0;max-width:20rem}
+.grafico.en-linea{max-width:26rem;margin:var(--s6) 0}
 .grafico svg{display:block;width:100%;height:auto;margin-bottom:var(--s3)}
 .grafico .g-waffle{max-width:180px}
 .grafico .g-cifra{font:var(--w-texto) var(--t-ui)/var(--lh-ui) var(--font-ui)!important;color:var(--texto-2);margin:0 0 var(--s2)}
@@ -482,7 +483,7 @@ a.autor:hover{color:var(--texto)}
 .g-punto+.g-punto,.g-leyenda .g-punto:not(:first-child){margin-left:var(--s3)}
 .grafico figcaption{font:var(--w-texto) var(--t-ui-2)/var(--lh-ui) var(--font-ui);color:var(--texto-2);border-top:1px solid var(--borde);padding-top:var(--s2)}
 @media (min-width:1200px){
-  :is(.principal,.contenido)>.grafico{float:right;clear:right;width:17rem;margin:var(--s1) calc(-1 * (var(--ancho) - var(--medida))) var(--s5) var(--s6)}
+  :is(.principal,.contenido)>.grafico:not(.en-linea){float:right;clear:right;width:17rem;margin:var(--s1) calc(-1 * (var(--ancho) - var(--medida))) var(--s5) var(--s6)}
   .contenido>h2{clear:right}
 }
 
