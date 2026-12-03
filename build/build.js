@@ -269,6 +269,7 @@ function tablaContenidos(titulos) {
   return `<details class="toc" open><summary>En esta página</summary><nav aria-label="En esta página"><ol>${titulos.map((t) => `<li class="h${t.nivel}"><a href="#${t.id}">${esc(t.texto)}</a></li>`).join('')}</ol></nav></details>`;
 }
 
+const VERSION_ARCH = Object.fromEntries(['estilos.css', 'app.js', 'mapa.js'].map((f) => [f.split('.')[0].replace('estilos', 'css'), require('crypto').createHash('md5').update(fs.readFileSync(path.join(RAIZ, 'assets', f))).digest('hex').slice(0, 8)]));
 // ---------- layout ----------
 function pagina({ url, titulo, label, resumen, estado, actualizado, cuerpo, titulos = [], rastro, anterior, siguiente, descripcion, sinCabecera }) {
   const raiz = prefijo(url);
@@ -285,8 +286,8 @@ function pagina({ url, titulo, label, resumen, estado, actualizado, cuerpo, titu
 <meta name="description" content="${esc(descripcion || sinTags(resumen || '') || 'Proyecto de título Dependencia celular')}">
 <title>${esc(titulo)} · Dependencia celular</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
-<link rel="stylesheet" href="${raiz}assets/estilos.css">
-<script defer src="${raiz}assets/app.js"></script>
+<link rel="stylesheet" href="${raiz}assets/estilos.css?v=${VERSION_ARCH.css}">
+<script defer src="${raiz}assets/app.js?v=${VERSION_ARCH.app}"></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -384,48 +385,55 @@ const ESCENAS = {
   c4: 'Abre el teléfono con un propósito claro; una flecha marca el camino y el resto de las apps se desvanece.',
 };
 
-// Círculo vicioso: los nodos van sobre un anillo y las flechas siguen el anillo sin tocar los nodos.
+// Círculo vicioso: cajas sobre un anillo elíptico; las flechas siguen el anillo y se detienen antes de cada caja.
 // actual = id destacado (página de constructo) o null (figura completa).
 function circulo(actual = null) {
-  const C = { x: 500, y: 300 }, R = 230, r = 64, rc = 74, GAP = 22;
+  const C = { x: 500, y: 245 }, RX = 274, RY = 169;
   const A = '#7d075c', T = '#2b4052', G = '#c3ccd6', GT = '#8a9fb2', ROSA = '#f6eaf2';
-  const pos = (ang, rad = R) => [C.x + rad * Math.cos(ang * Math.PI / 180), C.y + rad * Math.sin(ang * Math.PI / 180)];
   const nodos = {
-    c3: { ang: -90, l: ['Hábito', 'de chequeo'], k: 'C3' },
-    c4: { ang: 0, l: ['Intencionalidad', 'de uso'], k: 'C4' },
-    c1: { ang: 90, l: ['Uso', 'problemático'], k: 'C1' },
-    m: { ang: 180, l: ['aburrimiento,', 'estrés, culpa'], k: 'Malestar' },
+    c3: { ang: -90, w: 188, h: 56, l: ['C3 Hábito', 'de chequeo'] },
+    c4: { ang: 0, w: 196, h: 56, l: ['C4 Intencionalidad', 'de uso'] },
+    c1: { ang: 90, w: 188, h: 56, l: ['C1 Uso', 'problemático'] },
+    m: { ang: 180, w: 196, h: actual ? 56 : 62, l: actual ? ['Malestar'] : ['Malestar'], sub: actual ? null : 'aburrimiento, estrés, culpa' },
+    c2: { w: 208, h: 58, l: ['C2 Mecanismos', 'adictivos'] },
   };
+  const pt = (ang, k = 1) => [C.x + RX * k * Math.cos(ang * Math.PI / 180), C.y + RY * k * Math.sin(ang * Math.PI / 180)];
+  for (const n of Object.values(nodos)) [n.x, n.y] = n.ang === undefined ? [C.x, C.y] : pt(n.ang);
+  const dentro = (n, x, y, m = 12) => Math.abs(x - n.x) < n.w / 2 + m && Math.abs(y - n.y) < n.h / 2 + m;
   const anillo = [['c3', 'c4', 'desplaza a'], ['c4', 'c1', 'deriva en'], ['c1', 'm', 'deja'], ['m', 'c3', 'vuelve a gatillar']];
   const rayos = [['c3', 'fabrica'], ['c4', 'desvía'], ['c1', 'amplifica'], ['m', 'refuerza']];
   const toca = (a, b) => !actual || a === actual || b === actual || (actual === 'c1' && (a === 'm' || b === 'm')) || (actual === 'c3' && a === 'm');
   const etiqueta = actual ? `${CONSTRUCTOS[actual]} en el círculo vicioso` : 'Círculo vicioso: el hábito de chequeo desplaza la intencionalidad, que deriva en uso problemático, que deja malestar, que vuelve a gatillar el hábito. En el centro, los mecanismos adictivos alimentan cada paso.';
   const id = actual || 'todo';
-  let h = `<svg viewBox="130 -6 740 612" role="img" aria-label="${esc(etiqueta)}"><defs>${[['T', T], ['A', A], ['G', G]].map(([k, c]) => `<marker id="m${k}-${id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')}</defs>`;
+  let h = `<svg viewBox="80 20 840 450" role="img" aria-label="${esc(etiqueta)}"><defs>${[['T', T], ['A', A], ['G', G]].map(([k, c]) => `<marker id="m${k}-${id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')}</defs>`;
   for (const [a, b, t] of anillo) {
     const on = toca(a, b), col = actual ? (on ? A : G) : T, mk = actual ? (on ? 'A' : 'G') : 'T';
-    let a0 = nodos[a].ang + GAP, a1 = nodos[b].ang - GAP; if (a1 < a0) a1 += 360;
-    const [x0, y0] = pos(a0), [x1, y1] = pos(a1), mid = (a0 + a1) / 2, [lx, ly] = pos(mid, R + 34);
-    const cos = Math.cos(mid * Math.PI / 180), an = cos > 0.2 ? 'start' : cos < -0.2 ? 'end' : 'middle';
-    h += `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" fill="none" stroke="${col}" stroke-width="${on ? 2.5 : 1.5}" stroke-linecap="round" marker-end="url(#m${mk}-${id})"/>`;
-    h += `<text x="${lx.toFixed(1)}" y="${(ly + 5).toFixed(1)}" text-anchor="${an}" font-size="15" font-weight="700" fill="${actual && !on ? GT : (actual ? A : T)}">${t}</text>`;
+    let a0 = nodos[a].ang, a1 = nodos[b].ang; if (a1 < a0) a1 += 360;
+    while (dentro(nodos[a], ...pt(a0))) a0 += 0.5;
+    while (dentro(nodos[b], ...pt(a1))) a1 -= 0.5;
+    const n = 24; let d = '';
+    for (let k = 0; k <= n; k++) { const [x, y] = pt(a0 + (a1 - a0) * k / n); d += `${k ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`; }
+    const mid = (a0 + a1) / 2, [lx, ly] = pt(mid, 1.16), cos = Math.cos(mid * Math.PI / 180);
+    h += `<path d="${d}" fill="none" stroke="${col}" stroke-width="${on ? 2.5 : 1.5}" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m${mk}-${id})"/>`;
+    h += `<text x="${lx.toFixed(1)}" y="${(ly + 5).toFixed(1)}" text-anchor="${cos > 0 ? 'start' : 'end'}" font-size="14" font-weight="700" fill="${actual && !on ? GT : (actual ? A : T)}">${t}</text>`;
   }
   for (const [b, t] of rayos) {
-    const on = toca('c2', b), col = actual && !on ? G : A, ang = nodos[b].ang;
-    const [x0, y0] = pos(ang, rc + 8), [x1, y1] = pos(ang, R - r - 10), [lx, ly] = pos(ang, (rc + R - r) / 2);
+    const on = toca('c2', b), col = actual && !on ? G : A, n2 = nodos.c2, nb = nodos[b];
+    const dx = nb.x - n2.x, dy = nb.y - n2.y, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+    let s0 = 0, s1 = L; while (dentro(n2, n2.x + ux * s0, n2.y + uy * s0, 6)) s0 += 1; while (dentro(nb, n2.x + ux * s1, n2.y + uy * s1, 10)) s1 -= 1;
+    const x0 = n2.x + ux * s0, y0 = n2.y + uy * s0, x1 = n2.x + ux * s1, y1 = n2.y + uy * s1, vert = Math.abs(uy) > 0.5;
     h += `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} L${x1.toFixed(1)} ${y1.toFixed(1)}" stroke="${col}" stroke-width="${on ? 2 : 1.5}" stroke-dasharray="4 4" marker-end="url(#m${actual && !on ? 'G' : 'A'}-${id})"/>`;
-    const vert = ang === 90 || ang === -90;
-    h += `<text x="${(lx + (vert ? 10 : 0)).toFixed(1)}" y="${(ly + (vert ? 5 : -10)).toFixed(1)}" text-anchor="${vert ? 'start' : 'middle'}" font-size="14" font-weight="700" fill="${actual && !on ? GT : A}">${t}</text>`;
+    h += `<text x="${((x0 + x1) / 2 + (vert ? 10 : 0)).toFixed(1)}" y="${((y0 + y1) / 2 + (vert ? 5 : -9)).toFixed(1)}" text-anchor="${vert ? 'start' : 'middle'}" font-size="13" font-weight="700" fill="${actual && !on ? GT : A}">${t}</text>`;
   }
-  const circ = (cx, cy, rad, fill, stroke, k, l, color, sub) => `<g><circle cx="${cx}" cy="${cy}" r="${rad}" fill="${fill}" stroke="${stroke}" stroke-width="${stroke === 'none' ? 0 : 1.5}"/><text x="${cx}" y="${cy - (l.length ? 10 : -6)}" text-anchor="middle" font-size="${k.length > 3 ? 17 : 22}" font-weight="700" fill="${color}">${k}</text>${l.map((x, i) => `<text x="${cx}" y="${cy + 12 + i * 17}" text-anchor="middle" font-size="13" font-weight="${sub ? 400 : 700}" fill="${color}">${x}</text>`).join('')}</g>`;
   for (const [k, n] of Object.entries(nodos)) {
-    const [x, y] = pos(n.ang), yo = k === actual, cerca = !actual || (!yo && (anillo.some(([a, b]) => toca(a, b) && (a === k || b === k)) || toca('c2', k)));
-    if (k === 'm') { h += circ(x, y, r, actual && !cerca ? '#fff' : ROSA, actual && !cerca ? G : A, n.k, n.l, actual && !cerca ? GT : T, true); continue; }
-    const fill = yo ? A : (!actual ? T : '#fff'), stroke = yo || !actual ? 'none' : cerca ? T : G, color = yo || !actual ? '#fff' : cerca ? T : GT;
-    h += circ(x, y, r, fill, stroke, n.k, n.l, color);
+    const yo = k === actual;
+    let fill, stroke, color;
+    if (k === 'm') { const cerca = !actual || toca('c1', 'm'); fill = cerca ? ROSA : '#fff'; stroke = cerca ? A : G; color = cerca ? T : GT; }
+    else if (k === 'c2') { fill = !actual || yo ? A : '#fff'; stroke = !actual || yo ? 'none' : A; color = !actual || yo ? '#fff' : A; }
+    else { const cerca = !actual || anillo.some(([a, b]) => toca(a, b) && (a === k || b === k)); fill = yo ? A : !actual ? T : '#fff'; stroke = yo || !actual ? 'none' : cerca ? T : G; color = yo || !actual ? '#fff' : cerca ? T : GT; }
+    const lineas = n.l.length + (n.sub ? 1 : 0), y0 = n.y - (lineas - 1) * 9 + 5;
+    h += `<g><rect x="${n.x - n.w / 2}" y="${n.y - n.h / 2}" width="${n.w}" height="${n.h}" rx="20" fill="${fill}" stroke="${stroke}" stroke-width="${stroke === 'none' ? 0 : 1.5}"/>${n.l.map((l, i) => `<text x="${n.x}" y="${y0 + i * 18}" text-anchor="middle" font-size="15" font-weight="700" fill="${color}">${l}</text>`).join('')}${n.sub ? `<text x="${n.x}" y="${y0 + n.l.length * 18}" text-anchor="middle" font-size="13" fill="${color}">${n.sub}</text>` : ''}</g>`;
   }
-  const c2yo = actual === 'c2';
-  h += circ(C.x, C.y, rc, !actual || c2yo ? A : '#fff', !actual || c2yo ? 'none' : A, 'C2', ['Mecanismos', 'adictivos'], !actual || c2yo ? '#fff' : A);
   return h + '</svg>';
 }
 const minimapa = (actual) => circulo(actual);
@@ -523,13 +531,13 @@ ${grupos.map((g) => `<h2 id="${g.id}">${esc(g.titulo)}</h2><dl class="glosario">
 <button type="button" class="fbtn" id="reset">Limpiar selección</button>
 </div>
 <div class="mapa-lienzo"><div class="mapwrap"><svg id="gmap" viewBox="0 0 1500 1040" role="group" aria-label="Mapa de constructos, conceptos, fuentes, usuaria y contexto"></svg></div>
-<aside class="mapa-lado"><div class="mapa-preview" id="detail" tabindex="-1" aria-live="polite"></div>
+<div class="mapa-preview" id="detail" tabindex="-1" aria-live="polite"></div></div>
 <ul class="leyenda" aria-label="Leyenda">
 <li><span class="sw sw-c"></span>Constructo</li><li><span class="sw sw-k"></span>Concepto</li><li><span class="sw sw-a"></span>Fuente</li><li><span class="sw sw-g"></span>Concepto general</li><li><span class="sw sw-u"></span>Usuaria y contexto</li><li><span class="sw sw-v"></span>El vacío</li>
-</ul></aside></div>
+</ul>
 <p class="meta solo-movil">En pantallas chicas el mapa se desplaza hacia el lado.</p>
 <script>window.MAPA=${datos};window.RAIZ_MAPA=${JSON.stringify(raiz)};</script>
-<script defer src="${raiz}assets/mapa.js"></script>`;
+<script defer src="${raiz}assets/mapa.js?v=${VERSION_ARCH.mapa}"></script>`;
   escribir(url, pagina({ url, titulo: 'Mapa interactivo', label: 'Marco teórico', resumen: 'Los cuatro constructos forman un círculo vicioso. Selecciona un nodo para ver qué es y con qué se conecta.', estado: 'vigente', actualizado: '2026-11-18', cuerpo, rastro: [{ titulo: 'Marco teórico', url: 'marco-teorico/' }, { titulo: 'Mapa interactivo' }] }));
   INDICE.push({ tipo: 'pagina', titulo: 'Mapa interactivo', ctx: 'Marco teórico', texto: 'Círculo vicioso: constructos, conceptos, fuentes, usuaria y contexto conectados.', url });
 }
