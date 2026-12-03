@@ -65,7 +65,7 @@ function comentario(html) {
 function imagenPendiente(concepto, clase = '', id = '', raiz = '') {
   const ext = id && ['webp', 'jpg', 'png', 'svg'].find((e) => fs.existsSync(path.join(RAIZ, 'assets', 'img', `${id}.${e}`)));
   if (ext) {
-    return `<figure class="ph-imagen ilustracion${clase ? ' ' + clase : ''}"><img src="${raiz}assets/img/${id}.${ext}" alt="${esc(concepto)}" width="900" height="600" loading="lazy" decoding="async"></figure>`;
+    return `<figure class="ph-imagen ilustracion${clase ? ' ' + clase : ''}"><img src="${raiz}assets/img/${id}.${ext}" alt="${esc(concepto)}" width="1600" height="1200" loading="lazy" decoding="async"></figure>`;
   }
   return `<figure class="ph-imagen${clase ? ' ' + clase : ''}"><div class="ph-caja"><span class="ph-tag">Imagen pendiente</span><p>${esc(concepto)}</p></div></figure>`;
 }

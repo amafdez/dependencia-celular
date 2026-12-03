@@ -542,4 +542,4 @@ a.autor:hover{color:var(--texto)}
   ol.pasos-plan li:nth-child(3){border-left:0}
   ol.pasos-plan li:nth-child(n+3){border-top:1px solid var(--borde)}
 }
-.ilustracion img{display:block;width:100%;height:auto;aspect-ratio:3/2;border-radius:var(--r)}
+.ilustracion img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
