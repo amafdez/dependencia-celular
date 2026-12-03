@@ -11,7 +11,7 @@ toc: no
 <p class="portada-sup">Proyecto de título · Diseño · Universidad del Desarrollo · 2026</p>
 <h1>Dependencia celular</h1>
 <p class="portada-tesis">Diseño para desentrenar el gesto de revisar el celular sin propósito, en universitarias de 20 a 24 años que estudian solas.</p>
-[[imagen:Retrato plano y dibujado: el rostro de una universitaria se estira hacia el teléfono que sostiene, mientras su cuaderno queda atrás.]]
+[[imagen:portada|Retrato plano y dibujado: el rostro de una universitaria se estira hacia el teléfono que sostiene, mientras su cuaderno queda atrás.]]
 </header>
 
 <section class="resumen-memoria" aria-labelledby="resumen">
