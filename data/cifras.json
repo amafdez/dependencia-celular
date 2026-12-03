@@ -1,0 +1,368 @@
+{
+ "nota": "Cifras verificadas contra el texto de cada PDF el 2 dic 2026. «pagina» es la paginación impresa usada en las citas del sitio; «pdf_pagina» es la página del archivo. Ninguna fuente mide a la usuaria del proyecto (mujeres universitarias de 20 a 24 años en Chile): al graficar, indicar siempre la muestra. Las fuentes en «sin_cifras_graficables» son revisiones o marcos conceptuales, o (Koban) reportan escalas y coeficientes que no se prestan a un gráfico simple.",
+ "sin_cifras_graficables": [
+  "anderson-wood-2020",
+  "billieux-2015",
+  "brand-2022",
+  "deceptive-design",
+  "demetrovics-2025",
+  "flayelle-2023",
+  "koban-2026",
+  "panova-carbonell-2018",
+  "vanden-abeele-2021"
+ ],
+ "cifras": [
+  {
+   "id": "autoiniciadas",
+   "fuente": "heitmayer-lahlou-2021",
+   "grupo": "Quién inicia el chequeo",
+   "etiqueta": "Interacciones iniciadas por la persona",
+   "valor": 89,
+   "unidad": "%",
+   "muestra": "N = 37 usuarios (34 en el análisis cuantitativo), 21 a 29 años, 43 % mujeres, Londres; 1.130 interacciones grabadas con cámara en primera persona",
+   "pagina": "p. 7",
+   "pdf_pagina": 7,
+   "cita": "89% of interactions were user-initiated. Of the 11% of the interactions that were initiated by a notification, 59% were visual only"
+  },
+  {
+   "id": "por-notificacion",
+   "fuente": "heitmayer-lahlou-2021",
+   "grupo": "Quién inicia el chequeo",
+   "etiqueta": "Interacciones iniciadas por una notificación",
+   "valor": 11,
+   "unidad": "%",
+   "muestra": "N = 37 usuarios (34 en el análisis cuantitativo), 21 a 29 años, 43 % mujeres, Londres; 1.130 interacciones grabadas con cámara en primera persona",
+   "pagina": "p. 7",
+   "pdf_pagina": 7,
+   "cita": "Of the 11% of the interactions that were initiated by a notification, 59% were visual only"
+  },
+  {
+   "id": "pantalla-bloqueo-notif",
+   "fuente": "heitmayer-lahlou-2021",
+   "grupo": "Quién inicia el chequeo",
+   "etiqueta": "Vistazos a la pantalla de bloqueo iniciados por notificación",
+   "valor": 15.6,
+   "unidad": "%",
+   "muestra": "N = 37 usuarios (34 en el análisis cuantitativo), 21 a 29 años, 43 % mujeres, Londres; 1.130 interacciones grabadas con cámara en primera persona",
+   "pagina": "p. 7",
+   "pdf_pagina": 7,
+   "cita": "every sixth smartphone interaction in our sample was a lock screen check. These lasted 5.2s on average [...] only 15.6% of these brief checks were initiated through notifications"
+  },
+  {
+   "id": "duracion-interaccion",
+   "fuente": "heitmayer-lahlou-2021",
+   "grupo": "Ritmo del chequeo",
+   "etiqueta": "Duración media de una interacción",
+   "valor": 64.4,
+   "unidad": "segundos",
+   "muestra": "N = 37 usuarios (34 en el análisis cuantitativo), 21 a 29 años, 43 % mujeres, Londres; 1.130 interacciones grabadas con cámara en primera persona",
+   "pagina": "pp. 6–7",
+   "pdf_pagina": 6,
+   "cita": "Smartphone interactions lasted 64.4s on average",
+   "nota": "La mitad de las interacciones dura 23 s o menos (p. 7)."
+  },
+  {
+   "id": "intervalo-interacciones",
+   "fuente": "heitmayer-lahlou-2021",
+   "grupo": "Ritmo del chequeo",
+   "etiqueta": "Tiempo medio entre una interacción y la siguiente",
+   "valor": 290.5,
+   "unidad": "segundos",
+   "muestra": "N = 37 usuarios (34 en el análisis cuantitativo), 21 a 29 años, 43 % mujeres, Londres; 1.130 interacciones grabadas con cámara en primera persona",
+   "pagina": "p. 7",
+   "pdf_pagina": 7,
+   "cita": "the time elapsed between smartphone interactions, which averaged at 290.5s, with 25% of intervals between use being 40s, and 50% being 137s or less"
+  },
+  {
+   "id": "patron-hora",
+   "fuente": "heitmayer-lahlou-2021",
+   "grupo": "Ritmo del chequeo",
+   "etiqueta": "Uso por hora, en un patrón de 1 minuto cada 5",
+   "valor": 10,
+   "unidad": "minutos por hora",
+   "muestra": "N = 37 usuarios (34 en el análisis cuantitativo), 21 a 29 años, 43 % mujeres, Londres; 1.130 interacciones grabadas con cámara en primera persona",
+   "pagina": "p. 7",
+   "pdf_pagina": 7,
+   "cita": "participants engage with their phones for 10 min every hour in a ‘1 min every 5 min’ pattern"
+  },
+  {
+   "id": "chequeos-diarios",
+   "fuente": "dekker-2025",
+   "grupo": "Ritmo del chequeo",
+   "etiqueta": "Chequeos del teléfono por día (semana base)",
+   "valor": 85.78,
+   "unidad": "veces por día",
+   "muestra": "N = 205 adultos (edad media 24,45; 52 % mujeres), Países Bajos; ensayo aleatorizado de una semana, uso registrado en el teléfono",
+   "pagina": "p. 173",
+   "pdf_pagina": 13,
+   "cita": "In the baseline week, participants checked their phone 85.78 times per day on average (SD = 52.74, median = 74, min = 2, max = 401)"
+  },
+  {
+   "id": "pantalla-diaria",
+   "fuente": "dekker-2025",
+   "grupo": "Tiempo de pantalla",
+   "etiqueta": "Tiempo de pantalla por día (semana base)",
+   "valor": 327.43,
+   "unidad": "minutos por día",
+   "muestra": "N = 205 adultos (edad media 24,45; 52 % mujeres), Países Bajos; ensayo aleatorizado de una semana, uso registrado en el teléfono",
+   "pagina": "p. 173",
+   "pdf_pagina": 13,
+   "cita": "On average, participants spent more than five hours per day on their phone in the baseline week (M = 327.43 minutes, SD = 175.48, median = 294.87"
+  },
+  {
+   "id": "notif-base",
+   "fuente": "dekker-2025",
+   "grupo": "Con y sin notificaciones",
+   "etiqueta": "Notificaciones por día, grupo intervenido, semana base",
+   "valor": 154.0,
+   "unidad": "notificaciones por día",
+   "muestra": "N = 205 adultos (edad media 24,45; 52 % mujeres), Países Bajos; ensayo aleatorizado de una semana, uso registrado en el teléfono",
+   "pagina": "p. 173",
+   "pdf_pagina": 13,
+   "cita": "The treatment group received 154.00 (SD = 143.28) notifications per day in the baseline week, which was reduced to 8.17 during the intervention"
+  },
+  {
+   "id": "notif-intervencion",
+   "fuente": "dekker-2025",
+   "grupo": "Con y sin notificaciones",
+   "etiqueta": "Notificaciones por día, grupo intervenido, semana sin notificaciones",
+   "valor": 8.17,
+   "unidad": "notificaciones por día",
+   "muestra": "N = 205 adultos (edad media 24,45; 52 % mujeres), Países Bajos; ensayo aleatorizado de una semana, uso registrado en el teléfono",
+   "pagina": "p. 173",
+   "pdf_pagina": 13,
+   "cita": "which was reduced to 8.17 during the intervention (SD = 11.72, Cohen’s d = 1.15), indicating high compliance among participants"
+  },
+  {
+   "id": "chequeos-con-sin-notif",
+   "fuente": "dekker-2025",
+   "grupo": "Con y sin notificaciones",
+   "etiqueta": "Chequeos por día: semana base frente a semana con notificaciones apagadas",
+   "serie": [
+    {
+     "grupo": "Control",
+     "base": 86.11,
+     "intervencion": 86.36
+    },
+    {
+     "grupo": "Notificaciones apagadas",
+     "base": 85.51,
+     "intervencion": 83.78
+    }
+   ],
+   "unidad": "veces por día",
+   "muestra": "N = 205 adultos (edad media 24,45; 52 % mujeres), Países Bajos; ensayo aleatorizado de una semana, uso registrado en el teléfono",
+   "pagina": "p. 174 (tabla 1)",
+   "pdf_pagina": 14,
+   "cita": "No significant effect of the intervention was found for phone checking frequency, t(205) = −0.81, p = .421",
+   "nota": "La cita es de p. 176; los valores son de la tabla 1, p. 174."
+  },
+  {
+   "id": "pantalla-con-sin-notif",
+   "fuente": "dekker-2025",
+   "grupo": "Con y sin notificaciones",
+   "etiqueta": "Minutos de pantalla por día: semana base frente a semana con notificaciones apagadas",
+   "serie": [
+    {
+     "grupo": "Control",
+     "base": 305.57,
+     "intervencion": 312.63
+    },
+    {
+     "grupo": "Notificaciones apagadas",
+     "base": 344.86,
+     "intervencion": 335.23
+    }
+   ],
+   "unidad": "minutos por día",
+   "muestra": "N = 205 adultos (edad media 24,45; 52 % mujeres), Países Bajos; ensayo aleatorizado de una semana, uso registrado en el teléfono",
+   "pagina": "p. 174 (tabla 1)",
+   "pdf_pagina": 14,
+   "cita": "nor for daily screen time, t(205) = −1.69, p = .094. These results indicate that smartphone behavior did not change as a result of the intervention",
+   "nota": "La cita es de p. 176; los valores son de la tabla 1, p. 174."
+  },
+  {
+   "id": "desvio-comunicar",
+   "fuente": "guo-2025",
+   "grupo": "Intención y arrepentimiento",
+   "etiqueta": "Sesiones que empezaron para comunicarse y se desviaron a navegar redes",
+   "valor": 60,
+   "unidad": "%",
+   "muestra": "N = 17 usuarios de Android (12 mujeres), Estados Unidos; 3.946 sesiones de uso con capturas cada 5 s",
+   "pagina": "p. 17",
+   "pdf_pagina": 17,
+   "cita": "when participants intended to communicate with other people, 60% of the time they deviated from this intention and browsed social media"
+  },
+  {
+   "id": "desvio-reparto",
+   "fuente": "guo-2025",
+   "grupo": "Intención y arrepentimiento",
+   "etiqueta": "Qué se vio en sesiones que empezaron con intención de comunicarse (proporción de capturas)",
+   "serie": [
+    {
+     "actividad": "Comunicación",
+     "valor": 37.3
+    },
+    {
+     "actividad": "Contenido recomendado",
+     "valor": 20.5
+    },
+    {
+     "actividad": "Cuentas seguidas",
+     "valor": 13.3
+    },
+    {
+     "actividad": "Otro",
+     "valor": 11.6
+    },
+    {
+     "actividad": "Comentarios",
+     "valor": 7.4
+    },
+    {
+     "actividad": "Contenido compartido",
+     "valor": 6.7
+    },
+    {
+     "actividad": "Búsqueda",
+     "valor": 3.1
+    }
+   ],
+   "unidad": "% de capturas",
+   "muestra": "N = 17 usuarios de Android (12 mujeres), Estados Unidos; 3.946 sesiones de uso con capturas cada 5 s",
+   "pagina": "p. 15",
+   "pdf_pagina": 15,
+   "cita": "37.3% of the screenshots were labeled as Communication by LLM, the rest included View_Recommendation (20.5%), View_Subscription (13.3%), Other (11.6%), View_Comments (7.4%), View_Shared (6.7%, although this might be inaccurate due to mislabeling), and Search (3.1%)"
+  },
+  {
+   "id": "arrepentimiento-intencion",
+   "fuente": "guo-2025",
+   "grupo": "Intención y arrepentimiento",
+   "etiqueta": "Orden del arrepentimiento según la intención al abrir una app (de más a menos)",
+   "orden": [
+    "Sin objetivo específico",
+    "Navegar redes sociales",
+    "Entretenimiento e información (iguales)",
+    "Comunicarse",
+    "Productividad y superación personal"
+   ],
+   "unidad": "orden (sin valores numéricos en el texto)",
+   "muestra": "N = 17 usuarios de Android (12 mujeres), Estados Unidos; 3.946 sesiones de uso con capturas cada 5 s",
+   "pagina": "p. 12",
+   "pdf_pagina": 12,
+   "cita": "participants were most likely to regret phone use when they went to an app without a specific goal, followed by when they wanted to browse social media",
+   "nota": "El artículo solo da diagramas de caja (figura 4); no hay medias en el texto. Sirve para un gráfico de orden, no de magnitud."
+  },
+  {
+   "id": "pantalla-autorreporte",
+   "fuente": "chen-2023",
+   "grupo": "Tiempo de pantalla",
+   "etiqueta": "Horas de uso diario, autorreportadas",
+   "serie": [
+    {
+     "grupo": "Mujeres",
+     "valor": 5.9
+    },
+    {
+     "grupo": "Hombres",
+     "valor": 5.4
+    },
+    {
+     "grupo": "Todos",
+     "valor": 5.6
+    }
+   ],
+   "unidad": "horas por día",
+   "muestra": "N = 183 universitarios chinos de 18 a 26 años (93 mujeres); tiempo de pantalla autorreportado",
+   "pagina": "p. 5",
+   "pdf_pagina": 5,
+   "cita": "The participants reported spending on average 5.6 h/d using their smartphones. [...] On average, female participants used their phones 5.9 h/d, while male participants used theirs for 5.4 h"
+  },
+  {
+   "id": "demasiado-tiempo",
+   "fuente": "chen-2023",
+   "grupo": "Percepción del propio uso",
+   "etiqueta": "Dicen que pasan demasiado tiempo en el teléfono",
+   "valor": 67,
+   "unidad": "%",
+   "muestra": "N = 183 universitarios chinos de 18 a 26 años (93 mujeres); tiempo de pantalla autorreportado",
+   "pagina": "p. 5",
+   "pdf_pagina": 5,
+   "cita": "67% (n=122) of participants indicated that they spent too much time on their smartphones"
+  },
+  {
+   "id": "intento-controlar",
+   "fuente": "chen-2023",
+   "grupo": "Percepción del propio uso",
+   "etiqueta": "Intentaron controlar su tiempo de uso",
+   "valor": 83,
+   "unidad": "%",
+   "muestra": "N = 183 universitarios chinos de 18 a 26 años (93 mujeres); tiempo de pantalla autorreportado",
+   "pagina": "p. 5",
+   "pdf_pagina": 5,
+   "cita": "83% (n=152) of participants had tried to control their smartphone usage time; among them, 58 (mean=5.3 h) participants were able to reduce their screen time, while 94 (mean=5.8 h) participants failed to do so"
+  },
+  {
+   "id": "fallaron-controlar",
+   "fuente": "chen-2023",
+   "grupo": "Percepción del propio uso",
+   "etiqueta": "De quienes intentaron controlarlo, no lo lograron",
+   "valor": 62,
+   "unidad": "% (94 de 152, cálculo propio)",
+   "muestra": "N = 183 universitarios chinos de 18 a 26 años (93 mujeres); tiempo de pantalla autorreportado",
+   "pagina": "p. 5",
+   "pdf_pagina": 5,
+   "cita": "58 (mean=5.3 h) participants were able to reduce their screen time, while 94 (mean=5.8 h) participants failed to do so",
+   "nota": "El 62 % es cálculo propio a partir de 94 de 152."
+  },
+  {
+   "id": "uso-problematico-multiple",
+   "fuente": "chen-2023",
+   "grupo": "Percepción del propio uso",
+   "etiqueta": "Reportan varios comportamientos de uso problemático a la vez",
+   "valor": 25,
+   "unidad": "%",
+   "muestra": "N = 183 universitarios chinos de 18 a 26 años (93 mujeres); tiempo de pantalla autorreportado",
+   "pagina": "p. 5",
+   "pdf_pagina": 5,
+   "cita": "25% (n=46) of participants reported multiple PSU behaviours at the same time"
+  },
+  {
+   "id": "fomo-correlacion",
+   "fuente": "zhang-2023",
+   "grupo": "Mecanismos",
+   "etiqueta": "Correlación entre miedo a perderse algo (FoMO) y adicción al teléfono",
+   "valor": 0.47,
+   "unidad": "r (IC 95 % 0,44 a 0,50)",
+   "muestra": "Metaanálisis de 85 estudios (90 tamaños de efecto), 2016 a 2023",
+   "pagina": "p. 1",
+   "pdf_pagina": 1,
+   "cita": "The main effect analysis revealed a high positive correlation between fear of missing out and mobile phone addiction (r = 0.47, 95%CI [0.44, 0.50])",
+   "nota": "La edad y el género no moderaron la correlación (p. 1)."
+  },
+  {
+   "id": "patrones-captura",
+   "fuente": "monge-roffarello-2023",
+   "grupo": "Mecanismos",
+   "etiqueta": "Tipos de patrones de captura de atención identificados",
+   "valor": 11,
+   "unidad": "tipos",
+   "muestra": "Revisión sistemática de 43 artículos",
+   "pagina": "p. 1",
+   "pdf_pagina": 1,
+   "cita": "We analyzed 43 papers to identify their characteristics [...] We propose a defnition of ACDPs and identify eleven common types, from Time Fog to Infnite Scroll"
+  },
+  {
+   "id": "motivos-estudios",
+   "fuente": "mostyn-sullivan-george-2023",
+   "grupo": "Mecanismos",
+   "etiqueta": "Etiquetas distintas para los motivos de uso en 44 estudios, agrupadas en 7 motivos",
+   "valor": 55,
+   "unidad": "etiquetas",
+   "muestra": "Revisión sistemática de 44 estudios",
+   "pagina": "p. 1",
+   "pdf_pagina": 1,
+   "cita": "We identified 44 studies suitable for inclusion in our systematic review. There was extensive heterogeneity in smartphone use motives measures across the studies, including 55 different labels applied to individual motives dimensions"
+  }
+ ]
+}
