@@ -11,24 +11,12 @@
   "desc": "Problema, justificación, pregunta y objetivos.",
   "items": [
    {
-    "titulo": "Presentación",
+    "titulo": "Presentación y problema",
     "url": "introduccion/"
    },
    {
-    "titulo": "Problema",
-    "url": "introduccion/problema/"
-   },
-   {
-    "titulo": "Justificación",
-    "url": "introduccion/justificacion/"
-   },
-   {
-    "titulo": "Pregunta de investigación",
-    "url": "introduccion/pregunta/"
-   },
-   {
-    "titulo": "Objetivos",
-    "url": "introduccion/objetivos/"
+    "titulo": "Pregunta y objetivos",
+    "url": "introduccion/pregunta-y-objetivos/"
    }
   ]
  },

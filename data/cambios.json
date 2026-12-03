@@ -1,5 +1,12 @@
 [
   {
+    "fecha": "2026-12-03",
+    "titulo": "Introducción en dos páginas",
+    "cambios": [
+      "La Introducción queda en dos páginas: presentación, problema y justificación en una; pregunta y objetivos en otra."
+    ]
+  },
+  {
     "fecha": "2026-12-02",
     "titulo": "Estructura de memoria y lectura más cómoda",
     "cambios": [
