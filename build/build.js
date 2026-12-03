@@ -62,7 +62,11 @@ function comentario(html) {
   return `<aside class="comentario" aria-label="Comentario de Claude"><span class="avatar" aria-hidden="true">C</span><div class="com-cuerpo"><p class="com-autor">Claude</p>${/^\s*<p/.test(html) ? html : `<p>${html}</p>`}</div></aside>`;
 }
 // Imagen pendiente: marca el lugar y el concepto que debe ilustrar.
-function imagenPendiente(concepto, clase = '') {
+function imagenPendiente(concepto, clase = '', id = '', raiz = '') {
+  const ext = id && ['webp', 'jpg', 'png', 'svg'].find((e) => fs.existsSync(path.join(RAIZ, 'assets', 'img', `${id}.${e}`)));
+  if (ext) {
+    return `<figure class="ph-imagen ilustracion${clase ? ' ' + clase : ''}"><img src="${raiz}assets/img/${id}.${ext}" alt="${esc(concepto)}" width="1600" height="1200" loading="lazy" decoding="async"></figure>`;
+  }
   return `<figure class="ph-imagen${clase ? ' ' + clase : ''}"><div class="ph-caja"><span class="ph-tag">Imagen pendiente</span><p>${esc(concepto)}</p></div></figure>`;
 }
 // Etiqueta desplegable con la definición de un constructo o concepto.
@@ -137,7 +141,7 @@ function atajos(html, raiz) {
   html = html.replace(/\[\[clave:([\w-]+)\|([^\]]+)\]\]/g, (_, id, t) => etiquetaClave(id, t, raiz));
   html = html.replace(/<p>\s*\[\[(comentario|imagen):([^\]]+)\]\]\s*<\/p>/g, (_, k, t) => `[[${k}:${t}]]`);
   html = html.replace(/\[\[comentario:([^\]]+)\]\]/g, (_, t) => comentario(t));
-  html = html.replace(/\[\[imagen:([^\]]+)\]\]/g, (_, t) => imagenPendiente(t));
+  html = html.replace(/\[\[imagen:(?:([\w-]+)\|)?([^\]]+)\]\]/g, (_, id, t) => imagenPendiente(t, '', id, raiz));
   html = html.replace(/<p>\s*\[\[grafico:([\w-]+)\]\]\s*<\/p>/g, (_, id) => grafico(id, raiz));
   html = html.replace(/\[\[pv\]\]/g, '<span class="pv">[por verificar]</span>');
   html = html.replace(/href="\/(?!\/)/g, `href="${raiz}`); // enlaces internos escritos como /ruta/
@@ -326,6 +330,8 @@ function indexarSecciones(url, tituloPagina, html, resumen) {
 for (const e of fs.existsSync(SALIDA) ? fs.readdirSync(SALIDA) : []) if (e !== 'fuentes-pdf') fs.rmSync(path.join(SALIDA, e), { recursive: true, force: true });
 fs.mkdirSync(path.join(SALIDA, 'assets'), { recursive: true });
 for (const f of ['estilos.css', 'app.js', 'mapa.js']) fs.copyFileSync(path.join(RAIZ, 'assets', f), path.join(SALIDA, 'assets', f));
+fs.mkdirSync(path.join(SALIDA, 'assets', 'img'), { recursive: true });
+for (const f of fs.existsSync(path.join(RAIZ, 'assets', 'img')) ? fs.readdirSync(path.join(RAIZ, 'assets', 'img')) : []) fs.copyFileSync(path.join(RAIZ, 'assets', 'img', f), path.join(SALIDA, 'assets', 'img', f));
 fs.writeFileSync(path.join(SALIDA, '.nojekyll'), '');
 fs.writeFileSync(path.join(SALIDA, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 
@@ -434,7 +440,7 @@ CONST.forEach((c, i) => {
     const rol = c.pilares.includes(f.id) ? 'Pilar' : 'Apoyo';
     return `<details class="desplegable fuente-desp"><summary><span class="des-tit"><span class="autor-txt">${esc(autorAnio(f))}</span><span class="des-sub">${esc(f.titulo_base || '')}</span></span><span class="des-meta">${rol}${suyas.length ? ` · ${suyas.length} ${suyas.length === 1 ? 'cita clave' : 'citas clave'}` : ''}</span></summary><div class="des-cuerpo">${f.resumen ? `<p>${esc(f.resumen)}</p>` : ''}${suyas.map((x) => bloqueCita(x, raiz, { sinFuente: true })).join('\n')}<p class="ver-mas-fila"><a class="ver-mas" href="${raiz}fuentes/${f.id}/">Ver más</a></p></div></details>`;
   };
-  const cuerpo = `<div class="def-con-imagen"><div class="definicion"><p class="label">Definición</p><p class="def">${esc(c.definicion)}</p><p class="meta">${esc(c.definicion_fuente)}</p></div>${imagenPendiente(ESCENAS[c.id])}</div>
+  const cuerpo = `<div class="def-con-imagen"><div class="definicion"><p class="label">Definición</p><p class="def">${esc(c.definicion)}</p><p class="meta">${esc(c.definicion_fuente)}</p></div>${imagenPendiente(ESCENAS[c.id], '', c.id, raiz)}</div>
 <h2 id="conceptos">Conceptos</h2>
 <div class="palabras-clave conceptos"><div class="tags">${conceptos.map((k) => etiquetaClave(k.id, k.nombre, raiz)).join(' ')}</div></div>
 <h2 id="resumen">Resumen</h2>
