@@ -43,11 +43,23 @@ function draw(){
     h+=line(a,b,cls+' '+st(a,b));if(e[2]){var on=!sel||sel===a.id||sel===b.id;h+='<g class="'+(on?'':'dim')+'">'+tag((a.x+b.x)/2,a.y+(b.y-a.y)*.22,e[2],'#7d075c')+'</g>'}});
   (function(){var a=byId[GEN[0]],b=byId[GEN[1]];var on=!sel||sel===a.id||sel===b.id;
     h+='<path class="edge gen '+st(a,b)+'" d="M'+a.x+' '+(a.y-a.h/2)+' Q750 300 '+b.x+' '+(b.y-b.h/2)+'"/><g class="'+(on?'':'dim')+'">'+tag(750,412,GEN[2],'#2b4052')+'</g>'})();
-  MAIN.forEach(function(e){var a=byId[e[0]],b=byId[e[1]];var dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len;
+  // Los cuatro constructos van sobre un anillo centrado en El vacío: las relaciones entre vecinos siguen el anillo.
+  var CX=750,CY=525;
+  var fuera=function(n,x,y){return Math.abs(x-n.x)>n.w/2+10||Math.abs(y-n.y)>n.h/2+10};
+  MAIN.forEach(function(e){var a=byId[e[0]],b=byId[e[1]];var dx=b.x-a.x,dy=b.y-a.y;var on=sel&&(sel===a.id||sel===b.id);var dim=sel&&!on?'dim':'';
+    var diag=Math.abs(dx)>10&&Math.abs(dy)>10;
+    if(!diag){
+      var R=Math.hypot(a.x-CX,a.y-CY),t0=Math.atan2(a.y-CY,a.x-CX),t1=Math.atan2(b.y-CY,b.x-CX),d=t1-t0;
+      while(d>Math.PI)d-=2*Math.PI;while(d<=-Math.PI)d+=2*Math.PI;var sg=d>0?1:-1,st=Math.PI/720;
+      var s0=t0,s1=t1;while(!fuera(a,CX+R*Math.cos(s0),CY+R*Math.sin(s0)))s0+=sg*st;while(!fuera(b,CX+R*Math.cos(s1),CY+R*Math.sin(s1)))s1-=sg*st;
+      var P0=[CX+R*Math.cos(s0),CY+R*Math.sin(s0)],P1=[CX+R*Math.cos(s1),CY+R*Math.sin(s1)],m=(s0+s1)/2;
+      h+='<path class="edge main '+dim+'" d="M'+P0[0].toFixed(1)+' '+P0[1].toFixed(1)+' A'+R.toFixed(1)+' '+R.toFixed(1)+' 0 0 '+(sg>0?1:0)+' '+P1[0].toFixed(1)+' '+P1[1].toFixed(1)+'" marker-end="url(#ah)"/>';
+      h+='<g class="'+dim+'">'+tag(CX+R*Math.cos(m),CY+R*Math.sin(m),e[2],'#2b4052')+'</g>';return}
+    var len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len;
     var t=function(n){return Math.min(Math.abs((n.w/2+6)/(ux||1e-6)),Math.abs((n.h/2+6)/(uy||1e-6)))};
-    var x1=a.x+ux*t(a),y1=a.y+uy*t(a),x2=b.x-ux*t(b),y2=b.y-uy*t(b);var on=sel&&(sel===a.id||sel===b.id);
-    h+='<line class="edge main '+(sel&&!on?'dim':'')+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" marker-end="url(#ah)"/>';
-    var diag=Math.abs(dx)>10&&Math.abs(dy)>10;var f=diag?.2:.5;h+='<g class="'+(sel&&!on?'dim':'')+'">'+tag(x1+(x2-x1)*f,y1+(y2-y1)*f,e[2],'#2b4052')+'</g>'});
+    var x1=a.x+ux*t(a),y1=a.y+uy*t(a),x2=b.x-ux*t(b),y2=b.y-uy*t(b);
+    h+='<line class="edge main '+dim+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" marker-end="url(#ah)"/>';
+    h+='<g class="'+dim+'">'+tag(x1+(x2-x1)*.2,y1+(y2-y1)*.2,e[2],'#2b4052')+'</g>'});
   N.forEach(function(n){if(vis(n))h+=nodeSvg(n,ns&&!ns.has(n.id))});
   svg.innerHTML=h;
 }
