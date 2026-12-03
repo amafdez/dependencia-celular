@@ -48,6 +48,6 @@ Destacados, definiciones, citas y notas usan la misma regla a la izquierda (`--r
 - **Ver más:** enlace pequeño al final de la sección, en vez de botones "Abrir...".
 - **Palabras clave:** etiquetas desplegables (`[[clave:id|texto]]`) que muestran la definición.
 - **Imagen pendiente** (`[[imagen:concepto]]`): caja 3:2 que describe la imagen que va ahí.
-- **Hero** (`.hero`, `.hero-<id>`): la ilustración ocupa el fondo y el título con la definición van encima, a la izquierda, sobre el color de fondo de la imagen (`--hero-fondo`). Se usa en la portada y en C1 a C4. En teléfono la imagen va arriba y el texto debajo.
-- **Círculo vicioso** (`[[circulo]]` y el minimapa de cada constructo): nodos circulares sobre un anillo; las flechas siguen el anillo y nunca tocan los nodos.
+- **Hero** (`.hero`, `.hero-<id>`): banda de borde a borde con el color de fondo de la ilustración (`--hero-fondo`); la imagen entera a la derecha y el título con la definición a la izquierda. En la portada el título va en mayúsculas y la tesis en cursiva. Se usa en la portada y en C1 a C4. En teléfono la imagen va arriba y el texto debajo.
+- **Círculo vicioso** (`[[circulo]]` y el minimapa de cada constructo): cajas redondeadas sobre un anillo elíptico; las flechas siguen el anillo y se detienen antes de cada caja.
 - **Gráficos de datos** (`[[grafico:id]]`, generados en `GRAFICOS` de build/build.js): la cifra destacada en acento, el contexto en gris con etiqueta directa, y la fuente en el pie. En pantallas anchas se van a la columna derecha, junto al texto que los explica. Solo se grafican cifras que ya están verificadas en el texto.
