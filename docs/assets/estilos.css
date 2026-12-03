@@ -471,6 +471,22 @@ a.autor:hover{color:var(--texto)}
 .minimapa figcaption{font:var(--w-texto) var(--t-ui)/var(--lh-ui) var(--font-ui);color:var(--texto-2);margin-top:var(--s2);display:flex;gap:var(--s3);flex-wrap:wrap;align-items:center}
 .conceptos{margin:0}
 
+/* ---------- Gráficos de datos ---------- */
+.grafico{margin:var(--s5) 0;max-width:20rem}
+.grafico.en-linea{max-width:26rem;margin:var(--s6) 0}
+.grafico svg{display:block;width:100%;height:auto;margin-bottom:var(--s3)}
+.grafico .g-waffle{max-width:180px}
+.grafico .g-cifra{font:var(--w-texto) var(--t-ui)/var(--lh-ui) var(--font-ui)!important;color:var(--texto-2);margin:0 0 var(--s2)}
+.grafico .g-cifra strong{display:block;font:var(--w-titulo) var(--t-h2)/1.1 var(--font-ui);color:var(--acento);margin-bottom:2px}
+.grafico .g-leyenda{font:var(--w-texto) var(--t-ui-2)/var(--lh-ui) var(--font-ui)!important;color:var(--texto-2);margin:0 0 var(--s2)}
+.g-punto{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 0;vertical-align:-1px}
+.g-punto+.g-punto,.g-leyenda .g-punto:not(:first-child){margin-left:var(--s3)}
+.grafico figcaption{font:var(--w-texto) var(--t-ui-2)/var(--lh-ui) var(--font-ui);color:var(--texto-2);border-top:1px solid var(--borde);padding-top:var(--s2)}
+@media (min-width:1200px){
+  :is(.principal,.contenido)>.grafico:not(.en-linea){float:right;clear:right;width:17rem;margin:var(--s1) calc(-1 * (var(--ancho) - var(--medida))) var(--s5) var(--s6)}
+  .contenido>h2{clear:right}
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width:899px){
   .app{grid-template-columns:1fr}
