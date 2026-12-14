@@ -4,6 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const { Marked } = require('marked');
+const { lamina, POR_CONSTRUCTO } = require('./laminas.js');
 
 const RAIZ = path.join(__dirname, '..');
 const SALIDA = path.join(RAIZ, 'docs');
@@ -519,6 +520,7 @@ CONST.forEach((c, i) => {
   const titulos = [
     { id: 'conceptos', texto: 'Conceptos', nivel: 2 },
     { id: 'resumen', texto: 'Resumen', nivel: 2 },
+    ...(POR_CONSTRUCTO[c.id] ? [{ id: 'en-datos', texto: 'En datos', nivel: 2 }] : []),
     { id: 'argumentos', texto: 'Argumentos', nivel: 2 },
     { id: 'relaciones', texto: 'Relación con los demás constructos', nivel: 2 },
     { id: 'fuentes', texto: 'Fuentes', nivel: 2 },
@@ -537,6 +539,8 @@ CONST.forEach((c, i) => {
 <div class="palabras-clave conceptos"><div class="tags">${conceptos.map((k) => etiquetaClave(k.id, k.nombre, raiz)).join(' ')}</div></div>
 <h2 id="resumen">Resumen</h2>
 <div class="contenido"><p>${esc(primero)}</p>${resto.length ? `<details class="leer-mas"><summary>Seguir leyendo</summary>${resto.map((p) => `<p>${esc(p)}</p>`).join('')}</details>` : ''}</div>
+${POR_CONSTRUCTO[c.id] ? `<h2 id="en-datos">En datos</h2>
+<div class="laminas">${POR_CONSTRUCTO[c.id].map((id) => lamina(id, raiz)).join('')}</div>` : ''}
 <h2 id="argumentos">Argumentos</h2>
 <div class="desplegables">${c.argumentos.map((a, j) => `<details class="desplegable" id="argumento-${j + 1}"><summary><span class="des-num">${j + 1}</span><span class="des-tit">${esc(a.titulo)}</span></summary><div class="des-cuerpo"><p>${enlazarTerminos(a.texto, raiz)}</p><p class="src">${esc(a.fuentes)}</p>${a.aporte ? comentario(`<p><strong>Aporte propio por formalizar.</strong> ${esc(a.aporte)}</p>`) : ''}</div></details>`).join('')}</div>
 <h2 id="relaciones">Relación con los demás constructos</h2>
