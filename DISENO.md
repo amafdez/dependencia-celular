@@ -61,3 +61,18 @@ No se deja media página vacía. Tres reglas, en este orden:
 3. **Lo que acompaña al texto va al lado, no debajo.** Notas (`.note`), citas (`.cita`, `blockquote`), destacados (`.band`), comentarios y cifras chicas (`.grafico`) se ponen en una columna lateral junto al párrafo que acompañan. El build lo hace solo en las páginas Markdown: cada grupo de párrafos seguido de acompañantes se envuelve en `.fila` (`.fila-txt` + `.fila-lat`). Desde 1100 px es una grilla de dos columnas; en pantallas chicas, una sola.
 
 Al escribir: pon la nota, cita o destacado **después** del párrafo que acompaña. Si queda después de un título o de una tabla, no tiene texto al lado y se queda en la columna de lectura.
+
+## Barra lateral: estado y navegación
+
+- No hay barra superior en escritorio. Solo en pantallas de menos de 900 px existe una barra con el botón Menú y el buscador (`--topbar-h` es 0 en escritorio y 64 px en móvil). La búsqueda sigue abierta con `Ctrl K`, `Cmd K` o la tecla `/`.
+- El ítem activo se marca solo con fondo rosado (`--fondo-acento`) y texto en acento. Sin borde ni esquinas destacadas.
+- Cada página lleva a su derecha un símbolo de estado, que sale del campo `estado` de la página (en el frontmatter del `.md` o en los datos). Los símbolos son texto, no emojis:
+
+| Símbolo | Significa | Estado de la página | Color |
+|---|---|---|---|
+| ✓ | Listo | `vigente` | `--acento` |
+| ▻ | A medias o por revisar | `en revisión`, `borrador` | `--grape-soda` |
+| ✗ | No hecho | `pendiente` | `--slate-grey` |
+
+- Cada capítulo muestra el resumen de sus páginas: ✓ si todas están listas, ✗ si ninguna está hecha, ▻ en cualquier otro caso. Una página sin `estado` no lleva símbolo.
+- El build resuelve los símbolos al final (`marcarEstadosEnBarra` en `build/build.js`), cuando ya conoce el estado de todas las páginas. Para cambiar un símbolo se cambia el `estado` de la página, nunca el HTML.

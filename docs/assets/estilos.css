@@ -53,7 +53,7 @@
   --sombra:0 12px 32px rgba(43,64,82,.14);
 
   /* Medidas */
-  --topbar-h:64px;--side-w:248px;--medida:40rem;--ancho:72rem;--lateral:min(20rem,calc(100% - var(--medida) - var(--s7)));
+  --topbar-h:0px;--side-w:248px;--medida:40rem;--ancho:72rem;--lateral:min(20rem,calc(100% - var(--medida) - var(--s7)));
 }
 @media (max-width:899px){
   :root{--t-h1:32px;--t-h2:25px;--t-h3:19px;--t-frase:21px;--t-bajada:19px;--t-cuerpo:17px}
@@ -103,8 +103,9 @@ mark{background:var(--fondo-acento);color:inherit;border-bottom:2px solid var(--
 /* Rótulo de control (formularios, filtros, datos): mismo estilo en todo el sitio */
 .campo label,.filtros legend,.filtros-caja>summary,dl.datos dt,.metodo dt,.contexto dt,.ficha dt,th{font:var(--w-ui) var(--t-ui)/var(--lh-ui) var(--font-ui);letter-spacing:0;text-transform:none;color:var(--texto-2)}
 
-/* ---------- Barra superior ---------- */
-.topbar{position:sticky;top:0;z-index:30;height:var(--topbar-h);display:flex;align-items:center;gap:var(--s4);padding:0 var(--s5);background:var(--fondo);border-bottom:1px solid var(--borde)}
+/* ---------- Barra superior ----------
+   Solo existe en pantallas chicas (menú y buscar). En escritorio no hay barra. */
+.topbar{display:none;position:sticky;top:0;z-index:30;height:var(--topbar-h);align-items:center;gap:var(--s4);padding:0 var(--s5);background:var(--fondo);border-bottom:1px solid var(--borde)}
 .marca{display:flex;flex-direction:column;text-decoration:none;color:var(--texto);min-width:0}
 .marca small{font:var(--w-texto) var(--t-ui-2)/1.2 var(--font-ui);color:var(--texto-2)}
 .marca span{font:var(--w-titulo) 18px/1.2 var(--font-ui);white-space:nowrap}
@@ -129,12 +130,16 @@ main:focus{outline:none}
 .nav ul{list-style:none;margin:var(--s1) 0 var(--s2);padding:0 0 0 var(--s3);display:flex;flex-direction:column;gap:2px}
 .nav a,.nav .grupo-btn,.nav .prox{display:flex;align-items:center;gap:var(--s2);width:100%;text-decoration:none;color:var(--texto);font:var(--w-texto) var(--t-ui)/var(--lh-ui) var(--font-ui);padding:var(--s2) var(--s3);border-radius:var(--r-sm);border:0;border-left:var(--regla) solid transparent;background:none;text-align:left;cursor:pointer}
 .nav a:hover,.nav .grupo-btn:hover{background:var(--fondo)}
-.nav a[aria-current="page"]{background:var(--fondo);border-left-color:var(--acento);color:var(--acento);font-weight:var(--w-titulo)}
+.nav a[aria-current="page"]{background:var(--fondo-acento);color:var(--acento);font-weight:var(--w-titulo)}
 .nav .grupo-btn{font-weight:var(--w-titulo)}
-.nav .grupo-btn .flecha{margin-left:auto;transition:transform .15s}
+.nav .grupo-btn .flecha{margin-left:var(--s2);transition:transform .15s}
 .nav .grupo-btn[aria-expanded="true"] .flecha{transform:rotate(90deg)}
 .nav .prox{cursor:default;color:var(--texto-2)}
 .nav .prox small,.nav a small,.nav .grupo-btn small{margin-left:auto;font:var(--w-texto) var(--t-ui-2)/1.2 var(--font-ui);color:var(--texto-2)}
+.nav .est{margin-left:auto;flex:none;width:1.2em;text-align:center;font:var(--w-titulo) var(--t-cuerpo-2)/1 var(--font-ui)}
+.nav .est-hecho{color:var(--acento)}
+.nav .est-medias{color:var(--grape-soda)}
+.nav .est-falta{color:var(--slate-grey)}
 .nav .sep{height:1px;background:var(--borde);margin:var(--s2) var(--s3)}
 .nav ul[hidden]{display:none}
 .nav .ncap{display:inline-block;width:20px;font-weight:var(--w-titulo);color:var(--acento);flex:none}
@@ -554,6 +559,8 @@ table.versus td:last-child{min-width:9rem}
 
 /* ---------- Responsive ---------- */
 @media (max-width:899px){
+  :root{--topbar-h:64px}
+  .topbar{display:flex}
   .app{grid-template-columns:1fr}
   .btn-menu{display:inline-flex;align-items:center;gap:var(--s2)}
   .btn-buscar{min-width:0;width:44px;padding:0;justify-content:center}
