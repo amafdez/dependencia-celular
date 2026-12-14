@@ -164,8 +164,28 @@ function markdown(cuerpo, raiz) {
       },
     },
   });
-  const html = atajos(marked.parse(cuerpo), raiz);
-  return { html, titulos };
+  const tokens = marked.lexer(cuerpo);
+  const bloques = tokens.map((t) => atajos(marked.parser(Object.assign([t], { links: tokens.links })), raiz).trim()).filter(Boolean);
+  return { html: componer(bloques), titulos };
+}
+
+// Regla de composición: el texto corrido va en su columna de lectura y lo que lo acompaña
+// (notas, citas, destacados, comentarios, cifras chicas) se pone al lado, no debajo.
+// Cada grupo de párrafos seguido de acompañantes forma una fila de dos columnas.
+const ES_LATERAL = /^<(div class="(note|band)|blockquote|aside class="comentario|figure class="cita|figure class="grafico"(?! en-linea))/;
+const ES_PROSA = /^<(p|ul|ol)[ >]/;
+function componer(bloques) {
+  const out = [];
+  for (let i = 0; i < bloques.length; i++) {
+    if (!ES_LATERAL.test(bloques[i])) { out.push(bloques[i]); continue; }
+    const lat = [];
+    while (i < bloques.length && ES_LATERAL.test(bloques[i])) lat.push(bloques[i++]);
+    i--;
+    const txt = [];
+    while (out.length && ES_PROSA.test(out[out.length - 1]) && !/^<p>\s*<\/p>$/.test(out[out.length - 1])) txt.unshift(out.pop());
+    out.push(txt.length ? `<div class="fila"><div class="fila-txt">${txt.join('\n')}</div><div class="fila-lat">${lat.join('\n')}</div></div>` : lat.join('\n'));
+  }
+  return out.join('\n');
 }
 
 

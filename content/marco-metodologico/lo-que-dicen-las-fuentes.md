@@ -55,13 +55,13 @@ Lo que se rescata de las fuentes para definir esta investigación. Los tres últ
 
 ## Por qué el contexto no define dónde existe el hábito
 
-<div class="band"><p class="big">El contexto cambia cuánto dura el uso, pero no cada cuánto se toma el teléfono.</p><p>[[fuente:heitmayer-lahlou-2021|Heitmayer y Lahlou, 2021]]</p></div>
-
-[[grafico:cada-cinco-minutos]]
-
 Heitmayer y Lahlou siguieron con cámaras a 37 personas durante 200 horas y compararon sus usos del teléfono según la actividad, el lugar y si estaban solas o acompañadas. Encontraron dos cosas distintas. La duración de cada uso sí cambia con el contexto. El intervalo entre un uso y el siguiente, no: cerca de un desbloqueo cada cinco minutos, en cualquier lugar.
 
+<div class="band"><p class="big">El contexto cambia cuánto dura el uso, pero no cada cuánto se toma el teléfono.</p><p>[[fuente:heitmayer-lahlou-2021|Heitmayer y Lahlou, 2021]]</p></div>
+
 Eso quiere decir que el hábito no vive en un lugar: la persona lo lleva consigo. Si el teléfono se toma cada cinco minutos en la casa, en la calle y en la biblioteca, mirar la frecuencia no ayuda a elegir dónde estudiar el gesto, porque todos los contextos se parecerían.
+
+[[grafico:cada-cinco-minutos]]
 
 Por eso el contexto no se elige por dónde ocurre el gesto, que es en todas partes, sino por dos preguntas que sí distinguen un contexto de otro:
 
