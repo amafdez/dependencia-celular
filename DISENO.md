@@ -51,3 +51,13 @@ Destacados, definiciones, citas y notas usan la misma regla a la izquierda (`--r
 - **Hero** (`.hero`, `.hero-<id>`): banda de borde a borde con el color de fondo de la ilustración (`--hero-fondo`); la imagen entera a la derecha y el título con la definición a la izquierda. En la portada el título va en mayúsculas y la tesis en cursiva. Se usa en la portada y en C1 a C4. En teléfono la imagen va arriba y el texto debajo.
 - **Círculo vicioso** (`[[circulo]]` y el minimapa de cada constructo): cajas redondeadas sobre un anillo elíptico; las flechas siguen el anillo y se detienen antes de cada caja.
 - **Gráficos de datos** (`[[grafico:id]]`, generados en `GRAFICOS` de build/build.js): la cifra destacada en acento, el contexto en gris con etiqueta directa, y la fuente en el pie. En pantallas anchas se van a la columna derecha, junto al texto que los explica. Solo se grafican cifras que ya están verificadas en el texto.
+
+## Regla de composición: la página se usa entera
+
+No se deja media página vacía. Tres reglas, en este orden:
+
+1. **El texto corrido no pasa de `--medida`** (40rem, unos 75 caracteres). Es lo único que se queda angosto, para que se lea cómodo.
+2. **Lo que no es prosa ocupa todo el ancho del contenido**: tablas (`.tw`), tarjetas (`.grid`), gráficos de datos (`.dato`), fichas, figuras e índices. `--ancho` es 72rem.
+3. **Lo que acompaña al texto va al lado, no debajo.** Notas (`.note`), citas (`.cita`, `blockquote`), destacados (`.band`), comentarios y cifras chicas (`.grafico`) se ponen en una columna lateral junto al párrafo que acompañan. El build lo hace solo en las páginas Markdown: cada grupo de párrafos seguido de acompañantes se envuelve en `.fila` (`.fila-txt` + `.fila-lat`). Desde 1100 px es una grilla de dos columnas; en pantallas chicas, una sola.
+
+Al escribir: pon la nota, cita o destacado **después** del párrafo que acompaña. Si queda después de un título o de una tabla, no tiene texto al lado y se queda en la columna de lectura.
