@@ -53,7 +53,7 @@
   --sombra:0 12px 32px rgba(43,64,82,.14);
 
   /* Medidas */
-  --topbar-h:64px;--side-w:248px;--medida:40rem;--ancho:60rem;
+  --topbar-h:64px;--side-w:248px;--medida:40rem;--ancho:72rem;--lateral:min(20rem,calc(100% - var(--medida) - var(--s7)));
 }
 @media (max-width:899px){
   :root{--t-h1:32px;--t-h2:25px;--t-h3:19px;--t-frase:21px;--t-bajada:19px;--t-cuerpo:17px}
@@ -500,8 +500,6 @@ a.autor:hover{color:var(--texto)}
 .g-punto+.g-punto,.g-leyenda .g-punto:not(:first-child){margin-left:var(--s3)}
 .grafico figcaption{font:var(--w-texto) var(--t-ui-2)/var(--lh-ui) var(--font-ui);color:var(--texto-2);border-top:1px solid var(--borde);padding-top:var(--s2)}
 @media (min-width:1200px){
-  :is(.principal,.contenido)>.grafico:not(.en-linea){float:right;clear:right;width:17rem;margin:var(--s1) calc(-1 * (var(--ancho) - var(--medida))) var(--s5) var(--s6)}
-  .contenido>h2{clear:right}
 }
 
 /* ---------- Encuesta: barras y tablas de datos ---------- */
@@ -529,12 +527,11 @@ a.autor:hover{color:var(--texto)}
 table.tabla-datos td{white-space:nowrap}
 table.versus th[scope=row]{min-width:9rem}
 table.versus td:last-child{min-width:9rem}
-.contenido>blockquote{margin:var(--s5) 0;padding:var(--s1) 0 var(--s1) var(--s5);border-left:var(--regla) solid var(--amethyst-smoke);max-width:var(--medida)}
-.contenido>blockquote p{font:italic var(--w-texto) var(--t-cuerpo)/var(--lh-prosa) var(--font-lectura);color:var(--texto);margin:0}
+:is(.contenido,.fila-txt,.fila-lat)>blockquote{margin:var(--s5) 0;padding:var(--s1) 0 var(--s1) var(--s5);border-left:var(--regla) solid var(--amethyst-smoke);max-width:var(--medida)}
+:is(.contenido,.fila-txt,.fila-lat)>blockquote p{font:italic var(--w-texto) var(--t-cuerpo)/var(--lh-prosa) var(--font-lectura);color:var(--texto);margin:0}
 
 /* ---------- Tarjetas de contextos ---------- */
 .ctx-grid{align-items:start;margin:var(--s5) 0}
-.principal>.contenido:is(:has(>.ctx-grid),:has(table.versus)){max-width:var(--ancho)}
 .card.ctx{padding:var(--s3);gap:0;background:var(--fondo-suave);border-color:transparent}
 .card.ctx.sel{background:var(--fondo-acento);border:2px solid var(--acento);padding:calc(var(--s3) - 1px)}
 .card.ctx summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:var(--s2)}
@@ -645,4 +642,27 @@ table.versus td:last-child{min-width:9rem}
   .lamina>summary{padding:var(--s5) var(--s4) var(--s4)}
   .lamina .titular{flex-direction:column;align-items:flex-start}
   .lamina .lectura{grid-template-columns:minmax(0,1fr);gap:var(--s4);margin:0 var(--s4)}
+
+/* =========================================================
+   Regla de composición: la página se usa entera.
+   1. El texto corrido nunca pasa de --medida (unos 75 caracteres).
+   2. Lo que no es prosa (tablas, tarjetas, gráficos, fichas,
+      figuras) ocupa todo el ancho del contenido.
+   3. Lo que acompaña al texto (notas, citas, destacados, comentarios,
+      cifras chicas) va al lado del párrafo que acompaña, en una
+      columna lateral, no debajo. El build arma esas filas (.fila).
+   Así la derecha no queda vacía y las líneas siguen cómodas.
+   ========================================================= */
+.principal>.contenido{max-width:none}
+:is(.principal,.contenido)>:is(.tw,.grid,.dato,.ficha,.figura,.indice,.indice-capitulos,.metodos,.glosario,.mapwrap,ol.pasos-plan,[data-filtrable],.filtros-caja,.portada,.resumen-memoria,.desplegables,.relaciones,.conceptos,.fila){max-width:none}
+.fila-txt>*{max-width:var(--medida)}
+.fila-lat>*{max-width:var(--medida)}
+@media (min-width:1100px){
+  .fila{display:grid;grid-template-columns:minmax(0,var(--medida)) minmax(14rem,1fr);gap:var(--s7);align-items:start;margin:0 0 var(--s4)}
+  .fila-lat>*{max-width:none}
+  .fila-lat>:first-child{margin-top:var(--s1)}
+  .fila-lat .band .big{font-size:var(--t-h3);line-height:var(--lh-sub)}
+  .fila-lat blockquote p,.fila-lat .note p,.fila-lat .cita blockquote{font-size:var(--t-cuerpo-2)}
+  .fila-lat .grafico{max-width:none;margin-top:0}
+  .fila-lat .comentario{margin-top:0}
 }
