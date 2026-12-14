@@ -642,6 +642,7 @@ table.versus td:last-child{min-width:9rem}
   .lamina>summary{padding:var(--s5) var(--s4) var(--s4)}
   .lamina .titular{flex-direction:column;align-items:flex-start}
   .lamina .lectura{grid-template-columns:minmax(0,1fr);gap:var(--s4);margin:0 var(--s4)}
+}
 
 /* =========================================================
    Regla de composición: la página se usa entera.
