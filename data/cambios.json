@@ -1,5 +1,15 @@
 [
   {
+    "fecha": "2026-12-14",
+    "titulo": "Marco metodológico rehecho",
+    "cambios": [
+      "El capítulo 3 queda en cuatro páginas: Lo que dicen las fuentes, Contextos de estudio, Plan de metodologías (pendiente) y Encuesta inicial.",
+      "Los nueve contextos pasan a tarjetas con imagen y un apartado nuevo, ¿Es un problema?, con cifras de la encuesta. El criterio 'Qué tanto le pesa' se llama ahora 'Qué tanto le afecta'.",
+      "Nueva página con la encuesta inicial (99 respuestas): método, resultados con gráficos y comparación con la bibliografía.",
+      "Salen los diez métodos de diseño, el plan mínimo y los aspectos éticos de la versión anterior."
+    ]
+  },
+  {
     "fecha": "2026-12-03",
     "titulo": "Introducción en dos páginas",
     "cambios": [

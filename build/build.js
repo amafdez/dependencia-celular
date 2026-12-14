@@ -144,6 +144,9 @@ function atajos(html, raiz) {
   html = html.replace(/\[\[circulo\]\]/g, () => circulo());
   html = html.replace(/\[\[imagen:(?:([\w-]+)\|)?([^\]]+)\]\]/g, (_, id, t) => imagenPendiente(t, '', id, raiz));
   html = html.replace(/<p>\s*\[\[grafico:([\w-]+)\]\]\s*<\/p>/g, (_, id) => grafico(id, raiz));
+  html = html.replace(/<p>\s*\[\[enc:([\w-]+)\]\]\s*<\/p>/g, (_, id) => encuesta(id));
+  html = html.replace(/<p>\s*\[\[contextos\]\]\s*<\/p>/g, () => tarjetasContextos(raiz));
+  html = html.replace(/<p>\s*\[\[comparacion\]\]\s*<\/p>/g, () => tablaComparacion());
   html = html.replace(/\[\[pv\]\]/g, '<span class="pv">[por verificar]</span>');
   html = html.replace(/href="\/(?!\/)/g, `href="${raiz}`); // enlaces internos escritos como /ruta/
   return html;
@@ -212,6 +215,76 @@ function grafico(id, raiz) {
   if (!g) throw new Error('Gráfico desconocido: ' + id);
   const x = g();
   return `<figure class="grafico${x.enLinea ? ' en-linea' : ''}">${x.svg}${x.datos}<figcaption>${esc(x.pie)} Fuente: ${enlaceFuente(x.fuente, raiz, autorAnio(F[x.fuente]))}.</figcaption></figure>`;
+}
+
+// ---------- encuesta inicial y contextos ----------
+const MET = leerJSON('metodologia.json');
+const ENC = leerJSON('encuesta.json');
+const pc = (n, t) => Math.round((100 * n) / t);
+const fmtPc = (v) => `${v} %`;
+// Gráfico de barras horizontales en HTML: filas [{et, v, n?, nota?, enf?}], v en porcentaje.
+function barras(filas, { titulo, pie, escala = 100, sufijo = ' %' } = {}) {
+  const li = filas.map((f) => `<li><span class="et">${esc(f.et)}${f.n ? `<small>${esc(f.n)}</small>` : ''}</span><span class="pista"><i${f.enf ? ' class="enf"' : ''} style="width:${Math.max(1, (100 * f.v) / escala).toFixed(1)}%"></i></span><b>${f.v}${sufijo}</b></li>`).join('');
+  return `<figure class="dato">${titulo ? `<h3>${esc(titulo)}</h3>` : ''}<ul class="barras">${li}</ul><figcaption>${esc(pie || '')}${pie ? ' ' : ''}Fuente: encuesta inicial, n = ${ENC.n}.</figcaption></figure>`;
+}
+// Barra apilada por fila: segmentos [{et, v, clase}], con v como conteo.
+function apilada(filas, leyenda, { titulo, pie } = {}) {
+  const li = filas.map((f) => { const t = f.segs.reduce((a, x) => a + x.v, 0); return `<li><span class="et">${esc(f.et)}<small>n = ${t}</small></span><span class="pista apil">${f.segs.map((x, i) => `<i class="s${i}" style="width:${(100 * x.v / t).toFixed(1)}%" title="${esc(leyenda[i])}: ${x.v}">${x.v / t >= 0.07 ? pc(x.v, t) : ''}</i>`).join('')}</span></li>`; }).join('');
+  return `<figure class="dato">${titulo ? `<h3>${esc(titulo)}</h3>` : ''}<p class="g-leyenda">${leyenda.map((l, i) => `<span class="g-punto s${i}"></span>${esc(l)}`).join(' ')}</p><ul class="barras apiladas">${li}</ul><figcaption>${esc(pie || '')}${pie ? ' ' : ''}Porcentaje dentro de cada fila. Fuente: encuesta inicial, n = ${ENC.n}.</figcaption></figure>`;
+}
+function percepcionSVG() {
+  const P = ENC.percepcion, pares = P.pares, fila = 5.2, ml = 8, w = 300, max = 220;
+  const x = (v) => ml + (v / max) * (w - ml - 8);
+  let g = '';
+  [0, 50, 100, 150, 200].forEach((v) => { g += `<line x1="${x(v)}" y1="18" x2="${x(v)}" y2="${18 + pares.length * fila}" stroke="${GG}" stroke-width="1" stroke-dasharray="2 3"/><text x="${x(v)}" y="12" text-anchor="middle" font-size="10" fill="${GT2}">${v}</text>`; });
+  pares.forEach(([creido, real], i) => {
+    const y = 18 + i * fila + fila / 2, sub = real > creido;
+    g += `<line x1="${x(creido)}" y1="${y}" x2="${x(real)}" y2="${y}" stroke="${sub ? GA : GG}" stroke-width="1.4"/><circle cx="${x(creido)}" cy="${y}" r="1.9" fill="#fff" stroke="${GT2}" stroke-width="1"/><circle cx="${x(real)}" cy="${y}" r="2" fill="${sub ? GA : GT2}"/>`;
+  });
+  return `<svg viewBox="0 0 ${w} ${22 + pares.length * fila}" role="img" aria-label="Cada fila es una persona: el círculo vacío marca los desbloqueos diarios que creía y el punto, los que registra su teléfono. ${P.subestiman} de ${P.n} registran más de lo que creían.">${g}</svg>`;
+}
+const tabla = (cab, filas, { clase = '' } = {}) => `<div class="tw"><table${clase ? ` class="${clase}"` : ''}><thead><tr>${cab.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${filas.map((f) => `<tr>${f.map((c, i) => (i === 0 ? `<th scope="row">${c}</th>` : `<td>${c}</td>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
+const cnt = (n, t) => `${n} (${pc(n, t)} %)`;
+const ENC_BLOQUES = {
+  area: () => barras(Object.entries(ENC.perfil.area).map(([et, n]) => ({ et, v: pc(n, ENC.n), n: `${n} personas`, enf: et.startsWith('Arte') })), { titulo: 'Área de estudio', pie: 'Mitad de la muestra viene de arte, diseño o arquitectura.' }),
+  'uso-situacion': () => barras(ENC.uso_situacion.map((f) => ({ et: f.et, v: f.pct, enf: f.et.startsWith('Estudiando por') })), { titulo: 'Quienes usan el celular mucho o bastante, según la situación', pie: 'Escala de 0 (casi nada) a 4 (mucho); se cuentan 3 y 4.' }),
+  ubicacion: () => barras(ENC.ubicacion.map((f) => ({ et: f.et, v: f.pct, n: `${f.alto} de ${f.n}`, enf: f.et.includes('a la vista') })), { titulo: 'Uso estudiando sola, según dónde deja el celular', pie: 'Porcentaje que lo usa mucho o bastante.' }),
+  'ultimo-lugar': () => tabla(['Lugar del último desbloqueo', 'Personas', 'Se arrepiente', 'Quedó peor que antes', 'Terminó en otra cosa', 'Más de 15 minutos', 'Entró con emoción negativa'],
+    ENC.ultimo_lugar.map((f) => [esc(f.et), f.n, cnt(f.arrepiente, f.n), cnt(f.peor, f.n), cnt(f.otra_cosa, f.n), cnt(f.largo, f.n), cnt(f.negativa, f.n)]), { clase: 'tabla-datos' }),
+  emocion: () => apilada([['Entró con una emoción negativa', 'negativa'], ['No entró con una emoción negativa', 'ninguna']].map(([et, k]) => ({ et, segs: [{ v: ENC.emocion[k].peor }, { v: ENC.emocion[k].igual }, { v: ENC.emocion[k].mejor }] })), ['Salió peor', 'Salió igual', 'Salió mejor'], { titulo: 'Cómo salió del último desbloqueo, según cómo entró' }),
+  motivo: () => barras(ENC.motivo.map((f) => ({ et: f.et, v: pc(f.arrepiente, f.n), n: `${f.arrepiente} de ${f.n}`, enf: ['Escapar', 'Casi sin', 'Distraerse'].some((p) => f.et.startsWith(p)) })).sort((a, b) => b.v - a.v), { titulo: 'Se arrepiente del último desbloqueo, según su motivo', pie: 'En color, los usos sin propósito.' }),
+  duracion: () => barras(ENC.duracion.map((f) => ({ et: f.et, v: pc(f.arrepiente, f.n), n: `${f.arrepiente} de ${f.n}`, enf: f.et.startsWith('5 a') || f.et.startsWith('15') || f.et.startsWith('Más') })), { titulo: 'Se arrepiente del último desbloqueo, según cuánto duró' }),
+  'uso-problematico': () => apilada([{ et: 'Cree que su uso es problemático', segs: ['Sí', 'A veces', 'No'].map((k) => ({ v: ENC.uso_problematico[k] })) }], ['Sí', 'A veces', 'No'], { titulo: '¿Sientes que tu uso del celular es problemático?', pie: 'La pregunta se agregó después de iniciada la aplicación: 6 personas no la respondieron.' }),
+  percepcion: () => { const P = ENC.percepcion; return `<figure class="dato percepcion"><h3>Desbloqueos por día: lo que creía y lo que registra su teléfono</h3>${percepcionSVG()}<p class="g-cifra"><strong>${P.subestiman} de ${P.n}</strong> desbloquean más de lo que creen</p><p class="g-leyenda"><span class="g-punto s3"></span>Lo que creía <span class="g-punto s0"></span>Lo que registra su teléfono, cuando es mayor <span class="g-punto s2"></span>Cuando es menor</p><figcaption>Cada fila es una persona, ordenadas de menos a más desbloqueos reales. Mediana creída: ${P.mediana_creida}; mediana registrada: ${P.mediana_real}. Fuente: encuesta inicial, n = ${P.n} personas con ambos datos.</figcaption></figure>`; },
+  'frases-habito': () => frases([/sin que me llegue/, /termino haciendo otra/, /sin darme cuenta/]),
+  'frases-ciclo': () => frases([/me siento mal/, /peor después/, /sentir mejor/], /peor después/),
+  'frases-dolor': () => frases([/diseñadas/, /usar menos/, /cuesta dejarlo/, /control/], /control/),
+  intento: () => apilada([{ et: '¿Has intentado usar menos el celular?', segs: Object.values(ENC.intento).map((v) => ({ v })) }], Object.keys(ENC.intento), { titulo: 'Intentos de usar menos el celular' }),
+  estrategias: () => barras(ENC.estrategias.items.map((f) => ({ et: f.et, v: pc(f.n, ENC.estrategias.n), n: `${f.n} de ${ENC.estrategias.n}` })), { titulo: 'Qué probaron quienes intentaron usar menos el celular', pie: 'Podían marcar varias.' }),
+  genero: () => tabla(['Frase (de acuerdo)', `Mujeres (n = ${ENC.genero_n.mujeres})`, `Hombres (n = ${ENC.genero_n.hombres})`, 'Diferencia'], ENC.genero_frases.map((f) => [esc(f.et), fmtPc(f.mujeres), fmtPc(f.hombres), `${Math.abs(f.mujeres - f.hombres)} ${Math.abs(f.mujeres - f.hombres) === 1 ? 'punto' : 'puntos'}`]), { clase: 'tabla-datos' }),
+  usuaria: () => tabla(['Indicador', `Cumple la condición (n = ${ENC.usuaria_vs_resto.n_usuaria})`, `Resto (n = ${ENC.usuaria_vs_resto.n_resto})`], ENC.usuaria_vs_resto.items.map((f) => [esc(f.et), fmtPc(f.usuaria), fmtPc(f.resto)]), { clase: 'tabla-datos' }),
+};
+function frases(patrones, enf) {
+  const filas = patrones.map((re) => ENC.frases.find((f) => re.test(f.et))).map((f) => ({ et: f.et, v: f.pct, n: `${f.n} de ${ENC.n}`, enf: enf ? enf.test(f.et) : true }));
+  return barras(filas, { titulo: 'Quienes están de acuerdo con cada frase', pie: 'Escala de 1 a 5; se cuentan 4 y 5.' });
+}
+function encuesta(id) {
+  const f = ENC_BLOQUES[id];
+  if (!f) throw new Error('Bloque de encuesta desconocido: ' + id);
+  return f();
+}
+const nivelChip = (v) => `<span class="nivel nivel-${slug(v)}">${esc(v)}</span>`;
+function tarjetasContextos(raiz) {
+  return `<div class="grid g3 ctx-grid">${MET.contextos.map((c) => {
+    const hay = ['webp', 'jpg', 'png'].find((e) => fs.existsSync(path.join(RAIZ, 'assets', 'img', `ctx-${c.n}.${e}`)));
+    const img = hay
+      ? `<img class="ctx-img" src="${raiz}assets/img/ctx-${c.n}.${hay}" alt="${esc(c.titulo)}" width="1200" height="800" loading="lazy" decoding="async">`
+      : `<div class="ctx-img ctx-vacia"><span class="ph-tag">Imagen pendiente</span></div>`;
+    return `<details class="card ctx${c.elegido ? ' sel' : ''}" id="contexto-${c.n}"><summary>${img}<span class="ctx-num">${c.n}${c.elegido ? ' · Elegido' : ''}</span><h3>${esc(c.titulo)}</h3><p>${esc(c.situacion)}</p><span class="ctx-mas" aria-hidden="true"></span></summary><dl><div><dt>Qué dice la bibliografía</dt><dd>${esc(c.bibliografia)}</dd></div><div><dt>¿Es un problema?</dt><dd>${esc(c.problema)}</dd></div><div><dt>Por qué sirve</dt><dd>${esc(c.sirve)}</dd></div><div><dt>Cuidado</dt><dd>${esc(c.cuidado)}</dd></div></dl></details>`;
+  }).join('')}</div>`;
+}
+function tablaComparacion() {
+  return `<div class="tw"><table><caption class="sr">Comparación de los nueve contextos según cuatro criterios</caption><thead><tr><th scope="col">Contexto</th>${MET.criterios.map((x) => `<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${MET.contextos.map((c) => `<tr${c.elegido ? ' class="top"' : ''}><th scope="row">${c.n}. ${esc(c.titulo)}${c.elegido ? ' <span class="sr">(elegido)</span>' : ''}</th>${c.valores.map((v) => `<td>${nivelChip(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 // ---------- navegación ----------
 function enlacesPlanos() {
@@ -556,55 +629,16 @@ ${grupos.map((g) => `<h2 id="${g.id}">${esc(g.titulo)}</h2><dl class="glosario">
   paginasContenido.push({ url, datos: {} });
 }
 
-// 1c. metodología
+// 1c. marco metodológico: portada del capítulo (las cuatro páginas son Markdown en content/marco-metodologico/)
 {
-  const MET = leerJSON('metodologia.json');
   const url = 'marco-metodologico/';
   const raiz = prefijo(url);
-  const titulos = [
-    { id: 'parametros', texto: 'Parámetros de la investigación', nivel: 2 },
-    { id: 'contextos', texto: 'Contextos considerados', nivel: 2 },
-    { id: 'comparacion', texto: 'Comparación', nivel: 2 },
-    { id: 'metodos', texto: 'Métodos de diseño', nivel: 2 },
-    { id: 'plan-minimo', texto: 'Plan mínimo', nivel: 2 },
-    { id: 'aspectos-eticos', texto: 'Aspectos éticos', nivel: 2 },
-  ];
-  const nivel = (v) => `<span class="nivel nivel-${slug(v)}">${esc(v)}</span>`;
-  const cuerpo = `<h2 id="parametros">Parámetros de la investigación</h2>
-<dl class="ficha">
-<div><dt>Usuaria</dt><dd>Mujeres de 20 a 24 años en la universidad. Decidido el 17 nov 2026. En la revisión de ${enlaceFuente('mostyn-sullivan-george-2023', raiz)}, la mayoría de los estudios reporta más uso problemático en mujeres, y en un estudio citado ahí el uso compensatorio fue el predictor más fuerte en ellas. <span class="pv">Falta decidir si se acota a una carrera.</span></dd></div>
-<div><dt>Contexto</dt><dd>Estudio individual con el teléfono a la vista. Decidido el 17 nov 2026. Tiene el mejor respaldo en las fuentes, es propio de la usuaria y es observable: una sesión de estudio tiene inicio, fin y un lugar fijo. Contiene el círculo vicioso completo y deja el gesto en un espacio físico acotado, el escritorio.</dd></div>
-<div><dt>Unidad de observación</dt><dd>El <a href="${raiz}marco-teorico/conceptos/desbloqueo/">desbloqueo</a>, no el <a href="${raiz}marco-teorico/conceptos/tiempo-en-pantalla/">tiempo en pantalla</a>. El desbloqueo mide la frecuencia del gesto, que es lo que el hábito repite y lo que el contexto no cambia.</dd></div>
-<div><dt>Alcance</dt><dd>El gesto de desbloquear sin propósito durante el estudio, desde que aparece el impulso hasta que la usuaria vuelve, o no, a su tarea.</dd></div>
-<div><dt>Muestra</dt><dd>Por conveniencia, calidad antes que cantidad. <span class="pv">El número de participantes está por definir con la profesora.</span></dd></div>
-</dl>
-<div class="note"><p>El contexto cambia cuánto dura el uso, pero no cada cuánto se toma el teléfono (${enlaceFuente('heitmayer-lahlou-2021', raiz, 'Heitmayer y Lahlou, 2021')}). Por eso el contexto no define dónde existe el hábito, sino dónde pesa más y dónde es más factible intervenirlo.</p></div>
-<h2 id="contextos">Contextos considerados</h2>
-<p class="intro">Nueve situaciones donde aparece el problema. El proyecto combina las dos primeras; las demás quedan como alternativas documentadas.</p>
-<div class="metodos contextos">${MET.contextos.map((c) => `<details class="metodo${c.elegido ? ' elegido' : ''}" id="contexto-${c.n}"${c.elegido ? ' open' : ''}><summary><span class="num" aria-hidden="true">${c.n}</span><span class="tit"><strong>${esc(c.titulo)}</strong><span class="meta">${esc(c.situacion)}</span></span>${c.elegido ? '<span class="chip pl">Elegido</span>' : ''}<span class="chip${c.origen === 'Bibliografía' ? '' : ' pend'}">${esc(c.origen)}</span></summary><dl><div><dt>Qué dice la bibliografía</dt><dd>${esc(c.bibliografia)}</dd></div><div><dt>Por qué sirve</dt><dd>${esc(c.sirve)}</dd></div><div><dt>Cuidado</dt><dd>${esc(c.cuidado)}</dd></div></dl></details>`).join('')}</div>
-<h2 id="comparacion">Comparación</h2>
-<p class="intro">Valoración propia, no datos: sirve para justificar la elección.</p>
-<div class="tw"><table><caption class="sr">Comparación de los nueve contextos según cuatro criterios</caption><thead><tr><th scope="col">Contexto</th>${MET.criterios.map((x) => `<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${MET.contextos.map((c) => `<tr${c.elegido ? ' class="top"' : ''}><th scope="row">${c.n}. ${esc(c.titulo)}${c.elegido ? ' <span class="sr">(elegido)</span>' : ''}</th>${c.valores.map((v) => `<td>${nivel(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-<div class="note"><p>Una advertencia que aplica a cualquier contexto: agregar fricción ayuda a quien chequea por hábito, pero puede aumentar el estrés de quien lo hace de forma compulsiva (${enlaceFuente('koban-2026', raiz, 'Koban, 2026')}). El levantamiento debe distinguir ambos perfiles antes de diseñar.</p></div>
-<h2 id="metodos">Métodos de diseño</h2>
-${comentario('En revisión. Por conversar: falta registrar los métodos que ya estás aplicando.')}
-<p class="intro">Propuesta inicial de diez métodos de <em>Universal Methods of Design</em> (Martin y Hanington, 2012). Ninguno es encuesta. Van desde lo que mide la conducta hasta lo que explica su sentido; el número es el del método en el libro.</p>
-<div class="note"><p>Dos límites que advierten las propias fuentes. El autorreporte es poco fiable para gestos tan breves y automáticos: las personas no recuerdan haber tomado el teléfono (Heitmayer y Lahlou, 2021). Y saberse observada cambia la conducta (efecto Hawthorne). Por eso conviene combinar al menos un método que registre conducta con uno que recoja significado.</p></div>
-<div class="metodos">${MET.metodos.map((m, i) => `<details class="metodo" id="metodo-${m.num}"><summary><span class="num" aria-hidden="true">${i + 1}</span><span class="tit"><strong>${esc(m.es)}</strong><span class="meta">${esc(m.en)} · método ${m.num}</span></span><span class="chip">${esc(m.foco)}</span></summary><dl><div><dt>Qué es</dt><dd>${esc(m.que)}</dd></div><div><dt>Cómo aplicarlo</dt><dd>${esc(m.como)}</dd></div><div><dt>Qué entrega</dt><dd>${esc(m.entrega)}</dd></div><div><dt>Cuidado</dt><dd>${esc(m.cuidado)}</dd></div></dl></details>`).join('')}</div>
-<p class="meta" style="margin-top:16px">Fuera de los diez: Love Letter and Breakup Letter (la usuaria le escribe una carta de amor y una de ruptura a su teléfono; número del método <span class="pv">por verificar</span>) y Entrevistas (48), que ya va dentro de varios de los anteriores.</p>
-<p class="meta">Martin, B., y Hanington, B. (2012). <i>Universal methods of design: 100 ways to research complex problems, develop innovative ideas, and design effective solutions</i>. Rockport Publishers.</p>
-<h2 id="plan-minimo">Plan mínimo</h2>
-${comentario('En revisión. Propuesta para discutir con la profesora.')}
-<p class="intro">Cuatro métodos bien hechos con pocas participantes entregan más que diez superficiales. Calza con la indicación de la profesora Manns: muestra por conveniencia, calidad antes que cantidad.</p>
-<ol class="pasos-plan">${MET.plan.map((p) => `<li><h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p></li>`).join('')}</ol>
-<h3 style="margin-top:32px">Qué responde cada paso</h3>
-<div class="tw"><table><thead><tr><th scope="col">Pregunta</th><th scope="col">Método</th><th scope="col">Constructo que alimenta</th></tr></thead><tbody>${MET.preguntas.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>
-<h2 id="aspectos-eticos">Aspectos éticos</h2>
-${comentario('Pendiente.')}
-<ul class="contenido-lista"><li>Consentimiento informado por escrito.</li><li>Datos anónimos.</li><li>La participante puede retirarse en cualquier momento.</li><li>Si se usan capturas de pantalla o fotos, que no aparezcan terceros ni conversaciones privadas.</li><li>En observación en espacios públicos, no registrar caras ni datos de personas identificables.</li></ul>
-<p class="meta">Falta cerrar la versión final con la profesora.</p>`;
-  escribir(url, pagina({ url, titulo: 'Marco metodológico', label: 'Capítulo 3', resumen: 'Para quién, dónde y qué se observa, con qué métodos y bajo qué resguardos éticos.', estado: 'en revisión', actualizado: '2026-12-02', cuerpo, titulos, rastro: [{ titulo: 'Marco metodológico' }] }));
-  indexarSecciones(url, 'Marco metodológico', cuerpo, 'Contextos, métodos de levantamiento, plan mínimo, aspectos éticos y muestra.');
+  const g = NAV.find((n) => n.url === url);
+  const cuerpo = `<div class="band"><p class="label">Cómo leerlo</p><p class="big">Primero lo que enseñan las fuentes, después dónde estudiar el gesto, luego cómo se estudiará y, por último, lo que ya mostró la encuesta.</p></div>
+<ul class="indice">${g.items.map((it) => { const p = paginasContenido.find((x) => x.url === it.url); return filaIndice(`${raiz}${it.url}`, esc(it.titulo), p ? p.datos.resumen : '', p && p.datos.estado ? (ESTADOS[p.datos.estado] || ESTADOS.vigente)[0] : ''); }).join('')}</ul>`;
+  escribir(url, pagina({ url, titulo: 'Marco metodológico', label: 'Capítulo 3', resumen: 'Para quién, dónde y cómo se estudia el gesto de revisar el celular, y qué mostró la primera encuesta.', estado: 'en revisión', actualizado: '2026-12-14', cuerpo, rastro: [{ titulo: 'Marco metodológico' }], anterior: null, siguiente: null }));
+  paginasContenido.push({ url, datos: {} });
+  indexarSecciones(url, 'Marco metodológico', cuerpo, 'Lo que dicen las fuentes, contextos de estudio, plan de metodologías y encuesta inicial.');
 }
 
 // 2. índice de cada grupo (por ejemplo /planteamiento/)
@@ -730,7 +764,7 @@ ${filtros}
 
 // 6c. direcciones antiguas: redirigen a la nueva ubicación
 {
-  const MOV = { 'planteamiento/': 'introduccion/', 'planteamiento/antecedentes-y-problema/': 'marco-teorico/descripcion-de-la-investigacion/', 'planteamiento/pregunta-y-objetivos/': 'introduccion/', 'planteamiento/usuaria-y-contexto/': 'marco-metodologico/#parametros', 'metodologia/': 'marco-metodologico/', 'marco-teorico/el-vacio/': 'oportunidad/', 'pendientes/': 'organizacion/' };
+  const MOV = { 'planteamiento/': 'introduccion/', 'planteamiento/antecedentes-y-problema/': 'marco-teorico/descripcion-de-la-investigacion/', 'planteamiento/pregunta-y-objetivos/': 'introduccion/', 'planteamiento/usuaria-y-contexto/': 'marco-metodologico/lo-que-dicen-las-fuentes/#parametros-de-la-investigacion', 'metodologia/': 'marco-metodologico/', 'marco-teorico/el-vacio/': 'oportunidad/', 'pendientes/': 'organizacion/' };
   for (const [de, a] of Object.entries(MOV)) {
     const r = prefijo(de) + a;
     escribir(de, `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${r}"><link rel="canonical" href="${r}"><title>Esta página se movió</title></head><body><p>Esta página se movió. <a href="${r}">Ir a la nueva ubicación</a>.</p></body></html>`);
