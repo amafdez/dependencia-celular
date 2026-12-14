@@ -8,7 +8,7 @@ toc: no
 ---
 
 <header class="portada hero hero-portada">
-[[imagen:portada|Retrato plano y dibujado: el rostro de una universitaria se estira hacia el teléfono que sostiene, mientras su cuaderno queda atrás.]]
+[[imagen:portada|Ilustración plana: una universitaria sentada mira el teléfono que sostiene; su rostro se estira hacia la pantalla iluminada, sobre fondo burdeo.]]
 <div class="hero-txt">
 <p class="portada-sup">Proyecto de título · Diseño · Universidad del Desarrollo · 2026</p>
 <h1>Dependencia celular</h1>

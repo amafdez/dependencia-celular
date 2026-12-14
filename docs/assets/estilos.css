@@ -638,3 +638,10 @@ table.versus td:last-child{min-width:9rem}
   .fila-lat .grafico{max-width:none;margin-top:0}
   .fila-lat .comentario{margin-top:0}
 }
+/* Portada: fondo burdeo continuo con la ilustración (mismo tono que el fondo de la imagen, sin corte) */
+.hero-portada{--hero-fondo:#5b1644;--hero-texto:#fff}
+.hero-portada>.ilustracion{width:62%}
+.hero-portada>.ilustracion img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:100% 50%;-webkit-mask-image:none;mask-image:none}
+.hero-portada .portada-sup{color:rgba(255,255,255,.78)!important}
+.hero-portada .portada-tesis{color:rgba(255,255,255,.92)}
+@media (max-width:900px){.hero-portada>.ilustracion{width:100%}.hero-portada>.ilustracion img{height:auto;aspect-ratio:4/3;object-position:85% 50%}.portada.hero-portada .hero-txt{margin-top:0}}
