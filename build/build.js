@@ -61,11 +61,13 @@ function chipsEstado(estado, actualizado) {
 function comentario(html) {
   return `<aside class="comentario" aria-label="Comentario de Claude"><span class="avatar" aria-hidden="true">C</span><div class="com-cuerpo"><p class="com-autor">Claude</p>${/^\s*<p/.test(html) ? html : `<p>${html}</p>`}</div></aside>`;
 }
+// Versión por contenido de una imagen, para que el navegador no use una copia vieja al reemplazarla.
+function verImg(arch) { try { return '?v=' + require('crypto').createHash('md5').update(fs.readFileSync(path.join(RAIZ, 'assets', 'img', arch))).digest('hex').slice(0, 8); } catch (e) { return ''; } }
 // Imagen pendiente: marca el lugar y el concepto que debe ilustrar.
 function imagenPendiente(concepto, clase = '', id = '', raiz = '') {
   const ext = id && ['webp', 'jpg', 'png', 'svg'].find((e) => fs.existsSync(path.join(RAIZ, 'assets', 'img', `${id}.${e}`)));
   if (ext) {
-    return `<figure class="ph-imagen ilustracion${clase ? ' ' + clase : ''}"><img src="${raiz}assets/img/${id}.${ext}" alt="${esc(concepto)}" width="1600" height="1200" decoding="async"></figure>`;
+    return `<figure class="ph-imagen ilustracion${clase ? ' ' + clase : ''}"><img src="${raiz}assets/img/${id}.${ext}${verImg(id + '.' + ext)}" alt="${esc(concepto)}" width="1600" height="1200" decoding="async"></figure>`;
   }
   return `<figure class="ph-imagen${clase ? ' ' + clase : ''}"><div class="ph-caja"><span class="ph-tag">Imagen pendiente</span><p>${esc(concepto)}</p></div></figure>`;
 }
@@ -298,7 +300,7 @@ function tarjetasContextos(raiz) {
   return `<div class="grid g3 ctx-grid">${MET.contextos.map((c) => {
     const hay = ['webp', 'jpg', 'png'].find((e) => fs.existsSync(path.join(RAIZ, 'assets', 'img', `ctx-${c.n}.${e}`)));
     const img = hay
-      ? `<img class="ctx-img" src="${raiz}assets/img/ctx-${c.n}.${hay}" alt="${esc(c.titulo)}" width="1200" height="800" loading="lazy" decoding="async">`
+      ? `<img class="ctx-img" src="${raiz}assets/img/ctx-${c.n}.${hay}${verImg('ctx-' + c.n + '.' + hay)}" alt="${esc(c.titulo)}" width="1200" height="800" loading="lazy" decoding="async">`
       : `<div class="ctx-img ctx-vacia"><span class="ph-tag">Imagen pendiente</span></div>`;
     return `<details class="card ctx${c.elegido ? ' sel' : ''}" id="contexto-${c.n}"><summary>${img}<span class="ctx-num">${c.n}${c.elegido ? ' · Elegido' : ''}</span><h3>${esc(c.titulo)}</h3><p>${esc(c.situacion)}</p><span class="ctx-mas" aria-hidden="true"></span></summary><dl><div><dt>Qué dice la bibliografía</dt><dd>${esc(c.bibliografia)}</dd></div><div><dt>¿Es un problema?</dt><dd>${esc(c.problema)}</dd></div><div><dt>Por qué sirve</dt><dd>${esc(c.sirve)}</dd></div><div><dt>Cuidado</dt><dd>${esc(c.cuidado)}</dd></div></dl></details>`;
   }).join('')}</div>`;
