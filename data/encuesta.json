@@ -1,0 +1,876 @@
+{
+ "n": 99,
+ "perfil": {
+  "genero": {
+   "Mujer": 60,
+   "Hombre": 35,
+   "Otro o prefiere no decir": 4
+  },
+  "edad": {
+   "20 a 24": 85,
+   "25 o más": 14
+  },
+  "area": {
+   "Arte, diseño o arquitectura": 50,
+   "Salud": 12,
+   "Administración, economía o derecho": 11,
+   "Ciencias sociales, humanidades o educación": 9,
+   "Ingeniería, tecnología o ciencias": 8,
+   "Otra": 5,
+   "No he estudiado en educación superior": 4
+  },
+  "celular": {
+   "iPhone": 91,
+   "Android": 8
+  },
+  "ocupacion": {
+   "Estudia": 70,
+   "Trabaja": 18,
+   "Estudia y trabaja": 9,
+   "Ninguna": 2
+  },
+  "usuaria": 27
+ },
+ "uso_situacion": [
+  {
+   "et": "En la cama",
+   "pct": 89,
+   "n": 99
+  },
+  {
+   "et": "Esperando o en traslado",
+   "pct": 87,
+   "n": 99
+  },
+  {
+   "et": "Estudiando por su cuenta",
+   "pct": 59,
+   "n": 99
+  },
+  {
+   "et": "En clases",
+   "pct": 28,
+   "n": 99
+  },
+  {
+   "et": "Estudiando con otras personas",
+   "pct": 21,
+   "n": 98
+  },
+  {
+   "et": "Con amigos o familia",
+   "pct": 8,
+   "n": 95
+  },
+  {
+   "et": "En el taller o laboratorio",
+   "pct": 4,
+   "n": 76
+  }
+ ],
+ "ubicacion": [
+  {
+   "et": "Sobre la mesa, a la vista",
+   "n": 39,
+   "alto": 31,
+   "pct": 79
+  },
+  {
+   "et": "Sobre la mesa, boca abajo",
+   "n": 41,
+   "alto": 16,
+   "pct": 39
+  },
+  {
+   "et": "En la mano",
+   "n": 13,
+   "alto": 9,
+   "pct": 69
+  }
+ ],
+ "ultimo_lugar": [
+  {
+   "et": "Estudiando o trabajando por su cuenta",
+   "n": 31,
+   "arrepiente": 25,
+   "peor": 15,
+   "otra_cosa": 17,
+   "largo": 18,
+   "negativa": 29
+  },
+  {
+   "et": "En casa, sin hacer nada",
+   "n": 35,
+   "arrepiente": 18,
+   "peor": 7,
+   "otra_cosa": 15,
+   "largo": 8,
+   "negativa": 23
+  },
+  {
+   "et": "Esperando o en traslado",
+   "n": 18,
+   "arrepiente": 10,
+   "peor": 5,
+   "otra_cosa": 8,
+   "largo": 7,
+   "negativa": 13
+  },
+  {
+   "et": "En la cama",
+   "n": 8,
+   "arrepiente": 5,
+   "peor": 6,
+   "otra_cosa": 3,
+   "largo": 7,
+   "negativa": 6
+  }
+ ],
+ "emocion": {
+  "negativa": {
+   "n": 76,
+   "peor": 32,
+   "igual": 37,
+   "mejor": 7,
+   "arrepiente": 56
+  },
+  "ninguna": {
+   "n": 23,
+   "peor": 2,
+   "igual": 18,
+   "mejor": 3,
+   "arrepiente": 4
+  }
+ },
+ "emocion_detalle": [
+  {
+   "et": "Frustración",
+   "n": 11,
+   "peor": 9
+  },
+  {
+   "et": "Estrés o ansiedad",
+   "n": 18,
+   "peor": 10
+  },
+  {
+   "et": "Cansancio",
+   "n": 36,
+   "peor": 15
+  }
+ ],
+ "motivo": [
+  {
+   "et": "Escapar de algo que incomodaba",
+   "n": 11,
+   "arrepiente": 11,
+   "peor": 8
+  },
+  {
+   "et": "Casi sin darse cuenta",
+   "n": 17,
+   "arrepiente": 14,
+   "peor": 7
+  },
+  {
+   "et": "Distraerse o matar el tiempo",
+   "n": 24,
+   "arrepiente": 16,
+   "peor": 12
+  },
+  {
+   "et": "Ver si había algo nuevo",
+   "n": 6,
+   "arrepiente": 3,
+   "peor": 0
+  },
+  {
+   "et": "Hacer algo concreto",
+   "n": 21,
+   "arrepiente": 9,
+   "peor": 3
+  },
+  {
+   "et": "Le llegó una notificación",
+   "n": 20,
+   "arrepiente": 7,
+   "peor": 4
+  }
+ ],
+ "duracion": [
+  {
+   "et": "Menos de 1 min",
+   "n": 4,
+   "arrepiente": 1
+  },
+  {
+   "et": "1 a 5 min",
+   "n": 27,
+   "arrepiente": 8
+  },
+  {
+   "et": "5 a 15 min",
+   "n": 27,
+   "arrepiente": 19
+  },
+  {
+   "et": "15 a 30 min",
+   "n": 18,
+   "arrepiente": 12
+  },
+  {
+   "et": "Más de 30 min",
+   "n": 23,
+   "arrepiente": 20
+  }
+ ],
+ "frases": [
+  {
+   "et": "Tomo el celular sin que me llegue una notificación",
+   "n": 83,
+   "pct": 84
+  },
+  {
+   "et": "Lo abro para algo concreto y termino haciendo otra cosa",
+   "n": 80,
+   "pct": 81
+  },
+  {
+   "et": "Las apps están diseñadas para que siga usándolas",
+   "n": 88,
+   "pct": 89
+  },
+  {
+   "et": "Quiero usar menos el celular",
+   "n": 83,
+   "pct": 84
+  },
+  {
+   "et": "Lo tomo cuando me siento mal",
+   "n": 74,
+   "pct": 75
+  },
+  {
+   "et": "Me cuesta dejarlo",
+   "n": 64,
+   "pct": 65
+  },
+  {
+   "et": "Lo reviso sin darme cuenta",
+   "n": 61,
+   "pct": 62
+  },
+  {
+   "et": "Me siento peor después de un rato sin propósito",
+   "n": 51,
+   "pct": 52
+  },
+  {
+   "et": "En el momento me hace sentir mejor",
+   "n": 48,
+   "pct": 48
+  },
+  {
+   "et": "Siento control sobre mi uso",
+   "n": 25,
+   "pct": 25
+  }
+ ],
+ "apps_control": {
+  "disenadas": 88,
+  "con_control": 24
+ },
+ "impulso": {
+  "impulso": 64,
+  "decision": 14
+ },
+ "poder_mediana": 7.0,
+ "uso_problematico": {
+  "n": 93,
+  "Sí": 25,
+  "A veces": 45,
+  "No": 23
+ },
+ "uso_problematico_cruce": [
+  {
+   "et": "Sí",
+   "n": 25,
+   "poder": 8.0,
+   "quiere_menos": 24,
+   "control": 3,
+   "desbloqueos": 147.0
+  },
+  {
+   "et": "A veces",
+   "n": 45,
+   "poder": 7.0,
+   "quiere_menos": 39,
+   "control": 12,
+   "desbloqueos": 98.0
+  },
+  {
+   "et": "No",
+   "n": 23,
+   "poder": 5.0,
+   "quiere_menos": 16,
+   "control": 10,
+   "desbloqueos": 106.0
+  }
+ ],
+ "percepcion": {
+  "n": 96,
+  "subestiman": 69,
+  "mediana_real": 109.0,
+  "mediana_creida": 60.0,
+  "uno_y_medio": 50,
+  "doble": 32,
+  "horas_real": 6.0,
+  "horas_creida": 6.0,
+  "pares": [
+   [
+    30,
+    32
+   ],
+   [
+    50,
+    38
+   ],
+   [
+    60,
+    40
+   ],
+   [
+    150,
+    41
+   ],
+   [
+    30,
+    43
+   ],
+   [
+    20,
+    44
+   ],
+   [
+    50,
+    45
+   ],
+   [
+    150,
+    49
+   ],
+   [
+    50,
+    50
+   ],
+   [
+    48,
+    50
+   ],
+   [
+    70,
+    53
+   ],
+   [
+    60,
+    60
+   ],
+   [
+    40,
+    60
+   ],
+   [
+    70,
+    64
+   ],
+   [
+    50,
+    65
+   ],
+   [
+    30,
+    65
+   ],
+   [
+    48,
+    66
+   ],
+   [
+    40,
+    67
+   ],
+   [
+    60,
+    68
+   ],
+   [
+    40,
+    70
+   ],
+   [
+    30,
+    74
+   ],
+   [
+    60,
+    74
+   ],
+   [
+    50,
+    75
+   ],
+   [
+    40,
+    76
+   ],
+   [
+    200,
+    79
+   ],
+   [
+    100,
+    80
+   ],
+   [
+    100,
+    83
+   ],
+   [
+    20,
+    85
+   ],
+   [
+    40,
+    85
+   ],
+   [
+    10,
+    85
+   ],
+   [
+    150,
+    86
+   ],
+   [
+    30,
+    87
+   ],
+   [
+    50,
+    88
+   ],
+   [
+    30,
+    88
+   ],
+   [
+    100,
+    89
+   ],
+   [
+    80,
+    93
+   ],
+   [
+    70,
+    93
+   ],
+   [
+    100,
+    96
+   ],
+   [
+    30,
+    96
+   ],
+   [
+    150,
+    96
+   ],
+   [
+    40,
+    97
+   ],
+   [
+    50,
+    98
+   ],
+   [
+    10,
+    103
+   ],
+   [
+    150,
+    106
+   ],
+   [
+    70,
+    106
+   ],
+   [
+    50,
+    107
+   ],
+   [
+    120,
+    107
+   ],
+   [
+    40,
+    109
+   ],
+   [
+    80,
+    109
+   ],
+   [
+    70,
+    110
+   ],
+   [
+    60,
+    111
+   ],
+   [
+    70,
+    114
+   ],
+   [
+    50,
+    116
+   ],
+   [
+    60,
+    117
+   ],
+   [
+    50,
+    117
+   ],
+   [
+    50,
+    119
+   ],
+   [
+    70,
+    119
+   ],
+   [
+    20,
+    120
+   ],
+   [
+    40,
+    121
+   ],
+   [
+    30,
+    122
+   ],
+   [
+    150,
+    124
+   ],
+   [
+    50,
+    124
+   ],
+   [
+    15,
+    126
+   ],
+   [
+    100,
+    129
+   ],
+   [
+    100,
+    132
+   ],
+   [
+    200,
+    134
+   ],
+   [
+    60,
+    135
+   ],
+   [
+    120,
+    136
+   ],
+   [
+    40,
+    141
+   ],
+   [
+    150,
+    141
+   ],
+   [
+    100,
+    141
+   ],
+   [
+    120,
+    145
+   ],
+   [
+    100,
+    149
+   ],
+   [
+    200,
+    153
+   ],
+   [
+    60,
+    160
+   ],
+   [
+    60,
+    162
+   ],
+   [
+    60,
+    165
+   ],
+   [
+    120,
+    172
+   ],
+   [
+    150,
+    172
+   ],
+   [
+    60,
+    175
+   ],
+   [
+    50,
+    176
+   ],
+   [
+    100,
+    176
+   ],
+   [
+    60,
+    177
+   ],
+   [
+    120,
+    179
+   ],
+   [
+    200,
+    182
+   ],
+   [
+    100,
+    183
+   ],
+   [
+    80,
+    183
+   ],
+   [
+    200,
+    184
+   ],
+   [
+    60,
+    185
+   ],
+   [
+    200,
+    187
+   ],
+   [
+    200,
+    191
+   ],
+   [
+    200,
+    193
+   ],
+   [
+    120,
+    198
+   ],
+   [
+    100,
+    199
+   ],
+   [
+    120,
+    204
+   ],
+   [
+    100,
+    206
+   ]
+  ]
+ },
+ "intento": {
+  "Sí, pero no me duró": 40,
+  "No, pero me gustaría": 28,
+  "Sí, y me funcionó": 26,
+  "No, y no me interesa": 5
+ },
+ "estrategias": {
+  "n": 66,
+  "items": [
+   {
+    "et": "Silenciar notificaciones",
+    "n": 39
+   },
+   {
+    "et": "Límites de tiempo del teléfono",
+    "n": 31
+   },
+   {
+    "et": "Apps de bloqueo",
+    "n": 20
+   },
+   {
+    "et": "Dejarlo en otra pieza",
+    "n": 18
+   },
+   {
+    "et": "Borrar apps",
+    "n": 17
+   }
+  ]
+ },
+ "genero_frases": [
+  {
+   "et": "Tomo el celular sin que me llegue una notificación",
+   "mujeres": 87,
+   "hombres": 86
+  },
+  {
+   "et": "Lo abro para algo concreto y termino haciendo otra cosa",
+   "mujeres": 77,
+   "hombres": 86
+  },
+  {
+   "et": "Las apps están diseñadas para que siga usándolas",
+   "mujeres": 92,
+   "hombres": 83
+  },
+  {
+   "et": "Quiero usar menos el celular",
+   "mujeres": 87,
+   "hombres": 80
+  },
+  {
+   "et": "Lo tomo cuando me siento mal",
+   "mujeres": 77,
+   "hombres": 71
+  },
+  {
+   "et": "Me cuesta dejarlo",
+   "mujeres": 68,
+   "hombres": 57
+  },
+  {
+   "et": "Lo reviso sin darme cuenta",
+   "mujeres": 62,
+   "hombres": 63
+  },
+  {
+   "et": "Me siento peor después de un rato sin propósito",
+   "mujeres": 53,
+   "hombres": 49
+  },
+  {
+   "et": "En el momento me hace sentir mejor",
+   "mujeres": 48,
+   "hombres": 51
+  },
+  {
+   "et": "Siento control sobre mi uso",
+   "mujeres": 28,
+   "hombres": 17
+  }
+ ],
+ "genero_n": {
+  "mujeres": 60,
+  "hombres": 35
+ },
+ "usuaria_vs_resto": {
+  "n_usuaria": 27,
+  "n_resto": 72,
+  "items": [
+   {
+    "et": "Usa mucho o bastante el celular estudiando sola",
+    "usuaria": 78,
+    "resto": 51
+   },
+   {
+    "et": "Abre para algo concreto y termina en otra cosa",
+    "usuaria": 89,
+    "resto": 78
+   },
+   {
+    "et": "Lo revisa sin darse cuenta",
+    "usuaria": 70,
+    "resto": 58
+   },
+   {
+    "et": "Se siente peor después de un rato sin propósito",
+    "usuaria": 63,
+    "resto": 47
+   },
+   {
+    "et": "Siente control sobre su uso",
+    "usuaria": 11,
+    "resto": 31
+   }
+  ]
+ },
+ "etapa2": {
+  "quieren": 14,
+  "quieren_y_cumplen": 2
+ },
+ "citas": [
+  {
+   "tema": "contexto",
+   "texto": "Con amigos casi ni lo veo, pero estudiando sola es como un imán"
+  },
+  {
+   "tema": "contexto",
+   "texto": "Cuando estoy sola en mi pieza haciendo entregas lo agarro cada cinco minutos, en el taller casi ni lo miro"
+  },
+  {
+   "tema": "ciclo",
+   "texto": "Semana de entregas, estaba sola en mi casa y cada vez que me abrumaba abría Instagram. Terminé más estresada que antes"
+  },
+  {
+   "tema": "ciclo",
+   "texto": "Tenía una entrega de tipografía y cada vez que me frustraba con el kerning agarraba el celu. Sentí que me estaba saboteando"
+  },
+  {
+   "tema": "habito",
+   "texto": "Estudiando sola para un control me di cuenta de que había revisado el celular como 20 veces en una hora"
+  },
+  {
+   "tema": "fallo",
+   "texto": "No discriminan con el contexto. No me interesa tener un filtro cuando estoy matando tiempo pero si cuando tengo que hacer algo y estoy usando el celular para procastinar"
+  },
+  {
+   "tema": "fallo",
+   "texto": "Me costaba mantenerlo cuando estaba estresada, que es justo cuando más lo necesitaba"
+  },
+  {
+   "tema": "fallo",
+   "texto": "Cuando estoy cansada no tengo energía para respetar los límites"
+  },
+  {
+   "tema": "fallo",
+   "texto": "No sirve bloquear Pinterest si lo necesito para trabajar"
+  }
+ ]
+}

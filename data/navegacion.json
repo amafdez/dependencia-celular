@@ -59,9 +59,28 @@
  },
  {
   "n": 3,
-  "titulo": "Marco metodológico",
+  "grupo": "Marco metodológico",
+  "id": "metodologico",
   "url": "marco-metodologico/",
-  "desc": "Parámetros de la investigación, métodos de diseño y aspectos éticos."
+  "desc": "Qué enseñan las fuentes, los contextos de estudio, el plan de métodos y la encuesta inicial.",
+  "items": [
+   {
+    "titulo": "Lo que dicen las fuentes",
+    "url": "marco-metodologico/lo-que-dicen-las-fuentes/"
+   },
+   {
+    "titulo": "Contextos de estudio",
+    "url": "marco-metodologico/contextos-de-estudio/"
+   },
+   {
+    "titulo": "Plan de metodologías",
+    "url": "marco-metodologico/plan-de-metodologias/"
+   },
+   {
+    "titulo": "Encuesta inicial",
+    "url": "marco-metodologico/encuesta-inicial/"
+   }
+  ]
  },
  {
   "n": 4,
