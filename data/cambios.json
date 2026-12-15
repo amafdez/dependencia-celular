@@ -1,9 +1,12 @@
 [
   {
     "fecha": "2026-12-15",
-    "titulo": "Encuesta inicial: enlace y fechas",
+    "titulo": "Encuesta inicial: base corregida y nueva organización",
     "cambios": [
-      "La ficha de la encuesta enlaza el formulario de Google Forms y da las fechas de aplicación: del 25 de octubre al 15 de noviembre de 2026."
+      "La ficha de la encuesta enlaza el formulario de Google Forms y da las fechas de aplicación: del 25 de octubre al 15 de noviembre de 2026.",
+      "Cifras recalculadas con la base corregida: 100 respuestas válidas.",
+      "Los resultados pasan a seis tarjetas de hallazgo que se abren en su lugar, con el detalle relatado, los gráficos y las citas. 'Cómo se hizo' queda plegado e incluye los límites.",
+      "Nueva comparación de perfiles para elegir a la usuaria: el género no separa; resalta quien estudia mayormente por su cuenta con el celular a la vista. Se marcan las personas que quieren seguir y coinciden con ese perfil."
     ]
   },
   {

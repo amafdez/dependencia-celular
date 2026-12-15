@@ -138,7 +138,7 @@ En los 39 relatos sobre por qué no funcionó se repiten cuatro razones. Fallan 
 
 </div>
 
-## Lo demás
+## Conclusiones
 
 <details class="pleg"><summary>¿Resalta un perfil?</summary>
 
