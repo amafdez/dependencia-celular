@@ -138,19 +138,23 @@ En los 39 relatos sobre por qué no funcionó se repiten cuatro razones. Fallan 
 
 </div>
 
-## ¿Resalta un perfil?
+## Lo demás
 
-La encuesta también sirve para elegir a la usuaria. Para eso se comparó cada grupo con su contraparte en cuatro indicadores: cuánto usan el celular estudiando solas, cómo se sienten después, cuánto control sienten y si dicen que su uso es problemático.
+<details class="pleg"><summary>¿Resalta un perfil?</summary>
+
+Para elegir a la usuaria se comparó cada grupo con su contraparte en cuatro indicadores.
 
 [[enc:perfiles]]
 
-El género no separa a nadie: mujeres y hombres responden casi igual. Lo que sí marca diferencia es la situación. Quienes tienen el celular a la vista o en la mano lo usan el doble estudiando solas (75 % frente a 38 %) y sienten mucho menos control (11 % frente a 40 %). También pesan tener entre 20 y 23 años, estudiar y estudiar mayormente sola. El área de diseño aparece con fuerza, pero es la mitad de la muestra, así que no se puede separar del sesgo.
+El género no separa a nadie: mujeres y hombres responden casi igual. Lo que marca diferencia es la situación: tener el celular a la vista o en la mano, tener entre 20 y 23 años, estudiar y estudiar mayormente sola. Diseño también resalta, pero es la mitad de la muestra, así que no se puede separar del sesgo.
 
-Juntando esas condiciones resalta un perfil: **estudiantes universitarias o universitarios de 20 a 24 años que estudian mayormente por su cuenta y tienen el celular a la vista o en la mano**. Son 28 personas, y frente al resto muestran todo el patrón con más fuerza: sienten cerca de un tercio del control que el resto (11 % frente a 31 %) y el doble dice que su uso es problemático.
+Juntas, esas condiciones definen un perfil: **estudiantes de 20 a 24 años que estudian mayormente por su cuenta con el celular a la vista o en la mano**. Son 28 personas, y frente al resto sienten un tercio del control (11 % frente a 31 %) y el doble dice que su uso es problemático (44 % frente a 21 %).
+
+De las 14 personas que quieren participar en la etapa siguiente, 2 coinciden con el perfil y 2 más coinciden salvo en que dejan el celular boca abajo.
 
 [[enc:voluntarios]]
 
-## Lo demás
+</details>
 
 <details class="pleg"><summary>Encuesta frente a la bibliografía</summary>
 
