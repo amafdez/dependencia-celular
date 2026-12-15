@@ -1,13 +1,13 @@
 {
- "n": 99,
+ "n": 100,
  "perfil": {
   "genero": {
-   "Mujer": 60,
+   "Mujer": 61,
    "Hombre": 35,
    "Otro o prefiere no decir": 4
   },
   "edad": {
-   "20 a 24": 85,
+   "20 a 24": 86,
    "25 o más": 14
   },
   "area": {
@@ -16,64 +16,64 @@
    "Administración, economía o derecho": 11,
    "Ciencias sociales, humanidades o educación": 9,
    "Ingeniería, tecnología o ciencias": 8,
-   "Otra": 5,
+   "Otra": 6,
    "No he estudiado en educación superior": 4
   },
   "celular": {
    "iPhone": 91,
-   "Android": 8
+   "Android": 9
   },
   "ocupacion": {
-   "Estudia": 70,
+   "Estudia": 71,
    "Trabaja": 18,
    "Estudia y trabaja": 9,
    "Ninguna": 2
   },
-  "usuaria": 27
+  "usuaria": 28
  },
  "uso_situacion": [
   {
    "et": "En la cama",
-   "pct": 89,
-   "n": 99
+   "pct": 88,
+   "n": 100
   },
   {
    "et": "Esperando o en traslado",
    "pct": 87,
-   "n": 99
+   "n": 100
   },
   {
    "et": "Estudiando por su cuenta",
-   "pct": 59,
-   "n": 99
+   "pct": 58,
+   "n": 100
   },
   {
    "et": "En clases",
    "pct": 28,
-   "n": 99
+   "n": 100
   },
   {
    "et": "Estudiando con otras personas",
-   "pct": 21,
-   "n": 98
+   "pct": 22,
+   "n": 99
   },
   {
    "et": "Con amigos o familia",
    "pct": 8,
-   "n": 95
+   "n": 96
   },
   {
    "et": "En el taller o laboratorio",
    "pct": 4,
-   "n": 76
+   "n": 77
   }
  ],
  "ubicacion": [
   {
    "et": "Sobre la mesa, a la vista",
-   "n": 39,
+   "n": 40,
    "alto": 31,
-   "pct": 79
+   "pct": 78
   },
   {
    "et": "Sobre la mesa, boca abajo",
@@ -128,9 +128,9 @@
  ],
  "emocion": {
   "negativa": {
-   "n": 76,
+   "n": 77,
    "peor": 32,
-   "igual": 37,
+   "igual": 38,
    "mejor": 7,
    "arrepiente": 56
   },
@@ -145,7 +145,7 @@
  "emocion_detalle": [
   {
    "et": "Frustración",
-   "n": 11,
+   "n": 12,
    "peor": 9
   },
   {
@@ -155,14 +155,14 @@
   },
   {
    "et": "Cansancio",
-   "n": 36,
+   "n": 37,
    "peor": 15
   }
  ],
  "motivo": [
   {
    "et": "Escapar de algo que incomodaba",
-   "n": 11,
+   "n": 12,
    "arrepiente": 11,
    "peor": 8
   },
@@ -220,50 +220,50 @@
   },
   {
    "et": "Más de 30 min",
-   "n": 23,
+   "n": 24,
    "arrepiente": 20
   }
  ],
  "frases": [
   {
    "et": "Tomo el celular sin que me llegue una notificación",
-   "n": 83,
+   "n": 84,
    "pct": 84
   },
   {
    "et": "Lo abro para algo concreto y termino haciendo otra cosa",
-   "n": 80,
+   "n": 81,
    "pct": 81
   },
   {
    "et": "Las apps están diseñadas para que siga usándolas",
-   "n": 88,
+   "n": 89,
    "pct": 89
   },
   {
    "et": "Quiero usar menos el celular",
    "n": 83,
-   "pct": 84
+   "pct": 83
   },
   {
    "et": "Lo tomo cuando me siento mal",
-   "n": 74,
+   "n": 75,
    "pct": 75
   },
   {
    "et": "Me cuesta dejarlo",
-   "n": 64,
+   "n": 65,
    "pct": 65
   },
   {
    "et": "Lo reviso sin darme cuenta",
-   "n": 61,
+   "n": 62,
    "pct": 62
   },
   {
    "et": "Me siento peor después de un rato sin propósito",
    "n": 51,
-   "pct": 52
+   "pct": 51
   },
   {
    "et": "En el momento me hace sentir mejor",
@@ -277,28 +277,28 @@
   }
  ],
  "apps_control": {
-  "disenadas": 88,
+  "disenadas": 89,
   "con_control": 24
  },
  "impulso": {
-  "impulso": 64,
+  "impulso": 65,
   "decision": 14
  },
  "poder_mediana": 7.0,
  "uso_problematico": {
-  "n": 93,
-  "Sí": 25,
+  "n": 94,
+  "Sí": 26,
   "A veces": 45,
   "No": 23
  },
  "uso_problematico_cruce": [
   {
    "et": "Sí",
-   "n": 25,
+   "n": 26,
    "poder": 8.0,
    "quiere_menos": 24,
    "control": 3,
-   "desbloqueos": 147.0
+   "desbloqueos": 149.0
   },
   {
    "et": "A veces",
@@ -318,12 +318,12 @@
   }
  ],
  "percepcion": {
-  "n": 96,
-  "subestiman": 69,
+  "n": 97,
+  "subestiman": 71,
   "mediana_real": 109.0,
   "mediana_creida": 60.0,
-  "uno_y_medio": 50,
-  "doble": 32,
+  "uno_y_medio": 51,
+  "doble": 33,
   "horas_real": 6.0,
   "horas_creida": 6.0,
   "pares": [
@@ -633,6 +633,10 @@
    ],
    [
     60,
+    164
+   ],
+   [
+    60,
     165
    ],
    [
@@ -676,7 +680,7 @@
     183
    ],
    [
-    200,
+    130,
     184
    ],
    [
@@ -715,7 +719,7 @@
  },
  "intento": {
   "Sí, pero no me duró": 40,
-  "No, pero me gustaría": 28,
+  "No, pero me gustaría": 29,
   "Sí, y me funcionó": 26,
   "No, y no me interesa": 5
  },
@@ -762,7 +766,7 @@
   },
   {
    "et": "Quiero usar menos el celular",
-   "mujeres": 87,
+   "mujeres": 85,
    "hombres": 80
   },
   {
@@ -772,7 +776,7 @@
   },
   {
    "et": "Me cuesta dejarlo",
-   "mujeres": 68,
+   "mujeres": 69,
    "hombres": 57
   },
   {
@@ -782,7 +786,7 @@
   },
   {
    "et": "Me siento peor después de un rato sin propósito",
-   "mujeres": 53,
+   "mujeres": 52,
    "hombres": 49
   },
   {
@@ -797,16 +801,16 @@
   }
  ],
  "genero_n": {
-  "mujeres": 60,
+  "mujeres": 61,
   "hombres": 35
  },
  "usuaria_vs_resto": {
-  "n_usuaria": 27,
+  "n_usuaria": 28,
   "n_resto": 72,
   "items": [
    {
     "et": "Usa mucho o bastante el celular estudiando sola",
-    "usuaria": 78,
+    "usuaria": 75,
     "resto": 51
    },
    {
@@ -816,12 +820,12 @@
    },
    {
     "et": "Lo revisa sin darse cuenta",
-    "usuaria": 70,
+    "usuaria": 71,
     "resto": 58
    },
    {
     "et": "Se siente peor después de un rato sin propósito",
-    "usuaria": 63,
+    "usuaria": 61,
     "resto": 47
    },
    {
