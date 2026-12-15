@@ -3,7 +3,7 @@ titulo: Encuesta inicial
 label: Capítulo 3 · Marco metodológico
 resumen: Cuestionario a 99 personas sobre cómo usan el celular, qué lo gatilla y por qué fallan las estrategias para usarlo menos.
 estado: en revisión
-actualizado: 2026-12-14
+actualizado: 2026-12-15
 ---
 
 La encuesta inicial es el primer levantamiento propio del proyecto. Sirve para mirar el problema con personas reales antes de diseñar el estudio con la usuaria: dónde pesa más el gesto, qué lo gatilla, qué tan consciente es y por qué fallan las estrategias que ya existen.
@@ -11,9 +11,9 @@ La encuesta inicial es el primer levantamiento propio del proyecto. Sirve para m
 ## Cómo se hizo
 
 <dl class="ficha">
-<div><dt>Qué</dt><dd>Cuestionario "Tu celular y tú", en Google Forms. Anónimo, de unos ocho minutos.</dd></div>
+<div><dt>Qué</dt><dd>Cuestionario "Tu celular y tú", en <a href="https://forms.gle/Qesf6jJf1sAaEZFw9" target="_blank" rel="noopener">Google Forms</a>. Anónimo, de unos ocho minutos.</dd></div>
 <div><dt>Cómo</dt><dd>Primero la persona responde de memoria cuántas veces cree que desbloquea el celular y cuántas horas lo usa. Después responde frases de acuerdo, cuánto lo usa en cada situación, cómo fue su último desbloqueo (lugar, motivo, emoción, duración y cómo terminó) y un diferencial semántico, por ejemplo entre "lo tomo por decisión" y "lo tomo por impulso". Solo entonces revisa el registro de su teléfono y anota sus desbloqueos y horas reales, para no condicionar lo anterior. Cierra con las estrategias que ha probado para usarlo menos y relatos abiertos.</dd></div>
-<div><dt>Cuándo</dt><dd>Fechas de aplicación [[pv]]</dd></div>
+<div><dt>Cuándo</dt><dd>Del 25 de octubre al 15 de noviembre de 2026.</dd></div>
 <div><dt>Quién</dt><dd>100 respuestas, 99 válidas: una persona no aceptó el consentimiento. 60 mujeres, 35 hombres y 4 que marcan otro género o prefieren no decirlo. 85 tienen entre 20 y 24 años y 79 estudian.</dd></div>
 <div><dt>Muestreo</dt><dd>Por conveniencia, con difusión en redes y grupos de curso. Margen de error de ±9,8 % con 95 % de confianza, solo como referencia, porque la muestra no es aleatoria.</dd></div>
 <div><dt>Datos</dt><dd>Se eliminaron el contacto y la marca temporal. Horas y desbloqueos se llevaron a números y se descartaron los valores imposibles: desbloqueos fuera de 5 a 500 por día y horas fuera de 0,5 a 18. En las frases, "de acuerdo" suma 4 y 5 de una escala de 1 a 5.</dd></div>
