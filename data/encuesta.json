@@ -839,6 +839,274 @@
   "quieren": 14,
   "quieren_y_cumplen": 2
  },
+ "perfiles": {
+  "indicadores": [
+   "Usa mucho el celular estudiando sola",
+   "Se siente peor después de un rato sin propósito",
+   "Siente control sobre su uso",
+   "Dice que su uso es problemático"
+  ],
+  "segmentos": [
+   {
+    "seg": "Género",
+    "a": "Mujeres",
+    "b": "Hombres",
+    "na": 61,
+    "nb": 35,
+    "va": [
+     59,
+     52,
+     28,
+     32
+    ],
+    "vb": [
+     57,
+     49,
+     17,
+     23
+    ]
+   },
+   {
+    "seg": "Edad",
+    "a": "20 a 23 años",
+    "b": "24 años o más",
+    "na": 65,
+    "nb": 35,
+    "va": [
+     66,
+     51,
+     18,
+     32
+    ],
+    "vb": [
+     43,
+     51,
+     37,
+     19
+    ]
+   },
+   {
+    "seg": "Ocupación",
+    "a": "Estudia",
+    "b": "No estudia",
+    "na": 80,
+    "nb": 20,
+    "va": [
+     62,
+     54,
+     22,
+     30
+    ],
+    "vb": [
+     40,
+     40,
+     35,
+     18
+    ]
+   },
+   {
+    "seg": "Cómo estudia",
+    "a": "Mayormente sola",
+    "b": "Mitad o con otras personas",
+    "na": 67,
+    "nb": 33,
+    "va": [
+     58,
+     58,
+     24,
+     32
+    ],
+    "vb": [
+     58,
+     36,
+     27,
+     17
+    ]
+   },
+   {
+    "seg": "Dónde deja el celular",
+    "a": "A la vista o en la mano",
+    "b": "Boca abajo o guardado",
+    "na": 53,
+    "nb": 47,
+    "va": [
+     75,
+     55,
+     11,
+     38
+    ],
+    "vb": [
+     38,
+     47,
+     40,
+     16
+    ]
+   },
+   {
+    "seg": "Área",
+    "a": "Arte, diseño o arquitectura",
+    "b": "Otras",
+    "na": 50,
+    "nb": 50,
+    "va": [
+     72,
+     54,
+     16,
+     32
+    ],
+    "vb": [
+     44,
+     48,
+     34,
+     23
+    ]
+   }
+  ],
+  "perfil": {
+   "na": 28,
+   "nb": 72,
+   "va": [
+    75,
+    61,
+    11,
+    44
+   ],
+   "vb": [
+    51,
+    47,
+    31,
+    21
+   ]
+  }
+ },
+ "voluntarios": [
+  {
+   "id": "R001",
+   "edad": 24,
+   "ocupacion": "Estudia",
+   "estudia": "Mitad y mitad",
+   "celular": "Sobre la mesa, boca abajo",
+   "cumple": false,
+   "casi": false
+  },
+  {
+   "id": "R002",
+   "edad": 23,
+   "ocupacion": "Estudia",
+   "estudia": "Más por mi cuenta",
+   "celular": "Sobre la mesa, a la vista",
+   "cumple": true,
+   "casi": false
+  },
+  {
+   "id": "R009",
+   "edad": 24,
+   "ocupacion": "Trabaja",
+   "estudia": "Más por mi cuenta",
+   "celular": "Sobre la mesa, boca abajo",
+   "cumple": false,
+   "casi": false
+  },
+  {
+   "id": "R010",
+   "edad": 21,
+   "ocupacion": "Estudia",
+   "estudia": "Mitad y mitad",
+   "celular": "En la mochila o el bolsillo",
+   "cumple": false,
+   "casi": false
+  },
+  {
+   "id": "R011",
+   "edad": 26,
+   "ocupacion": "Estudia y trabaja",
+   "estudia": "Casi siempre por mi cuenta",
+   "celular": "Sobre la mesa, boca abajo",
+   "cumple": false,
+   "casi": false
+  },
+  {
+   "id": "R014",
+   "edad": 23,
+   "ocupacion": "Trabaja",
+   "estudia": "Mitad y mitad",
+   "celular": "Sobre la mesa, a la vista",
+   "cumple": false,
+   "casi": false
+  },
+  {
+   "id": "R016",
+   "edad": 21,
+   "ocupacion": "Estudia",
+   "estudia": "Mitad y mitad",
+   "celular": "Sobre la mesa, boca abajo",
+   "cumple": false,
+   "casi": false
+  },
+  {
+   "id": "R018",
+   "edad": 24,
+   "ocupacion": "Estudia",
+   "estudia": "Más con otras personas",
+   "celular": "Sobre la mesa, a la vista",
+   "cumple": false,
+   "casi": false
+  },
+  {
+   "id": "R020",
+   "edad": 24,
+   "ocupacion": "Estudia",
+   "estudia": "Más por mi cuenta",
+   "celular": "Sobre la mesa, boca abajo",
+   "cumple": false,
+   "casi": true
+  },
+  {
+   "id": "R030",
+   "edad": 23,
+   "ocupacion": "Estudia",
+   "estudia": "Más por mi cuenta",
+   "celular": "En mi mano",
+   "cumple": true,
+   "casi": false
+  },
+  {
+   "id": "R036",
+   "edad": 29,
+   "ocupacion": "Trabaja",
+   "estudia": "Más con otras personas",
+   "celular": "Sobre la mesa, boca abajo",
+   "cumple": false,
+   "casi": false
+  },
+  {
+   "id": "R053",
+   "edad": 26,
+   "ocupacion": "Trabaja",
+   "estudia": "Casi siempre por mi cuenta",
+   "celular": "En mi mano",
+   "cumple": false,
+   "casi": false
+  },
+  {
+   "id": "R054",
+   "edad": 24,
+   "ocupacion": "Estudia",
+   "estudia": "Casi siempre por mi cuenta",
+   "celular": "Sobre la mesa, boca abajo",
+   "cumple": false,
+   "casi": true
+  },
+  {
+   "id": "R065",
+   "edad": 26,
+   "ocupacion": "Trabaja",
+   "estudia": "Más por mi cuenta",
+   "celular": "Sobre la mesa, boca abajo",
+   "cumple": false,
+   "casi": false
+  }
+ ],
  "citas": [
   {
    "tema": "contexto",

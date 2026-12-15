@@ -8,7 +8,7 @@ actualizado: 2026-12-15
 
 La encuesta inicial es el primer levantamiento propio del proyecto. Antes de diseñar el estudio con la usuaria, había que mirar el problema con personas reales: dónde pesa el gesto de tomar el celular, qué lo gatilla, qué tan consciente es y por qué fallan las estrategias que ya existen. Respondieron 100 personas entre el 25 de octubre y el 15 de noviembre de 2026.
 
-<details class="pleg"><summary>Cómo se hizo</summary>
+<details class="pleg metodo-enc"><summary>Cómo se hizo</summary>
 
 <dl class="ficha">
 <div><dt>Qué</dt><dd>Cuestionario "Tu celular y tú", en <a href="https://forms.gle/Qesf6jJf1sAaEZFw9" target="_blank" rel="noopener">Google Forms</a>. Anónimo, de unos ocho minutos.</dd></div>
@@ -27,7 +27,7 @@ La encuesta inicial es el primer levantamiento propio del proyecto. Antes de dis
 
 ## Seis hallazgos
 
-Leídos en orden, cuentan la historia de un desbloqueo: dónde pesa, qué pasa cuando se entra mal, por qué no se nota, qué hace el diseño de las apps, cómo se vive y por qué cuesta cortarlo. Cada tarjeta se abre para ver el detalle.
+Cada tarjeta resume un hallazgo. Al abrirla se ve el detalle: los datos, lo que significan y lo que dijeron las personas.
 
 <div class="hallazgos">
 
@@ -138,21 +138,19 @@ En los 39 relatos sobre por qué no funcionó se repiten cuatro razones. Fallan 
 
 </div>
 
+## ¿Resalta un perfil?
+
+La encuesta también sirve para elegir a la usuaria. Para eso se comparó cada grupo con su contraparte en cuatro indicadores: cuánto usan el celular estudiando solas, cómo se sienten después, cuánto control sienten y si dicen que su uso es problemático.
+
+[[enc:perfiles]]
+
+El género no separa a nadie: mujeres y hombres responden casi igual. Lo que sí marca diferencia es la situación. Quienes tienen el celular a la vista o en la mano lo usan el doble estudiando solas (75 % frente a 38 %) y sienten mucho menos control (11 % frente a 40 %). También pesan tener entre 20 y 23 años, estudiar y estudiar mayormente sola. El área de diseño aparece con fuerza, pero es la mitad de la muestra, así que no se puede separar del sesgo.
+
+Juntando esas condiciones resalta un perfil: **estudiantes universitarias o universitarios de 20 a 24 años que estudian mayormente por su cuenta y tienen el celular a la vista o en la mano**. Son 28 personas, y frente al resto muestran todo el patrón con más fuerza: sienten cerca de un tercio del control que el resto (11 % frente a 31 %) y el doble dice que su uso es problemático.
+
+[[enc:voluntarios]]
+
 ## Lo demás
-
-<details class="pleg"><summary>Usuaria y género</summary>
-
-28 personas cumplen la condición de la usuaria: tienen entre 20 y 24 años, estudian en la universidad, estudian mayormente por su cuenta y tienen el celular en la mano o a la vista. Frente al resto, muestran el patrón con más fuerza.
-
-[[enc:usuaria]]
-
-Entre mujeres y hombres, en cambio, no hay diferencias relevantes: las frases difieren en menos de 10 puntos, salvo "me cuesta dejarlo" (69 % y 57 %) y "siento control" (28 % y 17 %).
-
-[[enc:genero]]
-
-[[comentario:Decisión pendiente. Hoy la usuaria es "mujeres de 20 a 24 años", apoyada en la bibliografía. La encuesta no muestra diferencias por género, pero sí por condición. Podemos mantener mujeres por la bibliografía y declarar que la encuesta no lo confirmó, o definir la usuaria por condición.]]
-
-</details>
 
 <details class="pleg"><summary>Encuesta frente a la bibliografía</summary>
 

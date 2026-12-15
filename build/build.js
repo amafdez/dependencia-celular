@@ -284,6 +284,17 @@ const ENC_BLOQUES = {
   intento: () => apilada([{ et: '¿Has intentado usar menos el celular?', segs: Object.values(ENC.intento).map((v) => ({ v })) }], Object.keys(ENC.intento), { titulo: 'Intentos de usar menos el celular' }),
   estrategias: () => barras(ENC.estrategias.items.map((f) => ({ et: f.et, v: pc(f.n, ENC.estrategias.n), n: `${f.n} de ${ENC.estrategias.n}` })), { titulo: 'Qué probaron quienes intentaron usar menos el celular', pie: 'Podían marcar varias.' }),
   genero: () => tabla(['Frase (de acuerdo)', `Mujeres (n = ${ENC.genero_n.mujeres})`, `Hombres (n = ${ENC.genero_n.hombres})`, 'Diferencia'], ENC.genero_frases.map((f) => [esc(f.et), fmtPc(f.mujeres), fmtPc(f.hombres), `${Math.abs(f.mujeres - f.hombres)} ${Math.abs(f.mujeres - f.hombres) === 1 ? 'punto' : 'puntos'}`]), { clase: 'tabla-datos' }),
+  perfiles: () => {
+    const P = ENC.perfiles, celda = (a, b) => `<span class="${Math.abs(a - b) >= 15 ? 'dif' : ''}">${a} % <i>·</i> ${b} %</span>`;
+    const filas = P.segmentos.map((s) => [`${esc(s.a)} <small>(${s.na})</small> frente a ${esc(s.b).toLowerCase()} <small>(${s.nb})</small>`, ...s.va.map((v, i) => celda(v, s.vb[i]))]);
+    filas.push([`<strong>Perfil que resalta</strong> <small>(${P.perfil.na})</small> frente al resto <small>(${P.perfil.nb})</small>`, ...P.perfil.va.map((v, i) => celda(v, P.perfil.vb[i]))]);
+    return `<figure class="dato perfiles"><h3>Cada grupo frente a su contraparte</h3>${tabla(['Grupos', ...P.indicadores.map(esc)], filas, { clase: 'tabla-datos tabla-perfiles' })}<figcaption>En color, diferencias de 15 puntos o más. Fuente: encuesta inicial, n = ${ENC.n}.</figcaption></figure>`;
+  },
+  voluntarios: () => {
+    const V = ENC.voluntarios, c = V.filter((v) => v.cumple).length, k = V.filter((v) => v.casi).length;
+    const li = V.map((v) => `<li class="${v.cumple ? 'cumple' : v.casi ? 'casi' : ''}"><strong>${esc(v.id)}</strong><span>${v.edad} años · ${esc(v.ocupacion)}</span><span>${esc(v.estudia)}</span><span>${esc(v.celular)}</span>${v.cumple ? '<em>Coincide con el perfil</em>' : v.casi ? '<em>Coincide, salvo el celular</em>' : ''}</li>`).join('');
+    return `<figure class="dato voluntarios"><h3>Quienes quieren participar en la etapa siguiente</h3><ul>${li}</ul><figcaption>${V.length} personas; ${c} coinciden con el perfil y ${k} coinciden salvo en dónde dejan el celular. Fuente: encuesta inicial.</figcaption></figure>`;
+  },
   usuaria: () => tabla(['Indicador', `Cumple la condición (n = ${ENC.usuaria_vs_resto.n_usuaria})`, `Resto (n = ${ENC.usuaria_vs_resto.n_resto})`], ENC.usuaria_vs_resto.items.map((f) => [esc(f.et), fmtPc(f.usuaria), fmtPc(f.resto)]), { clase: 'tabla-datos' }),
 };
 function frases(patrones, enf) {

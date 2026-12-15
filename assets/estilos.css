@@ -675,3 +675,17 @@ details.pleg>summary::after{content:"+";font-size:24px;font-weight:400;line-heig
 details.pleg[open]>summary::after{content:"\2212"}
 details.pleg[open]{padding-bottom:var(--s5)}
 @media (prefers-reduced-motion:reduce){.hallazgo{transition:none}}
+/* Perfiles y voluntarios (encuesta inicial) */
+.tabla-perfiles td{white-space:nowrap}
+.tabla-perfiles td i{font-style:normal;color:var(--texto-2);padding:0 2px}
+.tabla-perfiles .dif{color:var(--acento);font-weight:var(--w-titulo)}
+.tabla-perfiles tr:last-child>*{background:var(--fondo-acento)}
+.tabla-perfiles small{color:var(--texto-2)}
+.voluntarios ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:var(--s3)}
+.voluntarios li{background:var(--fondo-suave);border:2px solid transparent;border-radius:var(--r-sm);padding:var(--s3) var(--s4);display:flex;flex-direction:column;gap:2px;font:var(--w-texto) var(--t-ui)/var(--lh-ui) var(--font-ui);color:var(--texto-2)}
+.voluntarios li strong{color:var(--texto);font-weight:var(--w-titulo)}
+.voluntarios li em{font-style:normal;font-weight:var(--w-ui);color:var(--acento);margin-top:var(--s1)}
+.voluntarios li.cumple{background:var(--fondo-acento);border-color:var(--acento)}
+.voluntarios li.casi{border-color:var(--amethyst-smoke)}
+details.pleg.metodo-enc dd,details.pleg.metodo-enc dt{font-size:var(--t-ui)}
+details.pleg.metodo-enc dd{line-height:var(--lh-compacto)}
