@@ -198,3 +198,11 @@ if(dlg){
   function abrir(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(decodeURIComponent(id));if(el&&el.tagName==='DETAILS'){el.open=true;el.scrollIntoView()}}
   abrir();window.addEventListener('hashchange',abrir);
 })();
+
+// Hallazgos: al abrir una tarjeta, se trae a la vista (las demás se reordenan alrededor).
+document.addEventListener('toggle', (e) => {
+  const d = e.target;
+  if (!(d instanceof HTMLDetailsElement) || !d.classList.contains('hallazgo') || !d.open) return;
+  const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(() => d.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' }));
+}, true);
