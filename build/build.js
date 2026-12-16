@@ -284,6 +284,18 @@ const ENC_BLOQUES = {
   intento: () => apilada([{ et: '¿Has intentado usar menos el celular?', segs: Object.values(ENC.intento).map((v) => ({ v })) }], Object.keys(ENC.intento), { titulo: 'Intentos de usar menos el celular' }),
   estrategias: () => barras(ENC.estrategias.items.map((f) => ({ et: f.et, v: pc(f.n, ENC.estrategias.n), n: `${f.n} de ${ENC.estrategias.n}` })), { titulo: 'Qué probaron quienes intentaron usar menos el celular', pie: 'Podían marcar varias.' }),
   genero: () => tabla(['Frase (de acuerdo)', `Mujeres (n = ${ENC.genero_n.mujeres})`, `Hombres (n = ${ENC.genero_n.hombres})`, 'Diferencia'], ENC.genero_frases.map((f) => [esc(f.et), fmtPc(f.mujeres), fmtPc(f.hombres), `${Math.abs(f.mujeres - f.hombres)} ${Math.abs(f.mujeres - f.hombres) === 1 ? 'punto' : 'puntos'}`]), { clase: 'tabla-datos' }),
+  perfiles: () => {
+    const P = ENC.perfiles;
+    const cortos = { 'Género': ['Mujeres', 'hombres'], 'Edad': ['20 a 23 años', '24 o más'], 'Ocupación': ['Estudia', 'no estudia'], 'Cómo estudia': ['Mayormente sola', 'con otras personas'], 'Dónde deja el celular': ['Celular a la vista', 'guardado'], 'Área': ['Diseño', 'otras áreas'] };
+    const filas = [...P.segmentos.map((s) => ({ et: cortos[s.seg] || [s.a, s.b], va: s.va, vb: s.vb })), { et: ['Perfil que resalta', 'resto'], va: P.perfil.va, vb: P.perfil.vb, fin: true }];
+    const panel = (k) => `<div class="pf-panel"><h4>${esc(P.indicadores[k])}</h4><ul>${filas.map((f) => { const a = f.va[k], b = f.vb[k], lo = Math.min(a, b), d = Math.abs(a - b); return `<li class="${f.fin ? 'pf-fin' : ''}${d >= 15 ? ' pf-dif' : ''}"><span class="pf-et">${esc(f.et[0])} <small>frente a ${esc(f.et[1])}</small></span><span class="pf-pista"><i class="pf-lin" style="left:${lo}%;width:${d}%"></i><i class="pf-b" style="left:${b}%" title="${esc(f.et[1])}: ${b} %"></i><i class="pf-a" style="left:${a}%" title="${esc(f.et[0])}: ${a} %"></i></span><span class="pf-v">${a} <small>· ${b}</small></span></li>`; }).join('')}</ul></div>`;
+    return `<figure class="dato perfiles"><h3>Cada grupo frente a su contraparte</h3><p class="g-leyenda"><span class="g-punto s0"></span>Grupo nombrado primero <span class="g-punto s3"></span>Su contraparte</p><div class="pf-grid">${P.indicadores.map((_, k) => panel(k)).join('')}</div><figcaption>Porcentajes de 0 a 100. Línea marcada: diferencia de 15 puntos o más. Fuente: encuesta inicial, n = ${ENC.n}.</figcaption></figure>`;
+  },
+  voluntarios: () => {
+    const V = ENC.voluntarios;
+    const li = V.map((v) => `<li class="${v.cumple ? 'cumple' : v.casi ? 'casi' : ''}"><strong>${esc(v.id)}</strong> ${v.edad} años · ${esc(v.ocupacion)} · ${esc(v.estudia).toLowerCase()} · ${esc(v.celular).toLowerCase()}${v.cumple ? ' <em>Coincide con el perfil</em>' : v.casi ? ' <em>Coincide, salvo el celular</em>' : ''}</li>`).join('');
+    return `<ul class="voluntarios-lista">${li}</ul>`;
+  },
   usuaria: () => tabla(['Indicador', `Cumple la condición (n = ${ENC.usuaria_vs_resto.n_usuaria})`, `Resto (n = ${ENC.usuaria_vs_resto.n_resto})`], ENC.usuaria_vs_resto.items.map((f) => [esc(f.et), fmtPc(f.usuaria), fmtPc(f.resto)]), { clase: 'tabla-datos' }),
 };
 function frases(patrones, enf) {

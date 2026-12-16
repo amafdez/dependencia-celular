@@ -141,6 +141,32 @@ ind = [('Usa mucho o bastante el celular estudiando sola', lambda s: (s.uso_est_
 out['usuaria_vs_resto'] = {'n_usuaria': len(u), 'n_resto': len(o), 'items': [{'et': et, 'usuaria': pct(f(u).sum(), len(u)), 'resto': pct(f(o).sum(), len(o))} for et, f in ind]}
 out['etapa2'] = {'quieren': int((d.quiere_etapa2 == 'Sí').sum()), 'quieren_y_cumplen': int(((d.quiere_etapa2 == 'Sí') & (d.usuaria_condicion == 1)).sum())}
 
+# --- Perfiles: qué grupo muestra el problema con más fuerza
+import numpy as np
+ind_p = [('Usa mucho el celular estudiando sola', lambda s: s.uso_est_sola_0a4 >= 3), ('Se siente peor después de un rato sin propósito', lambda s: s.f_peor_despues_1a5 >= 4),
+         ('Siente control sobre su uso', lambda s: s.f_siento_control_1a5 >= 4), ('Dice que su uso es problemático', None)]
+def ind_val(s, f):
+    if f is None:
+        r = s.uso_problematico.dropna()
+        return pct((r == 'Sí').sum(), len(r))
+    return pct(f(s).sum(), len(s))
+segs = [
+    ('Género', d.genero == 'Mujer', d.genero == 'Hombre', 'Mujeres', 'Hombres'),
+    ('Edad', d.edad.between(20, 23), d.edad >= 24, '20 a 23 años', '24 años o más'),
+    ('Ocupación', d.ocupacion.str.startswith('Estudia'), ~d.ocupacion.str.startswith('Estudia'), 'Estudia', 'No estudia'),
+    ('Cómo estudia', d.estudia_por_su_cuenta.isin(['Más por mi cuenta', 'Casi siempre por mi cuenta']), ~d.estudia_por_su_cuenta.isin(['Más por mi cuenta', 'Casi siempre por mi cuenta']), 'Mayormente sola', 'Mitad o con otras personas'),
+    ('Dónde deja el celular', d.donde_celular.isin(['Sobre la mesa, a la vista', 'En mi mano']), ~d.donde_celular.isin(['Sobre la mesa, a la vista', 'En mi mano']), 'A la vista o en la mano', 'Boca abajo o guardado'),
+    ('Área', d.area.str.startswith('Arte'), ~d.area.str.startswith('Arte'), 'Arte, diseño o arquitectura', 'Otras'),
+]
+out['perfiles'] = {'indicadores': [et for et, _ in ind_p], 'segmentos': [
+    {'seg': sg, 'a': na, 'b': nb, 'na': int(a.sum()), 'nb': int(b.sum()), 'va': [ind_val(d[a], f) for _, f in ind_p], 'vb': [ind_val(d[b], f) for _, f in ind_p]}
+    for sg, a, b, na, nb in segs]}
+pf = d.usuaria_condicion == 1
+out['perfiles']['perfil'] = {'na': int(pf.sum()), 'nb': int((~pf).sum()), 'va': [ind_val(d[pf], f) for _, f in ind_p], 'vb': [ind_val(d[~pf], f) for _, f in ind_p]}
+cerca = lambda r: r.ocupacion.startswith('Estudia') and 20 <= r.edad <= 24 and r.estudia_por_su_cuenta in ('Más por mi cuenta', 'Casi siempre por mi cuenta')
+out['voluntarios'] = [{'id': r.id, 'edad': int(r.edad), 'ocupacion': r.ocupacion, 'estudia': r.estudia_por_su_cuenta, 'celular': r.donde_celular,
+                       'cumple': bool(r.usuaria_condicion == 1), 'casi': bool(r.usuaria_condicion != 1 and cerca(r))} for r in d[d.quiere_etapa2 == 'Sí'].itertuples()]
+
 # --- Citas textuales (sin código ni datos del perfil); se buscan en el CSV por su inicio
 dd = d.set_index('id')
 citas = [('R021', 'relato_contexto', 'contexto'), ('R060', 'relato_contexto', 'contexto'), ('R075', 'relato_episodio', 'ciclo'), ('R097', 'relato_episodio', 'ciclo'),
