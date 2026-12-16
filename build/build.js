@@ -4,6 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const { Marked } = require('marked');
+const { lamina, POR_CONSTRUCTO } = require('./laminas.js');
 
 const RAIZ = path.join(__dirname, '..');
 const SALIDA = path.join(RAIZ, 'docs');
@@ -331,23 +332,33 @@ function enlacesPlanos() {
 }
 const ORDEN = enlacesPlanos();
 
+// Estado por página para los símbolos de la barra lateral. Se llena al escribir cada página
+// y se resuelve al final, cuando ya se conocen todas (ver marcarEstadosEnBarra).
+const ESTADO_URL = {};
+const SIMBOLO = { hecho: ['✓', 'Listo'], medias: ['▻', 'A medias o por revisar'], falta: ['✗', 'No hecho'] };
+const NIVEL = { vigente: 'hecho', 'en revisión': 'medias', borrador: 'medias', pendiente: 'falta' };
+function simbolo(nivel) {
+  const [c, t] = SIMBOLO[nivel];
+  return `<span class="est est-${nivel}" role="img" aria-label="${t}" title="${t}">${c}</span>`;
+}
+
 function barraLateral(url, raiz) {
   let h = '<ul class="nav">';
   for (const n of NAV) {
     if (n.sep) { h += '<li aria-hidden="true"><div class="sep"></div></li>'; continue; }
     if (n.grupo) {
       const activo = (n.items || []).some((it) => it.url !== undefined && (url === it.url || (it.url !== '' && url.startsWith(it.url) && it.url !== 'fuentes/'))) || (n.url && url === n.url) || (n.id === 'fuentes' && url.startsWith('fuentes/'));
-      h += `<li><button type="button" class="grupo-btn${activo ? ' activo' : ''}" aria-expanded="false" aria-controls="g-${n.id}">${n.n ? `<span class="ncap">${n.n}</span>` : ''}${esc(n.grupo)}${FLECHA}</button><ul id="g-${n.id}">`;
+      h += `<li><button type="button" class="grupo-btn${activo ? ' activo' : ''}" aria-expanded="false" aria-controls="g-${n.id}">${n.n ? `<span class="ncap">${n.n}</span>` : ''}${esc(n.grupo)}<!--sg:${n.id}-->${FLECHA}</button><ul id="g-${n.id}">`;
       for (const it of n.items) {
         if (it.url === undefined) { h += `<li><span class="prox">${esc(it.titulo)}</span></li>`; continue; }
         const actual = url === it.url || (it.url === 'fuentes/' && /^fuentes\/(?!citas\/)[\w-]+\/$/.test(url)) || (it.url === 'marco-teorico/conceptos/' && url.startsWith(it.url));
-        h += `<li><a href="${raiz}${it.url}"${actual ? ' aria-current="page"' : ''}>${esc(it.titulo)}</a></li>`;
+        h += `<li><a href="${raiz}${it.url}"${actual ? ' aria-current="page"' : ''}>${esc(it.titulo)}<!--st:${it.url}--></a></li>`;
       }
       h += '</ul></li>';
     } else if (n.proximamente) {
       h += `<li><span class="prox">${esc(n.titulo)}<small>En proceso</small></span></li>`;
     } else {
-      h += `<li${n.herramienta ? ' class="herramienta"' : ''}><a href="${raiz}${n.url}"${url === n.url ? ' aria-current="page"' : ''}>${n.n ? `<span class="ncap">${n.n}</span>` : ''}${esc(n.titulo)}</a></li>`;
+      h += `<li${n.herramienta ? ' class="herramienta"' : ''}><a href="${raiz}${n.url}"${url === n.url ? ' aria-current="page"' : ''}>${n.n ? `<span class="ncap">${n.n}</span>` : ''}${esc(n.titulo)}<!--st:${n.url}--></a></li>`;
     }
   }
   return h + '</ul>';
@@ -380,6 +391,7 @@ const VERSION_ARCH = Object.fromEntries(['estilos.css', 'app.js', 'mapa.js'].map
 // ---------- layout ----------
 function pagina({ url, titulo, label, resumen, estado, actualizado, cuerpo, titulos = [], rastro, anterior, siguiente, descripcion, sinCabecera }) {
   const raiz = prefijo(url);
+  if (estado) ESTADO_URL[url] = estado;
   let [ant, sig] = vecinos(url);
   if (anterior !== undefined) ant = anterior;
   if (siguiente !== undefined) sig = siguiente;
@@ -553,6 +565,7 @@ CONST.forEach((c, i) => {
   const titulos = [
     { id: 'conceptos', texto: 'Conceptos', nivel: 2 },
     { id: 'resumen', texto: 'Resumen', nivel: 2 },
+    ...(POR_CONSTRUCTO[c.id] ? [{ id: 'en-datos', texto: 'En datos', nivel: 2 }] : []),
     { id: 'argumentos', texto: 'Argumentos', nivel: 2 },
     { id: 'relaciones', texto: 'Relación con los demás constructos', nivel: 2 },
     { id: 'fuentes', texto: 'Fuentes', nivel: 2 },
@@ -571,6 +584,8 @@ CONST.forEach((c, i) => {
 <div class="palabras-clave conceptos"><div class="tags">${conceptos.map((k) => etiquetaClave(k.id, k.nombre, raiz)).join(' ')}</div></div>
 <h2 id="resumen">Resumen</h2>
 <div class="contenido"><p>${esc(primero)}</p>${resto.length ? `<details class="leer-mas"><summary>Seguir leyendo</summary>${resto.map((p) => `<p>${esc(p)}</p>`).join('')}</details>` : ''}</div>
+${POR_CONSTRUCTO[c.id] ? `<h2 id="en-datos">En datos</h2>
+<div class="laminas">${POR_CONSTRUCTO[c.id].map((id) => lamina(id, raiz)).join('')}</div>` : ''}
 <h2 id="argumentos">Argumentos</h2>
 <div class="desplegables">${c.argumentos.map((a, j) => `<details class="desplegable" id="argumento-${j + 1}"><summary><span class="des-num">${j + 1}</span><span class="des-tit">${esc(a.titulo)}</span></summary><div class="des-cuerpo"><p>${enlazarTerminos(a.texto, raiz)}</p><p class="src">${esc(a.fuentes)}</p>${a.aporte ? comentario(`<p><strong>Aporte propio por formalizar.</strong> ${esc(a.aporte)}</p>`) : ''}</div></details>`).join('')}</div>
 <h2 id="relaciones">Relación con los demás constructos</h2>
@@ -811,6 +826,30 @@ ${filtros}
   html = html.replace('data-raiz="./"', 'data-raiz="/dependencia-celular/"').replace(/(href|src)="\.\//g, '$1="/dependencia-celular/');
   escribir('404.html', html);
 }
+
+// 7b. símbolos de estado en la barra lateral: un símbolo por página y, en cada capítulo, el resumen de sus páginas
+function marcarEstadosEnBarra() {
+  const urlsGrupo = Object.fromEntries(NAV.filter((n) => n.grupo).map((n) => [n.id, (n.items || []).filter((i) => i.url !== undefined).map((i) => i.url)]));
+  const nivelGrupo = (id) => {
+    const ns = urlsGrupo[id].map((u) => ESTADO_URL[u]).filter(Boolean).map((e) => NIVEL[e]);
+    if (!ns.length) return null;
+    return ns.every((x) => x === 'hecho') ? 'hecho' : ns.every((x) => x === 'falta') ? 'falta' : 'medias';
+  };
+  const recorrer = (dir) => {
+    for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
+      const ruta = path.join(dir, f.name);
+      if (f.isDirectory()) { recorrer(ruta); continue; }
+      if (!f.name.endsWith('.html')) continue;
+      let h = fs.readFileSync(ruta, 'utf8');
+      const nuevo = h
+        .replace(/<!--st:([^>]*?)-->/g, (_, u) => (ESTADO_URL[u] ? simbolo(NIVEL[ESTADO_URL[u]]) : ''))
+        .replace(/<!--sg:([\w-]+)-->/g, (_, id) => (nivelGrupo(id) ? simbolo(nivelGrupo(id)) : ''));
+      if (nuevo !== h) fs.writeFileSync(ruta, nuevo);
+    }
+  };
+  recorrer(SALIDA);
+}
+marcarEstadosEnBarra();
 
 // 8. índice de búsqueda
 fs.writeFileSync(path.join(SALIDA, 'assets', 'indice-busqueda.js'), 'window.INDICE_BUSQUEDA=' + JSON.stringify(INDICE) + ';\n');

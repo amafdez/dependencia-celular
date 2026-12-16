@@ -53,7 +53,7 @@
   --sombra:0 12px 32px rgba(43,64,82,.14);
 
   /* Medidas */
-  --topbar-h:64px;--side-w:248px;--medida:40rem;--ancho:72rem;--lateral:min(20rem,calc(100% - var(--medida) - var(--s7)));
+  --topbar-h:0px;--side-w:248px;--medida:40rem;--ancho:72rem;--lateral:min(20rem,calc(100% - var(--medida) - var(--s7)));
 }
 @media (max-width:899px){
   :root{--t-h1:32px;--t-h2:25px;--t-h3:19px;--t-frase:21px;--t-bajada:19px;--t-cuerpo:17px}
@@ -103,8 +103,9 @@ mark{background:var(--fondo-acento);color:inherit;border-bottom:2px solid var(--
 /* Rótulo de control (formularios, filtros, datos): mismo estilo en todo el sitio */
 .campo label,.filtros legend,.filtros-caja>summary,dl.datos dt,.metodo dt,.contexto dt,.ficha dt,th{font:var(--w-ui) var(--t-ui)/var(--lh-ui) var(--font-ui);letter-spacing:0;text-transform:none;color:var(--texto-2)}
 
-/* ---------- Barra superior ---------- */
-.topbar{position:sticky;top:0;z-index:30;height:var(--topbar-h);display:flex;align-items:center;gap:var(--s4);padding:0 var(--s5);background:var(--fondo);border-bottom:1px solid var(--borde)}
+/* ---------- Barra superior ----------
+   Solo existe en pantallas chicas (menú y buscar). En escritorio no hay barra. */
+.topbar{display:none;position:sticky;top:0;z-index:30;height:var(--topbar-h);align-items:center;gap:var(--s4);padding:0 var(--s5);background:var(--fondo);border-bottom:1px solid var(--borde)}
 .marca{display:flex;flex-direction:column;text-decoration:none;color:var(--texto);min-width:0}
 .marca small{font:var(--w-texto) var(--t-ui-2)/1.2 var(--font-ui);color:var(--texto-2)}
 .marca span{font:var(--w-titulo) 18px/1.2 var(--font-ui);white-space:nowrap}
@@ -129,12 +130,16 @@ main:focus{outline:none}
 .nav ul{list-style:none;margin:var(--s1) 0 var(--s2);padding:0 0 0 var(--s3);display:flex;flex-direction:column;gap:2px}
 .nav a,.nav .grupo-btn,.nav .prox{display:flex;align-items:center;gap:var(--s2);width:100%;text-decoration:none;color:var(--texto);font:var(--w-texto) var(--t-ui)/var(--lh-ui) var(--font-ui);padding:var(--s2) var(--s3);border-radius:var(--r-sm);border:0;border-left:var(--regla) solid transparent;background:none;text-align:left;cursor:pointer}
 .nav a:hover,.nav .grupo-btn:hover{background:var(--fondo)}
-.nav a[aria-current="page"]{background:var(--fondo);border-left-color:var(--acento);color:var(--acento);font-weight:var(--w-titulo)}
+.nav a[aria-current="page"]{background:var(--fondo-acento);color:var(--acento);font-weight:var(--w-titulo)}
 .nav .grupo-btn{font-weight:var(--w-titulo)}
-.nav .grupo-btn .flecha{margin-left:auto;transition:transform .15s}
+.nav .grupo-btn .flecha{margin-left:var(--s2);transition:transform .15s}
 .nav .grupo-btn[aria-expanded="true"] .flecha{transform:rotate(90deg)}
 .nav .prox{cursor:default;color:var(--texto-2)}
 .nav .prox small,.nav a small,.nav .grupo-btn small{margin-left:auto;font:var(--w-texto) var(--t-ui-2)/1.2 var(--font-ui);color:var(--texto-2)}
+.nav .est{margin-left:auto;flex:none;width:1.2em;text-align:center;font:var(--w-titulo) var(--t-cuerpo-2)/1 var(--font-ui)}
+.nav .est-hecho{color:var(--acento)}
+.nav .est-medias{color:var(--grape-soda)}
+.nav .est-falta{color:var(--slate-grey)}
 .nav .sep{height:1px;background:var(--borde);margin:var(--s2) var(--s3)}
 .nav ul[hidden]{display:none}
 .nav .ncap{display:inline-block;width:20px;font-weight:var(--w-titulo);color:var(--acento);flex:none}
@@ -554,6 +559,8 @@ table.versus td:last-child{min-width:9rem}
 
 /* ---------- Responsive ---------- */
 @media (max-width:899px){
+  :root{--topbar-h:64px}
+  .topbar{display:flex}
   .app{grid-template-columns:1fr}
   .btn-menu{display:inline-flex;align-items:center;gap:var(--s2)}
   .btn-buscar{min-width:0;width:44px;padding:0;justify-content:center}
@@ -614,6 +621,35 @@ table.versus td:last-child{min-width:9rem}
   ol.pasos-plan li:nth-child(n+3){border-top:1px solid var(--borde)}
 }
 .ilustracion img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
+
+/* ---------- Láminas de datos ----------
+   Gráfico grande con su titular; "Ver más" abre qué significa y la fuente. */
+.laminas{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s5);max-width:44rem;margin:var(--s5) 0 var(--s7)}
+.lamina{background:var(--fondo-suave);border-radius:var(--r);overflow:hidden}
+.lamina>summary{list-style:none;cursor:pointer;display:block;padding:var(--s6) var(--s6) var(--s5)}
+.lamina>summary::-webkit-details-marker{display:none}
+.lamina>summary:focus-visible{outline:3px solid var(--acento);outline-offset:-3px}
+.lamina .vis svg{display:block;width:100%;height:auto}
+.lamina .vis svg text{font-family:var(--font-ui)}
+.lamina[open] .vis{max-width:48rem}
+.lamina .titular{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s4);margin-top:var(--s4)}
+.lamina .titular h2{font:var(--w-titulo) var(--t-h3)/var(--lh-sub) var(--font-ui);color:var(--texto);margin:0;max-width:24ch;border:0;padding:0}
+.lamina .abrir{flex:none;font:var(--w-titulo) var(--t-ui)/1 var(--font-ui);color:var(--texto-2);display:inline-flex;align-items:center;gap:var(--s2);white-space:nowrap}
+.lamina .abrir::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px}
+.lamina[open] .abrir::after{transform:rotate(-135deg);margin-top:3px}
+.lamina:not([open]) .abrir span::before{content:"Ver más"}
+.lamina[open] .abrir span::before{content:"Cerrar"}
+.lamina .lectura{display:grid;grid-template-columns:5fr 6fr;gap:var(--s7);border-top:1px solid var(--borde);margin:0 var(--s6);padding:var(--s5) 0 var(--s6)}
+.lamina .lectura h3{font:var(--w-titulo) var(--t-ui)/var(--lh-ui) var(--font-ui);margin:0 0 var(--s2);color:var(--texto)}
+.lamina .lectura p{font:var(--w-texto) var(--t-cuerpo-2)/var(--lh-compacto) var(--font-lectura);color:var(--texto-2);margin:0 0 var(--s3)}
+.lamina .lectura blockquote{margin:0 0 var(--s3);padding-left:var(--s4);border-left:3px solid var(--acento);font:italic var(--w-texto) var(--t-cuerpo-2)/var(--lh-compacto) var(--font-lectura);color:var(--texto)}
+.lamina .lectura .apa,.lamina .lectura .muestra{font:var(--w-texto) var(--t-ui-2)/var(--lh-ui) var(--font-ui);color:var(--texto-2)}
+.lamina .lectura .apa{padding-left:2em;text-indent:-2em}
+@media(max-width:820px){
+  .lamina>summary{padding:var(--s5) var(--s4) var(--s4)}
+  .lamina .titular{flex-direction:column;align-items:flex-start}
+  .lamina .lectura{grid-template-columns:minmax(0,1fr);gap:var(--s4);margin:0 var(--s4)}
+}
 
 /* =========================================================
    Regla de composición: la página se usa entera.
